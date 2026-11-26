@@ -9,10 +9,10 @@ export const contentType = 'image/png'
 export const runtime = 'nodejs'
 
 const PHOTO_PATH = join(process.cwd(), 'public/images/og-stark-photo.png')
-const LOGO_PATH = join(process.cwd(), 'public/images/stark-logo-wit.svg')
+const LOGO_PATH = join(process.cwd(), 'public/images/stark-logo-wit.png')
 const BARLOW_MEDIUM_PATH = join(process.cwd(), 'public/fonts/barlow-latin-500.woff')
 const LOGO_WIDTH = 420
-const LOGO_HEIGHT = Math.round(LOGO_WIDTH * (991 / 2608.5))
+const LOGO_HEIGHT = Math.round(LOGO_WIDTH * (290 / 1024))
 
 function toArrayBuffer(buffer: Buffer): ArrayBuffer {
   return buffer.buffer.slice(
@@ -30,7 +30,7 @@ export default async function Image() {
 
   const barlowMedium = toArrayBuffer(barlowFile)
   const photoSrc = `data:image/jpeg;base64,${photo.toString('base64')}`
-  const logoSrc = `data:image/svg+xml;base64,${logo.toString('base64')}`
+  const logoSrc = `data:image/png;base64,${logo.toString('base64')}`
 
   return new ImageResponse(
     (

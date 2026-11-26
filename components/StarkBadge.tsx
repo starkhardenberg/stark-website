@@ -19,7 +19,7 @@ export default function StarkBadge({
       {...(variant === 'hero' ? { 'data-hero-badge': '' } : {})}
     >
       <img
-        src="/images/favicon/badge-stempel-wit.svg"
+        src="/images/favicon/badge-stempel-wit.png"
         alt=""
         className={styles.glyph}
       />

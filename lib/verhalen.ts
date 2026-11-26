@@ -6,7 +6,7 @@ import { isProductionDeploy } from '@/lib/site-seo'
 const DIR = join(process.cwd(), 'content', 'verhalen')
 const SLUG_FILE = /^[a-z0-9]+(?:-[a-z0-9]+)*\.md$/
 const DATE = /^\d{4}-\d{2}-\d{2}$/
-const SOORTEN = ['lid', 'coach', 'bedrijf'] as const
+const SOORTEN = ['lid', 'leider', 'team', 'coach'] as const
 const FIELDS = [
   'titel',
   'beschrijving',
@@ -77,7 +77,7 @@ function parseFile(file: string, source: string): Verhaal {
   if (data.beschrijving.length > 155) {
     fail(file, `beschrijving is ${data.beschrijving.length} tekens, maximaal 155`)
   }
-  if (!isSoort(data.soort)) fail(file, 'soort moet lid, coach of bedrijf zijn')
+  if (!isSoort(data.soort)) fail(file, 'soort moet lid, leider, team of coach zijn')
   if (!DATE.test(data.datum) || !isRealDate(data.datum)) fail(file, 'datum moet JJJJ-MM-DD zijn')
   if (!data.foto.startsWith('/images/') || data.foto.includes('..')) {
     fail(file, 'foto moet een pad in /images/ zijn')
@@ -136,7 +136,7 @@ export function getZichtbaarVerhaal(slug: string): Verhaal | undefined {
 }
 
 export function afsluiterKnop(soort: VerhaalSoort): { href: string; label: string } {
-  if (soort === 'bedrijf') {
+  if (soort === 'team') {
     return {
       href: 'https://proefopdesom.starkhardenberg.nl',
       label: 'Kom naar De Proef op de Som',

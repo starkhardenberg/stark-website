@@ -186,7 +186,7 @@ export default function Nav({
           aria-current={onHome ? 'page' : undefined}
         >
           <img
-            src={variant === 'light' ? '/images/stark-logo-zwart.svg' : '/images/stark-logo-wit.svg'}
+            src={variant === 'light' ? '/images/stark-logo-zwart.png' : '/images/stark-logo-wit.png'}
             alt="STARK! Hardenberg"
             className={styles.logo}
           />

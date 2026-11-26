@@ -71,7 +71,7 @@ export default function Footer({
           <div className={styles.brand}>
             <p className={styles.mark}>
               <img
-                src={variant === 'dark' ? '/images/stark-logo-wit.svg' : '/images/stark-logo-zwart.svg'}
+                src={variant === 'dark' ? '/images/stark-logo-wit.png' : '/images/stark-logo-zwart.png'}
                 alt="STARK! Hardenberg"
                 className={styles.logo}
               />

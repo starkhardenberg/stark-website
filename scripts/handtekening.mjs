@@ -115,7 +115,7 @@ if (krap.length > 0) {
 
 await mkdir(outDir, { recursive: true })
 
-await sharp(join(root, 'public/images/stark-logo-zwart.svg'), { density: 300 })
+await sharp(join(root, 'public/images/stark-logo-zwart.png'))
   .ensureAlpha()
   .trim({ threshold: 1 })
   .resize({ height: 72 })
