@@ -18,13 +18,19 @@ function ticketIncluded() {
   return `${soup} ${clothingSentence}`
 }
 
-export default function HoeHetBegintSection({ wide = false }: { wide?: boolean }) {
+export default function HoeHetBegintSection({
+  wide = false,
+  light = false,
+}: {
+  wide?: boolean
+  light?: boolean
+}) {
   const initial = proefScheduleAt(new Date())
 
   return (
     <ProefScheduleProvider initial={initial}>
       <section
-        className={`${quoteStyles.section} ${pageStyles.start}${wide ? ` ${pageStyles.startWide}` : ''}`}
+        className={`${quoteStyles.section} ${pageStyles.start}${wide ? ` ${pageStyles.startWide}` : ''}${light ? ` ${pageStyles.startLight}` : ''}`}
         id="zo-begin-je"
         aria-label={ZAKELIJK_START.title}
       >

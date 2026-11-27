@@ -115,7 +115,7 @@ export const TRAJECT_VRAAGT = [
 
 export const TRAJECT_WELK_TEAM = {
   title: 'Met welk team we beginnen',
-  text: 'We beginnen bij het team dat het dichtst op het vuur zit. Heeft je bedrijf een MT, teamleiders of een kantoor, dan beginnen we daar. Maximaal twaalf mensen, inclusief jijzelf. Vandaaruit werken we naar de vloer. Is je team kleiner dan twaalf, dan doen we het met het hele team samen.',
+  text: 'We beginnen bij het team dat het bedrijf leidt. Heeft je bedrijf een MT, teamleiders of een kantoor, dan beginnen we daar. Maximaal twaalf mensen, inclusief jijzelf. Vandaaruit werken we naar de vloer. Is je team kleiner dan twaalf, dan doen we het met het hele team samen.',
 }
 
 export const TRAJECT_VRAAGT_CLOSE = ['Geen uitzondering.', 'Ook de eigenaar niet.'] as const
@@ -258,7 +258,7 @@ export const TRAJECT_TEGEL = {
     },
     {
       label: 'Wat zit erin',
-      text: 'In de coaching bepalen jullie wat je anders gaat doen. In de training en in het werk doen jullie het. We beginnen bij het team dat het dichtst bij de koers zit, en werken vandaaruit naar de vloer.',
+      text: 'In de coaching bepalen jullie wat je anders gaat doen. In de training en in het werk doen jullie het. We beginnen bij het team dat het bedrijf leidt, en werken vandaaruit naar de vloer.',
     },
   ],
 }

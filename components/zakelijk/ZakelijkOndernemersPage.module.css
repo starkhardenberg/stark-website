@@ -247,6 +247,8 @@
 
 .workLine {
   margin: clamp(36px, 5vw, 56px) 0 0;
+  border-left: none;
+  padding-left: 0;
 }
 
 .workLine .timelineTime {
@@ -303,6 +305,16 @@
   font-style: italic;
 }
 
+.workClose {
+  margin-top: 0.45lh;
+  font-family: var(--font-body), sans-serif;
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.3;
+  color: var(--stark-black);
+}
+
 .workRestart {
   display: flex;
   align-items: center;
@@ -310,7 +322,7 @@
   margin: 0.85lh 0 0;
   font-family: var(--font-bronz), var(--font-display), sans-serif;
   font-weight: 400;
-  font-size: clamp(22px, 2.6vw, 28px);
+  font-size: clamp(30px, 3.6vw, 42px);
   line-height: 1.2;
   letter-spacing: 0.01em;
   color: var(--orange);
@@ -802,6 +814,37 @@ h2.ingangTitle {
 
 h2.ingangTitle span {
   white-space: nowrap;
+}
+
+.introPad.introPad,
+.work.work {
+  padding-left: clamp(20px, 4vw, 48px);
+  padding-right: clamp(20px, 4vw, 48px);
+}
+
+.start.startLight {
+  background: var(--off);
+  color: var(--stark-black);
+}
+
+.startLight .startTitle,
+.startLight .deskLead,
+.startLight .deskDo p,
+.startLight .ticketFacts,
+.startLight .ticketPrice {
+  color: var(--stark-black);
+}
+
+.startLight .startEyebrow,
+.startLight .deskDo h3,
+.startLight .startDateYear,
+.startLight .ticketDot {
+  color: var(--stark-black);
+}
+
+.startLight .deskDo,
+.startLight .ticketPrice {
+  border-top-color: rgba(24, 26, 24, 0.18);
 }
 
 .ingangen article {

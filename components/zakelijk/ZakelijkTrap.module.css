@@ -1,0 +1,253 @@
+.trap {
+  --shift: 16px;
+  --rail: 13px;
+  --gutter: 18px;
+  position: relative;
+}
+
+.rail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.railPath {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 3;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+}
+
+.head {
+  margin: 0 0 clamp(36px, 5vw, 64px);
+}
+
+.blockTitle {
+  margin: 0;
+  font-family: var(--font-bronz), var(--font-display), sans-serif;
+  font-weight: 400;
+  font-size: clamp(32px, 4.8vw, 64px);
+  line-height: 0.95;
+  letter-spacing: var(--display-tracking);
+  text-transform: uppercase;
+  color: var(--off);
+  -webkit-text-fill-color: var(--off);
+  -webkit-text-stroke: 0;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: clamp(18px, 2.5vw, 28px) 0 0;
+  font-family: var(--font-body), sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: rgba(247, 245, 242, 0.82);
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 6vw, 72px);
+}
+
+.step {
+  position: relative;
+}
+
+.step1 {
+  margin-left: var(--shift);
+}
+
+.step2 {
+  margin-left: calc(2 * var(--shift));
+}
+
+.ring {
+  position: absolute;
+  left: calc(-1 * var(--gutter));
+  top: 0.22em;
+  width: var(--rail);
+  height: var(--rail);
+  box-sizing: border-box;
+  border: 2px solid var(--orange);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.stepBody {
+  min-width: 0;
+}
+
+.stepTitle {
+  position: relative;
+  margin: 0 0 clamp(16px, 2vw, 22px);
+  font-family: var(--font-bronz), var(--font-display), sans-serif;
+  font-weight: 400;
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 0.95;
+  letter-spacing: var(--display-tracking);
+  text-transform: uppercase;
+  color: var(--off);
+  text-wrap: balance;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2vw, 28px);
+  min-width: 0;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #111;
+}
+
+.photoImg {
+  object-fit: cover;
+}
+
+.copy {
+  min-width: 0;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-bronz), var(--font-display), sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: var(--display-tracking);
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--off);
+}
+
+.namePart,
+.keep {
+  white-space: nowrap;
+}
+
+.label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55em 0.7em;
+  margin: 0.55em 0 0;
+  font-family: var(--font-body), sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--stark-grey);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28em 0.55em;
+  border: 1px solid var(--orange);
+  color: var(--orange);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.fit {
+  margin: 0.9em 0 0;
+  max-width: 42em;
+  font-family: var(--font-body), sans-serif;
+  font-size: var(--stark-body);
+  font-weight: 400;
+  line-height: 1.65;
+  color: rgba(247, 245, 242, 0.82);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 0.9em;
+  font-family: var(--font-body), sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--orange);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.moreArrow {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.tail {
+  position: relative;
+  height: 56px;
+  margin-left: calc(2 * var(--shift));
+}
+
+.mark {
+  position: absolute;
+  left: calc(-1 * var(--gutter));
+  top: 22px;
+  width: var(--rail);
+  height: var(--rail);
+  display: grid;
+  place-items: center;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+@media (min-width: 768px) {
+  .trap {
+    --shift: 72px;
+  }
+
+  .row {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .photo {
+    flex: 0 0 46%;
+  }
+
+  .copy {
+    flex: 1 1 auto;
+    padding-top: 2px;
+  }
+}
+
+@media (min-width: 900px) {
+  .lead {
+    font-size: 20px;
+  }
+
+  .name {
+    font-size: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .railPath {
+    stroke-dashoffset: 0 !important;
+  }
+}

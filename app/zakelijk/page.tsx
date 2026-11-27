@@ -2,15 +2,12 @@ import StarkImage from '@/components/StarkImage'
 import Footer from '@/components/Footer'
 import FaqList from '@/components/faq/FaqList'
 import FaqJsonLd from '@/components/FaqJsonLd'
-import AanbodFeatureCard from '@/components/aanbod/AanbodFeatureCard'
-import aanbodStyles from '@/components/AanbodSection.module.css'
 import quoteStyles from '@/components/ContentQuoteBlock.module.css'
 import introStyles from '@/components/IntroSection.module.css'
-import { zakelijkSoloRoutes } from '@/components/zakelijk/zakelijk-solo-routes'
 import HoeHetBegintSection from '@/components/zakelijk/HoeHetBegintSection'
+import ZakelijkTrap from '@/components/zakelijk/ZakelijkTrap'
 import TestimonialsSection from '@/components/testimonials/TestimonialsSection'
 import { heroQuotePatrick } from '@/components/testimonials/testimonials-data'
-import IntroClose from '@/components/IntroClose'
 import {
   ZAKELIJK_FAQ,
   ZAKELIJK_HERO,
@@ -140,29 +137,12 @@ export default function ZakelijkPage() {
         className={`${styles.section} ${styles.sectionBlack} ${pageStyles.ingangen}`}
         aria-label={ZAKELIJK_INTRO.closeLine1}
       >
-        <div className={pageStyles.routesHead}>
-          <div className={pageStyles.introCloseFlush}>
-            <IntroClose
-              wrap
-              align="start"
-              wide
-              tone="dark"
-              line1={ZAKELIJK_INTRO.closeLine1}
-              line2={ZAKELIJK_INTRO.closeLine2}
-            />
-          </div>
-          <p className={pageStyles.routesLead}>
-            {ZAKELIJK_INTRO.routesLead.map((line) => (
-              <span key={line} className={pageStyles.routesLeadLine}>{line}</span>
-            ))}
-          </p>
-        </div>
-        <div className={`${aanbodStyles.cardsAndCta} ${aanbodStyles.cardsAndCtaCentered} ${pageStyles.ingangGrid}`}>
-          {zakelijkSoloRoutes.map((track) => (
-            <AanbodFeatureCard key={track.id} track={track} />
-          ))}
-        </div>
+        <ZakelijkTrap />
       </section>
+
+      <HoeHetBegintSection wide light />
+
+      <TestimonialsSection hero={heroQuotePatrick} items={[]} narrow unifiedDark />
 
       <section
         className={`${quoteStyles.section} ${quoteStyles.sectionLight} ${pageStyles.work} ${pageStyles.introRoom}`}
@@ -196,7 +176,7 @@ export default function ZakelijkPage() {
                         {paragraph}
                       </p>
                     ))}
-                    <p className={`${pageStyles.workText} ${pageStyles.workMark}`}>{beat.mark}</p>
+                    <p className={`${pageStyles.workText} ${pageStyles.workClose}`}>{beat.mark}</p>
                     {index === ZAKELIJK_WERK.beats.length - 1 ? (
                       <p className={pageStyles.workRestart}>
                         <svg
@@ -218,10 +198,6 @@ export default function ZakelijkPage() {
           </div>
         </div>
       </section>
-
-      <HoeHetBegintSection wide />
-
-      <TestimonialsSection hero={heroQuotePatrick} items={[]} narrow alignStart spine light />
 
       <section className={styles.faqSection} aria-label="Goede vragen">
         <header className={styles.sectionQuoteHead}>
