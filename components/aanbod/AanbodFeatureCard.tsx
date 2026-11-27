@@ -14,9 +14,33 @@ function isMenuLink(part: string | MenuLink): part is MenuLink {
   return typeof part !== 'string'
 }
 
+function TileTitle({ text }: { text: string }) {
+  const at = text.indexOf(' & ')
+  if (at >= 0) {
+    return (
+      <>
+        <span className={styles.mediaLabelLine}>
+          {text.slice(0, at)}
+          {' &'}
+        </span>{' '}
+        <span className={styles.mediaLabelLine}>{text.slice(at + 3)}</span>
+      </>
+    )
+  }
+  const lv = text.search(/lv/i)
+  if (lv < 0) return text
+  return (
+    <>
+      {text.slice(0, lv + 1)}
+      <span className={styles.kernV}>{text[lv + 1]}</span>
+      {text.slice(lv + 2)}
+    </>
+  )
+}
+
 type AanbodFeatureCardProps = {
   track: AanbodTrack
-  /** Lange naam naast het cijfer, zodat die op een smalle tegel heel blijft. */
+  /** Lange naam op een smalle tegel. De letter wordt kleiner zodat het woord heel blijft. */
   fitTitle?: boolean
   /** Zelfde tegel, op een crème sectie. De lichte rand van de andere pagina's verdwijnt daar. */
   onLight?: boolean
@@ -69,7 +93,9 @@ export default function AanbodFeatureCard({ track, fitTitle = false, onLight = f
           style={Object.keys(imageStyle).length ? imageStyle : undefined}
         />
         <div className={styles.mediaLabelBlock}>
-          <span className={styles.mediaLabel}>{mediaLabel}</span>
+          <span className={styles.mediaLabel}>
+            <TileTitle text={mediaLabel} />
+          </span>
           {track.mediaSubLabel ? (
             <span
               className={`${styles.mediaSubLabel}${
@@ -80,9 +106,6 @@ export default function AanbodFeatureCard({ track, fitTitle = false, onLight = f
             </span>
           ) : null}
         </div>
-        <span className={styles.index} aria-hidden>
-          {track.num}
-        </span>
       </div>
 
       <div className={styles.panel}>

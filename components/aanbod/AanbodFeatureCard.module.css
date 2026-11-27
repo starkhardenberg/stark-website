@@ -70,6 +70,7 @@
   overflow: hidden;
   flex-shrink: 0;
   border-radius: 0;
+  container-type: inline-size;
 }
 
 .image {
@@ -84,7 +85,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.12em;
-  max-width: calc(100% - clamp(80px, 14vw, 120px));
+  max-width: calc(100% - 2 * clamp(16px, 2.5vw, 24px));
 }
 
 .mediaLabel {
@@ -97,6 +98,24 @@
   color: var(--off);
   text-shadow: 0 2px 18px rgba(33, 36, 49, 0.72);
   white-space: pre-line;
+  hyphens: none;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+
+.mediaLabelBlock .mediaLabel {
+  font-size: min(
+    clamp(36px, 7.2vw, 68px),
+    calc((100cqi - 2 * clamp(16px, 2.5vw, 24px)) / 5.1)
+  );
+}
+
+.mediaLabelLine {
+  white-space: nowrap;
+}
+
+.kernV {
+  margin-left: -0.36em;
 }
 
 .mediaSubLabel {
@@ -385,19 +404,12 @@ button.menuInlineLink {
   color: var(--stark-grey);
 }
 
-/* Lange tegelnaam blijft heel naast het cijfer. */
-.cardFitTitle .media {
-  container-type: inline-size;
-}
-
 @media (min-width: 900px) {
-  .cardFitTitle .mediaLabelBlock {
-    max-width: calc(100% - 96px);
-  }
-
   .cardFitTitle .mediaLabel {
-    font-size: clamp(26px, 11cqi, 68px);
-    white-space: nowrap;
+    font-size: min(
+      clamp(36px, 7.2vw, 68px),
+      calc((100cqi - 2 * clamp(16px, 2.5vw, 24px)) / 7.3)
+    );
   }
 
   .media {
