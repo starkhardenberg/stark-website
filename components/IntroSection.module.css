@@ -232,6 +232,7 @@ p.positioning {
   padding: clamp(22px, 3.5vw, 32px) clamp(18px, 3vw, 28px);
   background: var(--off);
   border-bottom: 1px solid rgba(33, 36, 49, 0.1);
+  color: #0a0a0a;
   overflow: hidden;
 }
 
@@ -255,14 +256,14 @@ p.positioning {
 }
 
 .regelNum {
-  font-family: var(--font-display), sans-serif;
-  font-weight: 700;
-  font-size: clamp(52px, 10vw, 96px);
-  line-height: 0.9;
-  padding-top: 0.06em;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: var(--outline-stroke-display) var(--stark-black);
+  font-family: var(--font-bronz), var(--font-display), sans-serif;
+  font-weight: 400;
+  font-size: clamp(20px, 3.6vw, 34px);
+  line-height: 0.98;
+  letter-spacing: var(--display-tracking);
+  color: currentColor;
+  -webkit-text-fill-color: currentColor;
+  -webkit-text-stroke: 0;
 }
 
 .regelCopy {
@@ -280,7 +281,7 @@ p.positioning {
   line-height: 0.98;
   letter-spacing: var(--display-tracking);
   text-transform: uppercase;
-  color: #0a0a0a;
+  color: currentColor;
 }
 
 .regelLeadLine {

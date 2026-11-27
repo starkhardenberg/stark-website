@@ -321,8 +321,8 @@ a.button.buttonWide:global(.starkCtaPrimary) {
   border-radius: 50%;
   background: var(--orange);
   color: inherit;
-  font-family: var(--font-display), sans-serif;
-  font-weight: 700;
+  font-family: var(--font-bronz), var(--font-display), sans-serif;
+  font-weight: 400;
   font-size: var(--num-mark);
   font-variant-numeric: tabular-nums;
   line-height: 1;
@@ -353,42 +353,6 @@ a.button.buttonWide:global(.starkCtaPrimary) {
 .sec[data-num='07'] { --stamp-turn: -8deg; }
 .sec[data-num='08'] { --stamp-turn: 11deg; }
 .sec[data-num='09'] { --stamp-turn: -9deg; }
-
-.num[data-num='01'] .numInk {
-  transform: translate(-0.46em, -0.32em) rotate(var(--stamp-turn));
-}
-
-.num[data-num='02'] .numInk {
-  transform: translate(0.42em, -0.38em) rotate(var(--stamp-turn));
-}
-
-.num[data-num='03'] .numInk {
-  transform: translate(-0.36em, 0.4em) rotate(var(--stamp-turn));
-}
-
-.num[data-num='04'] .numInk {
-  transform: translate(0.46em, 0.32em) rotate(var(--stamp-turn));
-}
-
-.num[data-num='05'] .numInk {
-  transform: translate(-0.52em, 0.06em) rotate(var(--stamp-turn));
-}
-
-.num[data-num='06'] .numInk {
-  transform: translate(0.16em, -0.48em) rotate(var(--stamp-turn));
-}
-
-.num[data-num='07'] .numInk {
-  transform: translate(0.38em, 0.4em) rotate(var(--stamp-turn));
-}
-
-.num[data-num='08'] .numInk {
-  transform: translate(-0.2em, -0.46em) rotate(var(--stamp-turn));
-}
-
-.num[data-num='09'] .numInk {
-  transform: translate(0.46em, -0.1em) rotate(var(--stamp-turn));
-}
 
 .h2 {
   margin: 0;
@@ -829,12 +793,12 @@ a.button.buttonWide:global(.starkCtaPrimary) {
 .quote {
   margin: 0;
   max-width: 28ch;
-  font-family: var(--font-display), sans-serif;
-  font-weight: 700;
-  font-size: 28px;
-  line-height: 1.08;
-  letter-spacing: 0.005em;
-  text-transform: uppercase;
+  font-family: var(--font-quote), var(--font-body), sans-serif;
+  font-weight: 600;
+  font-size: clamp(22px, 2.6vw, 36px);
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .quote::before {
@@ -1185,11 +1149,6 @@ a.button.buttonWide:global(.starkCtaPrimary) {
 
   .proofText {
     padding: 72px 64px;
-  }
-
-  .quote {
-    max-width: 16ch;
-    font-size: clamp(34px, 4.6vw, 60px);
   }
 
   .proofPhotoWrap.proofPhotoStory {
