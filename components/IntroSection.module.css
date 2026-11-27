@@ -110,17 +110,13 @@
 }
 
 .closeOutline {
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: var(--outline-stroke-display) var(--stark-black);
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+  -webkit-text-stroke: 0;
 }
 
 .closeOnDark {
   color: var(--off);
-}
-
-.closeOnDark .closeOutline {
-  -webkit-text-stroke-color: var(--off);
 }
 
 .closeDisplayWrap .closeLine {
@@ -501,9 +497,5 @@ button.inlineLink {
   .closePair .closeLine {
     max-width: none;
     width: 100%;
-  }
-
-  .closeOutline {
-    -webkit-text-stroke-width: 1.1px;
   }
 }
