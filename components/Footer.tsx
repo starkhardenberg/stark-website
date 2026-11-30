@@ -77,7 +77,7 @@ export default function Footer({
               />
             </p>
             <p className={styles.tagline}>
-              Krachttraining en coaching in Hardenberg. Kleine groepen, een coach naast je.
+              Krachttraining en coaching in Hardenberg, sinds 2013. Voor je lijf, je kop en je bedrijf.
             </p>
             <p className={styles.since}>
               <span style={{ color: 'var(--ink)' }}>Wi&apos;j bint STARK!</span>

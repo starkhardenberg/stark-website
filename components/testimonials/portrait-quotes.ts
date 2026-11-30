@@ -71,7 +71,7 @@ export const homepagePeople: PortraitPerson[] = [
   {
     id: 'amanda',
     name: heroQuoteAmanda.name,
-    image: heroQuoteAmanda.image,
+    image: '/images/quotes/amanda.jpg',
     text: heroQuoteAmanda.text,
     context: 'Momentum traject',
     studio: false,

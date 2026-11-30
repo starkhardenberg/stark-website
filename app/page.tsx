@@ -2,6 +2,7 @@ import HeroSection from '@/components/HeroSection'
 import IntroSection from '@/components/IntroSection'
 import FilmSection from '@/components/FilmSection'
 import AanbodSection from '@/components/AanbodSection'
+import HomeNotes from '@/components/home/HomeNotes'
 import OverSection from '@/components/OverSection'
 import ResultatenSection from '@/components/ResultatenSection'
 import WijBintStark from '@/components/WijBintStark'
@@ -23,6 +24,7 @@ export default function Home() {
       <HeroSection />
       <IntroSection />
       <AanbodSection />
+      <HomeNotes />
       <FilmSection />
       <OverSection />
       <ResultatenSection />

@@ -79,13 +79,13 @@ export default function TeamPage() {
         <div className={styles.groupBandInner}>
           <div className={styles.groupBandMedia}>
             <StarkImage
-              src="/images/team-home.jpg"
-              alt="Het STARK! team, lachend voor het logo in zwart-wit"
+              src="/images/foto-team-mooie-plaatjes.jpg"
+              alt="Vrouw tilt een stang in de zaal van STARK!"
               fill
               className={styles.groupBandImg}
               sizes="(min-width: 900px) 56vw, 100vw"
             />
-            <GroupPhotoFrame />
+            <GroupPhotoFrame ink="var(--stark-accent)" />
           </div>
           <div className={styles.groupCredit}>
             <h2 id="credit-heading" className={styles.groupCreditTitle}>

@@ -1,4 +1,5 @@
 .over {
+  overflow-x: clip;
   padding: clamp(64px, 9vw, 104px) clamp(20px, 4vw, 48px);
   border-top: 1px solid rgba(33, 36, 49, 0.1);
   background: var(--off);
@@ -11,24 +12,21 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
-}
-
-.measure {
-  display: grid;
-  grid-template-columns: min-content;
-  justify-content: center;
-  max-width: 100%;
-  gap: clamp(32px, 5vw, 48px);
+  align-items: flex-start;
+  gap: 0;
 }
 
 .banner {
-  width: max-content;
+  width: 100%;
   max-width: 100%;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.label {
+  margin-top: clamp(12px, 2vw, 18px);
 }
 
 .heading {
@@ -37,7 +35,7 @@
   max-width: 100%;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.04em;
   font-family: var(--font-bronz), var(--font-display), sans-serif;
   font-weight: 400;
@@ -61,8 +59,42 @@
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  max-width: 100%;
+  max-width: 56ch;
+  margin-top: 48px;
   text-align: left;
+}
+
+.photoWrap {
+  width: 100%;
+  margin-top: 56px;
+}
+
+.photoBox {
+  display: block;
+  width: 100%;
+}
+
+.photo {
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 640px) {
+  .photoWrap {
+    aspect-ratio: 3 / 1;
+    overflow: hidden;
+  }
+
+  .photoBox {
+    height: 100%;
+  }
+
+  .photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 12%;
+  }
 }
 
 .body {
@@ -79,7 +111,7 @@
 }
 
 .body:last-of-type {
-  margin-bottom: clamp(28px, 4vw, 36px);
+  margin-bottom: 0;
 }
 
 .teamCta {
@@ -97,6 +129,7 @@
   color: var(--navy);
   background: transparent;
   line-height: 1.35;
+  margin-top: 32px;
   max-width: 100%;
   transition:
     background 0.18s ease,
@@ -134,28 +167,9 @@
   }
 }
 
-.signoff {
-  margin-top: clamp(36px, 5vw, 52px);
-  padding-top: clamp(20px, 3vw, 28px);
-  border-top: 1px solid rgba(17, 17, 17, 0.1);
-  box-sizing: border-box;
-  width: 100%;
-  max-width: none;
-  text-align: left;
-}
-
 @media (max-width: 720px) {
-  .measure {
-    width: 100%;
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .banner,
-  .heading {
-    width: 100%;
-  }
-
   .headingLine {
     white-space: normal;
   }
 }
+

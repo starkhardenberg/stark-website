@@ -24,6 +24,13 @@ const barlow = Barlow({
   display: 'swap',
 })
 
+const barlowBold = Barlow({
+  subsets: ['latin'],
+  weight: '700',
+  variable: '--font-body-bold',
+  display: 'swap',
+})
+
 const bronz = localFont({
   src: [
     {
@@ -58,7 +65,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="nl" className={`${barlowCondensed.variable} ${barlow.variable} ${bronz.variable}`}>
+    <html lang="nl" className={`${barlowCondensed.variable} ${barlow.variable} ${barlowBold.variable} ${bronz.variable}`}>
       <head>
         <link rel="preconnect" href="https://player.vimeo.com" />
         <link rel="preconnect" href="https://i.vimeocdn.com" />

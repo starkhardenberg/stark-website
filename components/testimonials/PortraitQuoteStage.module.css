@@ -36,6 +36,7 @@
   position: relative;
   z-index: 2;
   padding: 28px 22px 40px;
+  column-gap: 28px;
 }
 
 @media (min-width: 900px) {
@@ -46,7 +47,8 @@
   }
 
   .strip.stripInCopy:has(li:nth-child(4):last-child),
-  .strip.stripInCopy:has(li:nth-child(5):last-child) {
+  .strip.stripInCopy:has(li:nth-child(5):last-child),
+  .strip.stripInCopy:has(li:nth-child(6):last-child) {
     padding-right: 28px;
   }
 
@@ -55,6 +57,16 @@
   }
 
   .stripInCopy .name {
+    color: var(--off);
+  }
+
+  .stripInCopy .tileActive .name {
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .stripInCopy .name.nameOnLight,
+  .stripInCopy .tileActive .name.nameOnLight {
     color: var(--navy);
   }
 }
@@ -153,6 +165,11 @@
   margin: 0;
 }
 
+.dienstPair {
+  grid-area: 1 / 1;
+  align-self: start;
+}
+
 .dienstQuote p {
   grid-area: 1 / 1;
   align-self: start;
@@ -176,19 +193,14 @@
 }
 
 .dienstCite {
-  display: grid;
-  margin-top: 22px;
+  display: block;
+  margin-top: 16px;
   font-family: var(--font-body), sans-serif;
   font-weight: 700;
   font-size: 14px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--orange);
-}
-
-.dienstCite span {
-  grid-area: 1 / 1;
-  align-self: start;
 }
 
 .hold {
@@ -222,7 +234,34 @@
   }
 }
 
+.rosterIntro {
+  padding: clamp(64px, 9vw, 104px) clamp(22px, 4vw, 48px) 0;
+}
+
+.rosterIntroCenter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.reviewsHome {
+  display: flex;
+  justify-content: center;
+  padding: clamp(28px, 4vw, 40px) clamp(22px, 4vw, 48px) clamp(56px, 8vw, 80px);
+}
+
 @media (min-width: 900px) {
+  .dienstPair {
+    display: contents;
+  }
+
+  .dienstCite {
+    grid-area: 2 / 1;
+    align-self: start;
+    margin-top: 22px;
+  }
+
   .dienstQuote p {
     font-size: clamp(40px, 3.2vw, 48px);
   }
@@ -230,6 +269,14 @@
   .strip {
     grid-template-columns: repeat(var(--portrait-count), minmax(0, 210px));
     gap: 22px 0;
+  }
+
+  .strip.stripInCopy {
+    column-gap: 36px;
+  }
+
+  .reviewsHome {
+    padding-top: 96px;
   }
 }
 

@@ -1,0 +1,101 @@
+.title {
+  container-type: inline-size;
+  width: 100%;
+  margin: 8px 0 calc(64px - clamp(18px, 2.6vw, 28px) - 0.129em);
+  font-family: var(--font-bronz), var(--font-display), sans-serif;
+  font-weight: 400;
+  font-size: min(var(--stark-section-statement), 6.15cqi);
+  line-height: 0.96;
+  letter-spacing: var(--display-tracking);
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.line {
+  display: block;
+  white-space: nowrap;
+}
+
+.line + .line {
+  margin-top: 0.72em;
+}
+
+.valt {
+  display: inline-block;
+  transform-origin: left bottom;
+  margin-right: 0.37em;
+  transform: rotate(11deg) translateY(0.1em);
+}
+
+.word {
+  display: inline-block;
+  perspective: 480px;
+  white-space: nowrap;
+}
+
+.letter {
+  display: inline-block;
+  transform-origin: center bottom;
+  transform: rotateX(0deg);
+}
+
+.armed .valt {
+  transform: none;
+}
+
+.armed .letter {
+  transform: rotateX(-90deg);
+}
+
+.play .valt {
+  animation: valtKip 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s both;
+}
+
+.play .letter {
+  animation: letterRise 1s linear both;
+}
+
+@keyframes valtKip {
+  0% {
+    transform: rotate(0deg) translateY(0);
+  }
+  48% {
+    transform: rotate(16deg) translateY(0.14em);
+  }
+  74% {
+    transform: rotate(6deg) translateY(0.05em);
+  }
+  100% {
+    transform: rotate(11deg) translateY(0.1em);
+  }
+}
+
+@keyframes letterRise {
+  0% {
+    transform: rotateX(-90deg);
+  }
+  70% {
+    transform: rotateX(10deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+@media (min-width: 900px) {
+  .title {
+    margin-bottom: calc(96px - clamp(18px, 2.6vw, 28px) - 0.115em);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .valt {
+    animation: none;
+    transform: rotate(11deg) translateY(0.1em);
+  }
+
+  .letter {
+    animation: none;
+    transform: none;
+  }
+}

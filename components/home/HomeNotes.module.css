@@ -1,0 +1,333 @@
+.section {
+  background: var(--off);
+  color: var(--navy);
+  padding: clamp(64px, 9vw, 104px) 0 clamp(56px, 8vw, 88px);
+  overflow-x: clip;
+}
+
+.inner {
+  padding-left: clamp(20px, 4vw, 48px);
+  padding-right: clamp(20px, 4vw, 48px);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-bronz), var(--font-display), sans-serif;
+  font-weight: 400;
+  font-size: var(--stark-section-statement);
+  line-height: 0.94;
+  letter-spacing: var(--display-tracking);
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.label {
+  margin-top: clamp(14px, 2vw, 20px);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 34px 0;
+  margin-top: clamp(28px, 4vw, 44px);
+  padding: 28px 0 16px;
+}
+
+.card {
+  width: 91%;
+  min-width: 0;
+  perspective: 1200px;
+  transform: rotate(var(--note-turn));
+}
+
+.card:nth-child(odd) {
+  margin-right: 9%;
+}
+
+.card:nth-child(even) {
+  margin-left: 9%;
+}
+
+.innerCard {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+}
+
+.flipped .innerCard {
+  transform: rotateY(180deg);
+}
+
+.front,
+.back {
+  grid-area: 1 / 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow:
+    0 1px 0 rgba(24, 26, 24, 0.06),
+    0 12px 26px rgba(24, 26, 24, 0.12);
+}
+
+.front {
+  justify-content: space-between;
+  border: 0;
+  background: #ffffff;
+  color: #181a18;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  appearance: none;
+  padding: 38px 28px 20px;
+}
+
+.back {
+  background: #ffffff;
+  padding: 34px 28px 18px;
+  gap: 16px;
+  transform: rotateY(180deg);
+  pointer-events: none;
+}
+
+.flipped .front {
+  pointer-events: none;
+}
+
+.flipped .back {
+  pointer-events: auto;
+}
+
+.tape {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  z-index: 2;
+  width: 104px;
+  height: 28px;
+  background: rgba(214, 205, 186, 0.72);
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    96% 14%,
+    100% 28%,
+    96% 43%,
+    100% 57%,
+    96% 71%,
+    100% 86%,
+    100% 100%,
+    0% 100%,
+    4% 86%,
+    0% 71%,
+    4% 57%,
+    0% 43%,
+    4% 28%,
+    0% 14%
+  );
+  transform: translateX(-50%) rotate(var(--note-tape));
+  pointer-events: none;
+}
+
+.frontText {
+  font-family: var(--font-body-bold), var(--font-body), sans-serif;
+  font-weight: 700;
+  font-size: 23px;
+  line-height: 1.22;
+  color: #181a18;
+}
+
+.flipHint {
+  align-self: flex-end;
+  font-family: var(--font-body), sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.2;
+  color: #5e5d58;
+}
+
+.answer {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-family: var(--font-body), sans-serif;
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #181a18;
+  pointer-events: none;
+}
+
+.inlineLink {
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #8d8c86;
+  text-underline-offset: 4px;
+  padding: 8px 0;
+  margin: -8px 0;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.app {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  font-family: var(--font-body-bold), var(--font-body), sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.2;
+  color: #181a18;
+  text-decoration: underline;
+  text-decoration-color: #ea5c1f;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+.backClose {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.front:focus-visible,
+.inlineLink:focus-visible,
+.app:focus-visible {
+  outline: 2px solid var(--stark-accent);
+  outline-offset: 3px;
+}
+
+.backClose:focus-visible {
+  outline: 2px solid var(--stark-accent);
+  outline-offset: -6px;
+}
+
+.close {
+  margin-top: 51px;
+}
+
+.closeLine {
+  margin: 0;
+  font-family: var(--font-bronz), var(--font-display), sans-serif;
+  font-weight: 400;
+  font-size: clamp(24px, calc(1.33vw + 19px), 36px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--navy);
+  text-wrap: balance;
+}
+
+.closeLead {
+  display: block;
+}
+
+.closeActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.closeWhatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 18px;
+  background: var(--stark-accent);
+  color: var(--stark-black);
+  font-family: var(--font-body), sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.closeCall {
+  margin: 0;
+  font-family: var(--font-body), sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #3a3a3a;
+}
+
+.closeCall a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--stark-accent);
+  text-underline-offset: 3px;
+}
+
+.closeWhatsapp:focus-visible,
+.closeCall a:focus-visible {
+  outline: 2px solid var(--stark-accent);
+  outline-offset: 3px;
+}
+
+@media (min-width: 640px) {
+  .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: initial;
+    gap: 44px 40px;
+    width: 100%;
+  }
+
+  .card,
+  .card:nth-child(odd),
+  .card:nth-child(even) {
+    width: 100%;
+    margin: 0;
+  }
+
+  .closeActions {
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px 40px;
+    max-width: 1180px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .card,
+  .card:nth-child(odd),
+  .card:nth-child(even) {
+    width: 100%;
+    max-width: var(--note-w);
+    justify-self: var(--note-align);
+    transform: translateY(var(--note-shift)) rotate(var(--note-turn));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .innerCard {
+    transition: none;
+  }
+}

@@ -9,14 +9,17 @@ const STROKE = {
   vectorEffect: 'non-scaling-stroke' as const,
 }
 
-export default function GroupPhotoFrame() {
+export default function GroupPhotoFrame({ ink }: { ink?: string }) {
   const spec = GROUP_PHOTO_FRAME_SPEC
 
   return (
     <div
       className={styles.groupBandFrameWrap}
       aria-hidden
-      style={{ transform: `rotate(${spec.rotateDeg}deg)` }}
+      style={{
+        transform: `rotate(${spec.rotateDeg}deg)`,
+        ...(ink ? { color: ink } : null),
+      }}
     >
       <svg
         className={styles.photoFrameSvg}

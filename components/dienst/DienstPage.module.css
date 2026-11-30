@@ -716,6 +716,10 @@ a.button.buttonWide:global(.starkCtaPrimary) {
   overflow: visible;
 }
 
+.proofEdge {
+  border-top: var(--stark-section-border);
+}
+
 .proofGrid {
   display: flex;
   flex-direction: column;

@@ -182,6 +182,11 @@
   text-wrap: balance;
 }
 
+.sectionHeadingOneLine {
+  max-width: none;
+  white-space: nowrap;
+}
+
 .sectionMeta {
   max-width: 40ch;
 }
@@ -354,6 +359,11 @@
 
   .sectionHeading {
     max-width: 9ch;
+  }
+
+  .sectionHeading.sectionHeadingOneLine {
+    max-width: none;
+    white-space: nowrap;
   }
 
   .innerGrid {
