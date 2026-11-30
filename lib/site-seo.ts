@@ -14,6 +14,7 @@ export const SITE_PATHS = [
   '/zakelijk/draagkracht',
   '/momentum',
   '/impact',
+  '/samen-stark',
   '/team',
   '/kennismaken',
   '/contact',

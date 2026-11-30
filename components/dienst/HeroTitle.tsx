@@ -17,6 +17,7 @@ function fitHeroTitle(title: HTMLHeadingElement) {
   const desktop = window.matchMedia('(min-width: 800px)').matches
   if (!desktop) {
     title.style.removeProperty('--hero-hang')
+    title.parentElement?.style.removeProperty('--hero-hang')
     title.style.removeProperty('font-size')
     stackParagraphs(title).forEach((sub) => {
       sub.style.removeProperty('transform')
@@ -36,12 +37,15 @@ function fitHeroTitle(title: HTMLHeadingElement) {
     const letters = line ? [...line.querySelectorAll<HTMLElement>(':scope > span')] : []
     if (letters.length < 3) {
       title.style.setProperty('--hero-hang', '0px')
+      title.parentElement?.style.setProperty('--hero-hang', '0px')
       return true
     }
     const first = letters[0].getBoundingClientRect()
     const third = letters[2].getBoundingClientRect()
     const hang = third.left - first.left + third.width * HERO_BLEED
-    title.style.setProperty('--hero-hang', `${Math.max(0, hang)}px`)
+    const hangValue = `${Math.max(0, hang)}px`
+    title.style.setProperty('--hero-hang', hangValue)
+    title.parentElement?.style.setProperty('--hero-hang', hangValue)
     if (!copy) return true
     const pad = parseFloat(getComputedStyle(copy).paddingRight) || 0
     const limit = copy.getBoundingClientRect().right - pad - 14
@@ -63,7 +67,12 @@ function fitHeroTitle(title: HTMLHeadingElement) {
 }
 
 function stackParagraphs(title: HTMLHeadingElement) {
-  return [...(title.parentElement?.querySelectorAll<HTMLElement>(':scope > p') ?? [])]
+  const parent = title.parentElement
+  if (!parent) return []
+  return [
+    ...parent.querySelectorAll<HTMLElement>(':scope > p'),
+    ...parent.querySelectorAll<HTMLElement>(':scope > [data-hero-follow]'),
+  ]
 }
 
 /** Label en subregel in het midden van de hele titel, ook de letters die over de foto hangen. */

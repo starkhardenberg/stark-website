@@ -21,6 +21,9 @@ function eventForHref(href: string): string | null {
   if (host === 'wa.me' || host === 'api.whatsapp.com') {
     return 'WhatsApp'
   }
+  if (host === 'samenstark.starkhardenberg.nl' || host === 'www.samenstark.starkhardenberg.nl') {
+    return 'Samen STARK aanmelden'
+  }
   return null
 }
 

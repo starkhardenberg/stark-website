@@ -115,15 +115,17 @@ export function Section({
   number,
   title,
   tone = 'light',
+  className,
   children,
 }: {
   number: string
-  title: string
+  title: ReactNode
   tone?: 'light' | 'dark'
+  className?: string
   children: ReactNode
 }) {
   return (
-    <section className={tone === 'dark' ? styles.dark : styles.light}>
+    <section className={[tone === 'dark' ? styles.dark : styles.light, className].filter(Boolean).join(' ')}>
       <div className={styles.wrap}>
         <div className={styles.sec} data-num={number}>
           <div className={styles.secLead}>

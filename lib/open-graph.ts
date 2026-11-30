@@ -119,6 +119,11 @@ export const openGraphByPage = {
     description:
       'Leden, coaches en bedrijven vertellen hoe het ging. Waar ze stonden, wat ze deden en wat er nu anders is.',
   },
+  samenStark: {
+    title: 'Samen STARK! · Gratis meetrainen als duo in Hardenberg · STARK!',
+    description:
+      'Neem iemand mee of kom zelf. Twee dagen gratis meetrainen bij STARK! Hardenberg, met daarna de derde helft. Meld je aan.',
+  },
 } as const satisfies Record<string, { title: string; description: string }>
 
 const pagePathByKey: Record<keyof typeof openGraphByPage, string> = {
@@ -138,6 +143,7 @@ const pagePathByKey: Record<keyof typeof openGraphByPage, string> = {
   duurzameInzetbaarheid: '/zakelijk/duurzame-inzetbaarheid',
   draagkracht: '/zakelijk/draagkracht',
   verhalen: '/verhalen',
+  samenStark: '/samen-stark',
 }
 
 export function pageMetadata(
