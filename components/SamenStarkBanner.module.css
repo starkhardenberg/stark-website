@@ -31,9 +31,12 @@
   display: inline;
 }
 
+.mark {
+  color: var(--stark-white);
+}
+
 .emph {
-  font-family: var(--font-body-bold), var(--font-body), sans-serif;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .dot {

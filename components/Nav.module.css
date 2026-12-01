@@ -229,6 +229,10 @@
   white-space: nowrap;
 }
 
+.ctaShort {
+  display: none;
+}
+
 .cta::after {
   content: '→';
   font-size: 16px;
@@ -838,6 +842,93 @@ button.tabLink {
 
   .menuText {
     white-space: nowrap;
+  }
+}
+
+/* Telefoon: korte knoptekst, zodat logo, knop en Menu naast elkaar blijven. */
+@media (max-width: 600px) {
+  .nav,
+  .nav.navDeep,
+  .nav.navHeroBar,
+  .nav.navCenterCta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    column-gap: 8px;
+  }
+
+  .home,
+  .nav.navDeep .home,
+  .nav.navHeroBar .home,
+  .nav.navCenterCta .home,
+  .navAlignStart .home {
+    position: static;
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+
+  .logo {
+    height: 26px;
+    width: auto;
+    max-width: none;
+  }
+
+  .right,
+  .nav.navHeroBar .right,
+  .nav.navCenterCta .right,
+  .navAlignStart .right {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    min-width: max-content;
+    max-width: none;
+    margin-left: auto;
+  }
+
+  .ctaLong {
+    display: none;
+  }
+
+  .ctaShort {
+    display: inline;
+  }
+
+  .cta::after {
+    content: none;
+  }
+
+  .menuText {
+    font-size: 15px;
+  }
+
+  a.cta:global(.starkCtaNav) {
+    flex-shrink: 0;
+    font-size: 15px !important;
+    letter-spacing: 0.1em !important;
+    padding-block: 12px !important;
+    padding-inline: 12px !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media (max-width: 359px) {
+  .logo {
+    height: 20px;
+    width: auto;
+  }
+
+  .nav:not(.navLight):not(.navHeroBar) .menuText {
+    padding-inline: 8px;
+  }
+
+  a.cta:global(.starkCtaNav) {
+    letter-spacing: 0.06em !important;
+    padding-inline: 8px !important;
   }
 }
 

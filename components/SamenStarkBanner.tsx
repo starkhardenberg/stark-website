@@ -17,7 +17,7 @@ export default function SamenStarkBanner({ dates }: { dates: SamenStarkBannerDat
           <span className={styles.dot} aria-hidden="true">
             ·
           </span>
-          Dit doen we maar 2× per jaar
+          <span className={styles.mark}>Dit doen we maar 2× per jaar</span>
           <span className={styles.dot} aria-hidden="true">
             ·
           </span>
@@ -28,7 +28,7 @@ export default function SamenStarkBanner({ dates }: { dates: SamenStarkBannerDat
           <span className={styles.dot} aria-hidden="true">
             ·
           </span>
-          <span className={styles.emph}>Maar 2× per jaar →</span>
+          <span className={`${styles.mark} ${styles.emph}`}>Maar 2× per jaar →</span>
         </span>
       </a>
     </>

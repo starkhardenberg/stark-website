@@ -121,6 +121,7 @@ export default function Nav({
   const onSamenStark = pathname === '/samen-stark'
   const resolvedCtaLabel = onSamenStark ? 'Kies je les' : ctaLabel
   const resolvedCtaHref = onSamenStark ? BOOKINGS_URL : ctaHref
+  const kennismakingCta = !onSamenStark && resolvedCtaLabel === CTA_KENNISMAKING_LABEL
   const routeBack =
     pathname === '/drop-in'
       ? { href: '/trainen', label: 'Trainen' }
@@ -221,7 +222,20 @@ export default function Nav({
               ) : null}
 
               {resolvedHideCta ? null : (
-                <a href={resolvedCtaHref} className={`${styles.cta} ${STARK_CTA} ${STARK_CTA_NAV} ${STARK_CTA_PRIMARY}`}>{resolvedCtaLabel}</a>
+                <a
+                  href={resolvedCtaHref}
+                  className={`${styles.cta} ${STARK_CTA} ${STARK_CTA_NAV} ${STARK_CTA_PRIMARY}`}
+                  aria-label={kennismakingCta ? 'Plan kennismaking' : undefined}
+                >
+                  {kennismakingCta ? (
+                    <>
+                      <span className={styles.ctaLong}>{resolvedCtaLabel}</span>
+                      <span className={styles.ctaShort}>Kennismaken</span>
+                    </>
+                  ) : (
+                    resolvedCtaLabel
+                  )}
+                </a>
               )}
             </>
           ) : null}
