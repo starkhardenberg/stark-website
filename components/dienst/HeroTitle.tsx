@@ -28,6 +28,7 @@ function fitHeroTitle(title: HTMLHeadingElement) {
     })
     copy?.style.removeProperty('padding-top')
     copy?.style.removeProperty('justify-content')
+    title.parentElement?.style.setProperty('--hero-title', getComputedStyle(title).fontSize)
     return 0
   }
   const line = title.querySelector<HTMLElement>('[data-hero-line="1"]')
@@ -61,8 +62,9 @@ function fitHeroTitle(title: HTMLHeadingElement) {
     guard += 1
   }
 
-  clearNav(title, copy)
+  if (!title.hasAttribute('data-hero-keep-center')) clearNav(title, copy)
   centerSubline(title)
+  title.parentElement?.style.setProperty('--hero-title', getComputedStyle(title).fontSize)
   return 2
 }
 
@@ -183,6 +185,7 @@ export default function HeroTitle({
   breakBefore,
   centerSecondLine = false,
   centerLineInPanel = false,
+  keepCentered = false,
   className,
 }: {
   word?: string
@@ -192,6 +195,8 @@ export default function HeroTitle({
   centerSecondLine?: boolean
   /** Op iPad de zin gecentreerd onder het woord, over foto en zwart heen. */
   centerLineInPanel?: boolean
+  /** Tekstblok blijft verticaal gecentreerd. Andere pagina's schuiven de titel onder het menu. */
+  keepCentered?: boolean
   className?: string
 }) {
   const titleRef = useRef<HTMLHeadingElement>(null)
@@ -237,6 +242,7 @@ export default function HeroTitle({
     <h1
       ref={titleRef}
       data-center-line={centerLineInPanel ? '' : undefined}
+      data-hero-keep-center={keepCentered ? '' : undefined}
       className={[
         styles.heroTitle,
         hasBreak ? styles.heroTitleBreak : '',

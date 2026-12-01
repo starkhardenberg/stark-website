@@ -78,6 +78,7 @@ export type SamenStarkEdition = {
   when1: string
   when2: string
   closeDates: string
+  heroWhen: string
 }
 
 function utcNoon(iso: string): Date {
@@ -128,5 +129,8 @@ export function nextSamenStarkEdition(today = amsterdamTodayIso()): SamenStarkEd
     closeDates: sameMonth
       ? `${first.weekday} ${first.day} en ${second.weekday} ${second.day} ${first.month}`
       : `${first.weekday} ${first.day} ${first.month} en ${second.weekday} ${second.day} ${second.month}`,
+    heroWhen: sameMonth
+      ? `${cap(first.weekday)} ${first.day} en ${second.weekday} ${second.day} ${first.month}`
+      : `${cap(first.weekday)} ${first.day} ${first.month} en ${second.weekday} ${second.day} ${second.month}`,
   }
 }

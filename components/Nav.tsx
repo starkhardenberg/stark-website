@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { usePathname } from 'next/navigation'
+import { BOOKINGS_URL } from '@/content/samen-stark'
 import { CTA_KENNISMAKING_LABEL, hrefContactAlgemeen, hrefKennismaking } from '@/lib/contact'
 import { STARK_CTA, STARK_CTA_NAV, STARK_CTA_PRIMARY } from '@/lib/stark-cta'
 import styles from './Nav.module.css'
@@ -117,6 +118,9 @@ export default function Nav({
   }
 
   const onHome = pathname === '/'
+  const onSamenStark = pathname === '/samen-stark'
+  const resolvedCtaLabel = onSamenStark ? 'Kies je les' : ctaLabel
+  const resolvedCtaHref = onSamenStark ? BOOKINGS_URL : ctaHref
   const routeBack =
     pathname === '/drop-in'
       ? { href: '/trainen', label: 'Trainen' }
@@ -164,8 +168,8 @@ export default function Nav({
             </div>
             {resolvedHideCta ? null : (
               <div className={styles.mobileMenuFoot}>
-                <a href={ctaHref} className={`${styles.mobileCta} ${STARK_CTA} ${STARK_CTA_PRIMARY}`} onClick={() => closeMenuIfHere(ctaHref)}>
-                  {ctaLabel}
+                <a href={resolvedCtaHref} className={`${styles.mobileCta} ${STARK_CTA} ${STARK_CTA_PRIMARY}`} onClick={() => closeMenuIfHere(resolvedCtaHref)}>
+                  {resolvedCtaLabel}
                 </a>
               </div>
             )}
@@ -217,7 +221,7 @@ export default function Nav({
               ) : null}
 
               {resolvedHideCta ? null : (
-                <a href={ctaHref} className={`${styles.cta} ${STARK_CTA} ${STARK_CTA_NAV} ${STARK_CTA_PRIMARY}`}>{ctaLabel}</a>
+                <a href={resolvedCtaHref} className={`${styles.cta} ${STARK_CTA} ${STARK_CTA_NAV} ${STARK_CTA_PRIMARY}`}>{resolvedCtaLabel}</a>
               )}
             </>
           ) : null}

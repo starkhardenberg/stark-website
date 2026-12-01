@@ -78,32 +78,11 @@ function Signup({ className = '' }: { className?: string }) {
   )
 }
 
-function EditionStamp({ edition }: { edition: SamenStarkEdition }) {
-  return (
-    <div className={local.stamp} aria-hidden="true">
-      <span className={local.stampInner}>
-        <span className={local.stampDays}>{edition.stampDays}</span>
-        <span className={local.stampMonth}>{edition.month}</span>
-      </span>
-    </div>
-  )
-}
-
 function HeroWhen({ edition }: { edition: SamenStarkEdition | null }) {
-  if (!edition) return <p className={local.when}>{SAMEN_STARK_FALLBACK}</p>
   return (
-    <p className={local.when}>
-      <b>Gratis proefles</b>
-      {' · '}
-      <b>
-        {edition.weekday1Short} {edition.day1}
-      </b>
-      {' en '}
-      <b>
-        {edition.weekday2Short} {edition.day2}
-      </b>
-      {` ${edition.month} · Hardenberg`}
-    </p>
+    <div className={local.meta}>
+      {edition ? `${edition.heroWhen} · Hardenberg` : SAMEN_STARK_FALLBACK}
+    </div>
   )
 }
 
@@ -176,15 +155,20 @@ export default async function SamenStarkPage() {
               <span className={local.photoFallback} />
             )}
           </div>
-          <div className={styles.heroCopy} data-hero-copy="">
-            <div className={styles.heroStack}>
-              {edition ? <EditionStamp edition={edition} /> : null}
-              <HeroTitle className={local.samenTitle} word="SAMEN STARK!" breakBefore="STARK!" />
-              <p className={styles.heroLine}>Eerst zweten, dan eten</p>
+          <div className={`${styles.heroCopy} ${local.copy}`} data-hero-copy="">
+            <div className={`${styles.heroStack} ${local.stack}`}>
+              <HeroTitle
+                className={local.samenTitle}
+                word="SAMEN STARK!"
+                breakBefore="STARK!"
+                keepCentered
+              />
+              <div className={local.offer}>Gratis proefles</div>
               <HeroWhen edition={edition} />
               {edition ? (
-                <div className={local.heroAction} data-hero-follow="">
+                <div className={local.heroAction}>
                   <Signup />
+                  <p className={local.minute}>Gratis · aanmelden duurt een minuut</p>
                 </div>
               ) : null}
             </div>
