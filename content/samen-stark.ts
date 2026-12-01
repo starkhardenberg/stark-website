@@ -1,6 +1,6 @@
 import { amsterdamTodayIso } from './momentum-startdata'
 
-/** Eén plek voor elke "Meld je aan"-knop. */
+/** Eén plek voor elke knop "Kies je les". */
 export const BOOKINGS_URL = 'https://samenstark.starkhardenberg.nl'
 
 export const SAMEN_STARK_FALLBACK = 'De volgende editie volgt snel'
@@ -9,9 +9,9 @@ export const SAMEN_STARK_HERO = '/images/samen-stark-hero.jpg'
 
 /** Bijschriften hier aanpassen. De draaiing hoort bij de foto. */
 export const SAMEN_STARK_POLAROIDS = [
-  { src: '/images/samen-stark-duo-1.jpg', caption: 'Sanne + Lieke', turn: -7 },
-  { src: '/images/samen-stark-duo-2.jpg', caption: 'Jan + buurman', turn: 4 },
-  { src: '/images/samen-stark-duo-3.jpg', caption: 'Mo + collega', turn: -2 },
+  { src: '/images/samen-stark-duo-1.jpg', caption: 'Sanne + Lieke', turn: -7, position: 'center 18%' },
+  { src: '/images/samen-stark-duo-2.jpg', caption: 'Jan + buurman', turn: 4, position: 'center top' },
+  { src: '/images/samen-stark-duo-3.jpg', caption: 'Mo + collega', turn: -2, position: 'center 40%' },
 ] as const
 
 /**
@@ -25,28 +25,30 @@ export const SAMEN_STARK_EDITIONS = [
 
 export const SAMEN_STARK_FAQ = [
   {
-    question: 'Moet ik fit zijn om mee te doen?',
-    answer: 'Je traint op je eigen niveau. De coach past elke oefening aan.',
+    question: 'Ik ken niemand bij STARK!. Kan ik komen?',
+    answer: 'Ja. Meld je aan, dan koppelen wij je aan een lid.',
   },
   {
-    question: 'Ik ken niemand die lid is. Mag ik komen?',
-    answer: 'Ja. Meld je aan, dan koppelen wij je aan een lid dat zonder gast komt.',
+    question: 'Moet ik fit zijn?',
+    answer: 'Je traint op je eigen niveau. De trainer past elke oefening aan.',
+  },
+  {
+    question: 'Ik heb een blessure of ben wat ouder. Kan ik meedoen?',
+    answer:
+      'Ja. Vertel het de trainer aan het begin van de les, dan past hij of zij de oefeningen aan. Twijfel je? Neem dan vooraf even contact met ons op.',
+  },
+  {
+    question: 'Wat voor training is het?',
+    answer:
+      'Krachttraining en conditie in een kleine groep, met bijvoorbeeld zandzakken, sleetjes, kettlebells en stangen.',
   },
   {
     question: 'Wat kost het?',
     answer: 'Niets. Samen STARK! is gratis.',
   },
   {
-    question: 'Wat voor training is het?',
-    answer: 'Krachttraining en conditie in een kleine groep, met zandzakken, sleetjes en stangen.',
-  },
-  {
     question: 'Moet ik na afloop iets beslissen?',
     answer: 'Nee. Op de dag zelf vragen we niets van je. We bellen je pas later, om te horen hoe het was.',
-  },
-  {
-    question: 'Ik ben lid. Mag ik ook zonder gast komen?',
-    answer: 'Ja. Je bent dan de buddy van iemand die alleen komt.',
   },
 ] as const
 
@@ -114,7 +116,7 @@ export function nextSamenStarkEdition(today = amsterdamTodayIso()): SamenStarkEd
   return {
     stampDays: `${first.day}+${second.day}`,
     month: first.month,
-    weekday1Short: cap(first.weekday.slice(0, 2)),
+    weekday1Short: first.weekday.slice(0, 2),
     weekday2Short: second.weekday.slice(0, 2),
     day1: first.day,
     day2: second.day,
@@ -124,7 +126,7 @@ export function nextSamenStarkEdition(today = amsterdamTodayIso()): SamenStarkEd
     when1: `${cap(first.weekday)} ${first.day} ${first.month}`,
     when2: `${cap(second.weekday)} ${second.day} ${second.month}`,
     closeDates: sameMonth
-      ? `${cap(first.weekday)} ${first.day} en ${second.weekday} ${second.day} ${first.month}.`
-      : `${cap(first.weekday)} ${first.day} ${first.month} en ${second.weekday} ${second.day} ${second.month}.`,
+      ? `${first.weekday} ${first.day} en ${second.weekday} ${second.day} ${first.month}`
+      : `${first.weekday} ${first.day} ${first.month} en ${second.weekday} ${second.day} ${second.month}`,
   }
 }

@@ -1,11 +1,13 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import Link from 'next/link'
 import StarkImage from '@/components/StarkImage'
 import Footer from '@/components/Footer'
-import FaqList from '@/components/faq/FaqList'
+import FaqList, { type FaqItem } from '@/components/faq/FaqList'
 import FaqJsonLd from '@/components/FaqJsonLd'
 import HeroTitle from '@/components/dienst/HeroTitle'
 import { CloseStamp, Section, createPageRhythm } from '@/components/dienst/DienstParts'
+import { getGoogleReviewStats } from '@/lib/google-reviews'
 import { STARK_CTA, STARK_CTA_PRIMARY } from '@/lib/stark-cta'
 import {
   BOOKINGS_URL,
@@ -22,25 +24,47 @@ import local from './SamenStarkPage.module.css'
 const STEPS = [
   {
     label: 'Stap 1',
-    title: 'Meld je aan',
-    text: 'Bij het aanmelden zie je meteen welke lessen nog plek hebben. Vul in wie je meeneemt. Kom je alleen, vul dan \'zelf\' in.',
+    title: 'Kies je les',
+    text: 'Je ziet meteen welke lessen nog plek hebben. Aanmelden duurt een minuut.',
   },
   {
     label: 'Stap 2',
     title: 'Train als duo',
-    text: 'Je traint samen met je buddy. De coach stelt elk duo bij de start kort voor. Je doet dezelfde workout als de rest van de groep, op jouw niveau. Een extra coach heeft alle tijd voor de gasten.',
+    text: 'Je traint met een buddy: de persoon met wie je komt, of een lid dat wij aan je koppelen. De trainer past elke oefening aan op jouw niveau. Er is een extra trainer aanwezig, zodat we alle tijd hebben voor de nieuwe gezichten.',
   },
   {
     label: 'Stap 3',
     title: 'De derde helft',
-    text: 'Na de les drink je koffie of iets kouds, en er is iets lekkers en gezonds. Elk duo gaat op de foto, met bezwete koppies en al. Die foto neem je mee naar huis.',
+    text: 'Na de les is er wat warms of kouds te drinken en iets lekkers. Trots als we zijn op onze mensen, maken we na afloop graag een foto van elk duo, met bezwete koppies en al.',
   },
   {
     label: 'Stap 4',
     title: 'Na afloop',
-    text: 'Binnen drie dagen bellen wij je. We willen horen hoe het was. Wil je daarna verder? Dan plannen we samen een kennismaking.',
+    text: 'Binnen drie dagen bellen we je om te horen hoe het was. Wil je verder? Dan plannen we samen een kennismaking.',
   },
 ] as const
+
+const CONTACT_PHRASE = 'contact met ons op'
+
+function faqItems(): FaqItem[] {
+  return SAMEN_STARK_FAQ.map((item) => {
+    const splitAt = item.answer.indexOf(CONTACT_PHRASE)
+    if (splitAt === -1) return item
+    return {
+      question: item.question,
+      schemaAnswer: item.answer,
+      answer: (
+        <>
+          {item.answer.slice(0, splitAt)}
+          <Link href="/contact" className={styles.link}>
+            {CONTACT_PHRASE}
+          </Link>
+          {item.answer.slice(splitAt + CONTACT_PHRASE.length)}
+        </>
+      ),
+    }
+  })
+}
 
 function hasPublicImage(src: string) {
   return fs.existsSync(path.join(process.cwd(), 'public', src.replace(/^\//, '')))
@@ -49,7 +73,7 @@ function hasPublicImage(src: string) {
 function Signup({ className = '' }: { className?: string }) {
   return (
     <a href={BOOKINGS_URL} className={`${styles.button} ${STARK_CTA} ${STARK_CTA_PRIMARY} ${className}`}>
-      Meld je aan
+      Kies je les
     </a>
   )
 }
@@ -69,8 +93,16 @@ function HeroWhen({ edition }: { edition: SamenStarkEdition | null }) {
   if (!edition) return <p className={local.when}>{SAMEN_STARK_FALLBACK}</p>
   return (
     <p className={local.when}>
-      {edition.weekday1Short} <b>{edition.day1}</b> en {edition.weekday2Short} <b>{edition.day2}</b> {edition.month}
-      {' · Hardenberg · gratis'}
+      <b>Gratis proefles</b>
+      {' · '}
+      <b>
+        {edition.weekday1Short} {edition.day1}
+      </b>
+      {' en '}
+      <b>
+        {edition.weekday2Short} {edition.day2}
+      </b>
+      {` ${edition.month} · Hardenberg`}
     </p>
   )
 }
@@ -79,10 +111,12 @@ function Polaroid({
   src,
   caption,
   turn,
+  position,
 }: {
   src: string
   caption: string
   turn: number
+  position: string
 }) {
   const ready = hasPublicImage(src)
   return (
@@ -90,7 +124,15 @@ function Polaroid({
       <span className={local.tape} aria-hidden="true" />
       <span className={local.shot}>
         {ready ? (
-          <StarkImage src={src} alt={caption} fill quality={85} sizes="(min-width: 800px) 240px, 52vw" />
+          <StarkImage
+            src={src}
+            alt=""
+            fill
+            unaltered
+            quality={85}
+            sizes="(min-width: 800px) 240px, 52vw"
+            style={{ objectPosition: position }}
+          />
         ) : null}
       </span>
       <figcaption className={local.caption}>{caption}</figcaption>
@@ -98,8 +140,10 @@ function Polaroid({
   )
 }
 
-export default function SamenStarkPage() {
+export default async function SamenStarkPage() {
   const edition = nextSamenStarkEdition()
+  const reviews = await getGoogleReviewStats({ rating: '5', count: 78 })
+  const questions = faqItems()
   let section = 0
   const num = () => String(++section).padStart(2, '0')
   const { tone, footerTone } = createPageRhythm()
@@ -112,7 +156,7 @@ export default function SamenStarkPage() {
 
   return (
     <main className={styles.page}>
-      <FaqJsonLd items={SAMEN_STARK_FAQ} />
+      <FaqJsonLd items={questions} />
 
       <header className={styles.hero}>
         <div className={styles.heroSplit}>
@@ -121,8 +165,9 @@ export default function SamenStarkPage() {
               <StarkImage
                 className={styles.heroPhoto}
                 src={SAMEN_STARK_HERO}
-                alt="Twee mensen trainen samen bij STARK! Hardenberg"
+                alt="Training in de zaal bij STARK! Hardenberg"
                 fill
+                unaltered
                 priority
                 quality={85}
                 sizes="(min-width: 800px) 56vw, 100vw"
@@ -147,14 +192,26 @@ export default function SamenStarkPage() {
         </div>
       </header>
 
-      <Section number={num()} title="Twee dagen. Iedereen neemt iemand mee." tone={introTone}>
+      <Section number={num()} title="Kom een keer meetrainen." tone={introTone}>
         <div className={styles.prose}>
           <p>
-            Leden trainen samen met iemand die ze meenemen. Een vriendin, je zus, een collega, je buurman. Je traint een gewone STARK!-les als duo. Daarna schuif je aan bij de derde helft.
+            Twee keer per jaar zet STARK! de deur wijd open. Je traint gratis een gewone les mee, in een kleine groep met een trainer naast je. Na de les schuif je aan bij de derde helft: wat warms of kouds te drinken en iets lekkers.
           </p>
-          <p>Ken je niemand die lid is? Kom gerust zelf. Wij zorgen voor een buddy.</p>
+          <p>Kom alleen, of neem iemand mee. Kom je alleen, dan train je samen met een van onze leden.</p>
         </div>
-        <CloseStamp lines={['Jij neemt iemand mee.', 'Wij doen de rest.']} />
+        <ul className={`${styles.list} ${local.points}`}>
+          <li>
+            <b>Kleine groepen.</b> Maximaal 12 mensen, met een trainer die je ziet.
+          </li>
+          <li>
+            <b>Echt werk.</b> Krachttraining en conditie met bijvoorbeeld zandzakken, sleetjes, kettlebells en stangen.
+          </li>
+          <li>
+            <b>Sinds 2013 in Hardenberg.</b> Inmiddels {reviews.count} Google-reviews, gemiddeld {reviews.rating}{' '}
+            sterren.
+          </li>
+        </ul>
+        <CloseStamp lines={['Kom zelf.', 'Of neem iemand mee.']} />
       </Section>
 
       <Section number={num()} title="Hoe het werkt" tone={worksTone}>
@@ -181,12 +238,18 @@ export default function SamenStarkPage() {
             <CloseStamp lines={['Eerst zweten,', 'dan eten.']} />
             <p className={local.kicker}>De derde helft</p>
             <p className={local.duoText}>
-              Koffie, iets kouds en iets lekkers. Jullie duofoto gaat mee naar huis.
+              Wat warms of kouds te drinken en iets lekkers. En een foto van jullie duo, met bezwete koppies en al.
             </p>
           </div>
           <div className={local.polaroids}>
             {SAMEN_STARK_POLAROIDS.map((photo) => (
-              <Polaroid key={photo.src} src={photo.src} caption={photo.caption} turn={photo.turn} />
+              <Polaroid
+                key={photo.src}
+                src={photo.src}
+                caption={photo.caption}
+                turn={photo.turn}
+                position={photo.position}
+              />
             ))}
           </div>
         </div>
@@ -230,7 +293,7 @@ export default function SamenStarkPage() {
       </Section>
 
       <Section number={num()} title="Goede vragen" tone={faqTone}>
-        <FaqList tone={faqTone} items={SAMEN_STARK_FAQ} />
+        <FaqList tone={faqTone} items={questions} />
       </Section>
 
       <Section
@@ -238,16 +301,18 @@ export default function SamenStarkPage() {
         number={num()}
         title={
           <>
-            Neem iemand mee.
+            Kom zelf.
             <br />
-            Of kom lekker zelf.
+            Of neem iemand mee.
           </>
         }
         tone={slotTone}
       >
         <div className={styles.prose}>
           <p>
-            {edition ? `${edition.closeDates} Aanmelden duurt een minuut.` : `${SAMEN_STARK_FALLBACK}.`}
+            {edition
+              ? `Twee dagen gratis meetrainen: ${edition.closeDates}. Aanmelden duurt een minuut.`
+              : `${SAMEN_STARK_FALLBACK}.`}
           </p>
         </div>
         {edition ? <Signup className={styles.buttonSlot} /> : null}

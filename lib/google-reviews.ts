@@ -8,8 +8,12 @@ export const GOOGLE_REVIEWS = {
 const STARK_PLACE_ID = 'ChIJN33s46cByEcRNnlalW03v1c'
 const ONE_DAY_SECONDS = 60 * 60 * 24
 
-export async function getGoogleReviewStats(): Promise<{ rating: string; count: number }> {
-  const fallback = { rating: GOOGLE_REVIEWS.rating, count: GOOGLE_REVIEWS.count }
+export async function getGoogleReviewStats(
+  fallback: { rating: string; count: number } = {
+    rating: GOOGLE_REVIEWS.rating,
+    count: GOOGLE_REVIEWS.count,
+  },
+): Promise<{ rating: string; count: number }> {
   const key = process.env.GOOGLE_PLACES_API_KEY
   if (!key) return fallback
 

@@ -120,9 +120,9 @@ export const openGraphByPage = {
       'Leden, coaches en bedrijven vertellen hoe het ging. Waar ze stonden, wat ze deden en wat er nu anders is.',
   },
   samenStark: {
-    title: 'Samen STARK! · Gratis meetrainen als duo in Hardenberg · STARK!',
+    title: 'Samen STARK! · Gratis proefles krachttraining in Hardenberg · STARK!',
     description:
-      'Neem iemand mee of kom zelf. Twee dagen gratis meetrainen bij STARK! Hardenberg, met daarna de derde helft. Meld je aan.',
+      'Train gratis een les mee bij STARK! Hardenberg. Kom alleen of neem iemand mee. Na afloop: de derde helft. Kies je les.',
   },
 } as const satisfies Record<string, { title: string; description: string }>
 
