@@ -7,7 +7,7 @@
   flex-direction: column;
   justify-content: flex-start;
   align-items: flex-start;
-  padding-top: calc(var(--nav-bar) + 0.15 * (190 / 1920) * 100vw);
+  padding-top: calc(var(--nav-bar) + var(--announce-gap) + 0.15 * (190 / 1920) * 100vw);
   padding-bottom: 48px;
 }
 

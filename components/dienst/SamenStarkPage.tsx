@@ -89,15 +89,23 @@ function HeroWhen({ edition }: { edition: SamenStarkEdition | null }) {
 function Polaroid({
   src,
   turn,
-  position,
+  ratio,
 }: {
   src: string
   turn: number
-  position: string
+  ratio: string
 }) {
   const ready = hasPublicImage(src)
+  const [width, height] = ratio.split('/').map((part) => Number(part.trim()))
   return (
-    <figure className={local.polaroid} style={{ ['--turn' as string]: `${turn}deg` }}>
+    <figure
+      className={local.polaroid}
+      style={{
+        ['--turn' as string]: `${turn}deg`,
+        ['--ratio' as string]: ratio,
+        ['--grow' as string]: String(width / height),
+      }}
+    >
       <span className={local.tape} aria-hidden="true" />
       <span className={local.shot}>
         {ready ? (
@@ -105,10 +113,9 @@ function Polaroid({
             src={src}
             alt=""
             fill
-            unaltered
             quality={85}
-            sizes="(min-width: 800px) 280px, 78vw"
-            style={{ objectPosition: position }}
+            sizes="(min-width: 800px) 36vw, 86vw"
+            style={{ objectFit: 'cover' }}
           />
         ) : null}
       </span>
@@ -165,7 +172,6 @@ export default async function SamenStarkPage() {
               {edition ? (
                 <div className={local.heroAction}>
                   <Signup />
-                  <p className={local.minute}>Gratis · aanmelden duurt een minuut</p>
                 </div>
               ) : null}
             </div>
@@ -196,8 +202,8 @@ export default async function SamenStarkPage() {
       </Section>
 
       <section className={`${thirdTone === 'dark' ? styles.dark : styles.light} ${local.third}`}>
-        <div className={styles.wrap}>
-          <div className={styles.sec}>
+        <div className={`${styles.wrap} ${local.wide}`}>
+          <div className={`${styles.sec} ${local.plain}`}>
             <h2 className={`${styles.h2} ${local.thirdHead}`}>
               Eerst zweten,
               <br />
@@ -212,7 +218,7 @@ export default async function SamenStarkPage() {
               </div>
               <div className={local.polaroids}>
                 {SAMEN_STARK_POLAROIDS.map((photo) => (
-                  <Polaroid key={photo.src} src={photo.src} turn={photo.turn} position={photo.position} />
+                  <Polaroid key={photo.src} src={photo.src} turn={photo.turn} ratio={photo.ratio} />
                 ))}
               </div>
             </div>

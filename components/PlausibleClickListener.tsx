@@ -37,6 +37,11 @@ export default function PlausibleClickListener() {
       if (!anchor) return
       const href = anchor.getAttribute('href')
       if (!href) return
+      const named = anchor.getAttribute('data-plausible')
+      if (named) {
+        track(named)
+        return
+      }
       const eventName = eventForHref(href)
       if (eventName) track(eventName)
     }

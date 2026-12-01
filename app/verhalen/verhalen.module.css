@@ -1,7 +1,7 @@
 .page {
   background: var(--stark-white);
   color: var(--stark-black);
-  padding: calc(var(--nav-bar) + 48px) 22px 80px;
+  padding: calc(var(--nav-bar) + var(--announce-gap) + 48px) 22px 80px;
 }
 
 .overview {
@@ -235,7 +235,7 @@
 
 @media (min-width: 900px) {
   .page {
-    padding: calc(var(--nav-bar) + 72px) 48px 96px;
+    padding: calc(var(--nav-bar) + var(--announce-gap) + 72px) 48px 96px;
   }
 }
 
@@ -261,7 +261,7 @@
 
   .side {
     position: sticky;
-    top: calc(var(--nav-bar) + 16px);
+    top: calc(var(--nav-bar) + var(--announce-bar) + var(--announce-gap) + 16px);
     align-self: start;
   }
 

@@ -4,7 +4,7 @@
   width: 100%;
   background: var(--stark-black);
   border-top: none;
-  scroll-margin-top: 96px;
+  scroll-margin-top: calc(96px + var(--announce-bar) + var(--announce-gap));
 }
 
 .inner {

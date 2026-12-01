@@ -7,11 +7,11 @@ export const SAMEN_STARK_FALLBACK = 'De volgende editie volgt snel'
 
 export const SAMEN_STARK_HERO = '/images/samen-stark-hero.jpg'
 
-/** Draaiing en uitsnede horen bij de foto. */
+/** Eigen verhouding van het bestand, zodat de foto niet wordt uitgerekt. */
 export const SAMEN_STARK_POLAROIDS = [
-  { src: '/images/samen-stark-duo-1.jpg', turn: -7, position: 'center 18%' },
-  { src: '/images/samen-stark-duo-2.jpg', turn: 4, position: 'center top' },
-  { src: '/images/samen-stark-duo-3.jpg', turn: -2, position: 'center 40%' },
+  { src: '/images/samen-stark-duo-1.jpg', turn: -6, ratio: '682 / 1024' },
+  { src: '/images/samen-stark-duo-2.jpg', turn: 5, ratio: '1024 / 682' },
+  { src: '/images/samen-stark-duo-3.jpg', turn: -3, ratio: '1024 / 682' },
 ] as const
 
 /**
@@ -86,6 +86,15 @@ function utcNoon(iso: string): Date {
   return new Date(Date.UTC(year, month - 1, day, 12))
 }
 
+function addDays(iso: string, days: number): string {
+  const next = utcNoon(iso)
+  next.setUTCDate(next.getUTCDate() + days)
+  const year = next.getUTCFullYear()
+  const month = String(next.getUTCMonth() + 1).padStart(2, '0')
+  const day = String(next.getUTCDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
 function parts(iso: string) {
   const date = utcNoon(iso)
   const weekday = new Intl.DateTimeFormat('nl-NL', {
@@ -133,4 +142,37 @@ export function nextSamenStarkEdition(today = amsterdamTodayIso()): SamenStarkEd
       ? `${cap(first.weekday)} ${first.day} en ${second.weekday} ${second.day} ${first.month}`
       : `${cap(first.weekday)} ${first.day} ${first.month} en ${second.weekday} ${second.day} ${second.month}`,
   }
+}
+
+export type SamenStarkBannerDates = {
+  when: string
+}
+
+/**
+ * Alleen lokaal en op preview-deploys. Op production genegeerd,
+ * zodat een testdatum nooit live staat. Zet hem niet in een env-bestand
+ * dat meegaat; gebruik hem alleen in je eigen shell.
+ */
+function bannerToday(): string {
+  if (process.env.CONTEXT === 'production') return amsterdamTodayIso()
+  const preview = process.env.SAMEN_STARK_BAR_PREVIEW?.trim()
+  if (preview && /^\d{4}-\d{2}-\d{2}$/.test(preview)) return preview
+  return amsterdamTodayIso()
+}
+
+/** Zichtbaar vanaf 28 dagen vóór dag 1 tot en met dag 2. Anders null. */
+export function samenStarkBanner(today = bannerToday()): SamenStarkBannerDates | null {
+  const edition = [...SAMEN_STARK_EDITIONS]
+    .sort((a, b) => a.day1.localeCompare(b.day1))
+    .find((item) => item.day2 >= today)
+  if (!edition) return null
+  if (today < addDays(edition.day1, -28)) return null
+
+  const first = parts(edition.day1)
+  const second = parts(edition.day2)
+  const when =
+    first.month === second.month
+      ? `${first.day} + ${second.day} ${first.month}`
+      : `${first.day} ${first.month} + ${second.day} ${second.month}`
+  return { when }
 }

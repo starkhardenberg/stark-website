@@ -848,7 +848,7 @@ h2.ingangTitle span {
 }
 
 .ingangen article {
-  scroll-margin-top: 96px;
+  scroll-margin-top: calc(96px + var(--announce-bar) + var(--announce-gap));
 }
 
 @media (min-width: 900px) {

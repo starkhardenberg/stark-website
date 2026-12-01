@@ -4,8 +4,10 @@ import { Barlow, Barlow_Condensed } from 'next/font/google'
 import Script from 'next/script'
 import BackToTop from '@/components/BackToTop'
 import Nav from '@/components/Nav'
+import SamenStarkBanner from '@/components/SamenStarkBanner'
 import HealthClubJsonLd from '@/components/HealthClubJsonLd'
 import PlausibleClickListener from '@/components/PlausibleClickListener'
+import { samenStarkBanner } from '@/content/samen-stark'
 import { getSiteRobots, SITE_URL } from '@/lib/site-seo'
 import './globals.css'
 
@@ -64,6 +66,8 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
+  const banner = samenStarkBanner()
+
   return (
     <html lang="nl" className={`${barlowCondensed.variable} ${barlow.variable} ${barlowBold.variable} ${bronz.variable}`}>
       <head>
@@ -82,6 +86,7 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <SamenStarkBanner dates={banner} />
         <Nav />
         <PlausibleClickListener />
         <HealthClubJsonLd />
