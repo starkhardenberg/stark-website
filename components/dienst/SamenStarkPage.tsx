@@ -213,6 +213,11 @@ export default async function SamenStarkPage() {
                   step.text
                 )}
               </p>
+              {step.label === 'Stap 1' ? (
+                <a href={BOOKINGS_URL} className={local.stepLink}>
+                  Kies je les →
+                </a>
+              ) : null}
             </article>
           ))}
         </div>

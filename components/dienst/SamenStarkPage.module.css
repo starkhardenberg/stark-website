@@ -165,6 +165,28 @@ h1.samenTitle.samenTitle {
   color: var(--muted, rgba(33, 36, 49, 0.72));
 }
 
+.stepLink {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: var(--stark-eyebrow-tracking);
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--orange);
+  background: none;
+  border: 0;
+}
+
+.stepLink:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--orange);
+}
+
 .duo {
   display: flex;
   flex-direction: column;
