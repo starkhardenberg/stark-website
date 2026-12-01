@@ -7,11 +7,11 @@ export const SAMEN_STARK_FALLBACK = 'De volgende editie volgt snel'
 
 export const SAMEN_STARK_HERO = '/images/samen-stark-hero.jpg'
 
-/** Bijschriften hier aanpassen. De draaiing hoort bij de foto. */
+/** Draaiing en uitsnede horen bij de foto. */
 export const SAMEN_STARK_POLAROIDS = [
-  { src: '/images/samen-stark-duo-1.jpg', caption: 'Sanne + Lieke', turn: -7, position: 'center 18%' },
-  { src: '/images/samen-stark-duo-2.jpg', caption: 'Jan + buurman', turn: 4, position: 'center top' },
-  { src: '/images/samen-stark-duo-3.jpg', caption: 'Mo + collega', turn: -2, position: 'center 40%' },
+  { src: '/images/samen-stark-duo-1.jpg', turn: -7, position: 'center 18%' },
+  { src: '/images/samen-stark-duo-2.jpg', turn: 4, position: 'center top' },
+  { src: '/images/samen-stark-duo-3.jpg', turn: -2, position: 'center 40%' },
 ] as const
 
 /**

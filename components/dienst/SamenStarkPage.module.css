@@ -132,9 +132,11 @@ h1.samenTitle.samenTitle {
   gap: 16px;
 }
 
-.tile {
-  padding: 28px 24px 32px;
-  background: #fff;
+.step h3 {
+  display: inline-block;
+  margin: 10px 0 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--orange);
   color: var(--navy);
 }
 
@@ -147,14 +149,6 @@ h1.samenTitle.samenTitle {
   line-height: 1.2;
   text-transform: uppercase;
   color: var(--orange);
-}
-
-.tile h3 {
-  display: inline-block;
-  margin: 10px 0 0;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--orange);
-  color: var(--navy);
 }
 
 .tileText {
@@ -187,19 +181,43 @@ h1.samenTitle.samenTitle {
   text-decoration-color: var(--orange);
 }
 
+.third.third {
+  padding-top: clamp(80px, 11vw, 128px);
+  padding-bottom: clamp(80px, 11vw, 128px);
+}
+
+.thirdHead {
+  max-width: 11em;
+}
+
+.thirdHead::before {
+  content: '';
+  display: block;
+  width: 54px;
+  height: 22px;
+  margin-bottom: 14px;
+  background-color: var(--orange);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 22'%3E%3Cpath d='M2 18 A 42 42 0 0 1 52 18' fill='none' stroke='%23000' stroke-width='11' stroke-linecap='butt'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 22'%3E%3Cpath d='M2 18 A 42 42 0 0 1 52 18' fill='none' stroke='%23000' stroke-width='11' stroke-linecap='butt'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: left center;
+  mask-position: left center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  transform: rotate(-8deg);
+  transform-origin: left center;
+}
+
 .duo {
   display: flex;
   flex-direction: column;
-  gap: 36px;
-  margin-top: clamp(56px, 8vw, 88px);
+  gap: 48px;
+  margin-top: 36px;
 }
 
-.duoLead p {
-  margin-top: 0;
-}
-
-.kicker {
-  margin: 18px 0 8px;
+.duoLead .kicker {
+  margin: 12px 0 14px;
   font-family: var(--font-body), sans-serif;
   font-size: 12px;
   font-weight: 600;
@@ -211,7 +229,7 @@ h1.samenTitle.samenTitle {
 
 .duoText {
   margin: 0;
-  max-width: 34ch;
+  max-width: 38em;
   font-family: var(--font-body), sans-serif;
   font-size: var(--stark-body);
   line-height: 1.6;
@@ -219,16 +237,17 @@ h1.samenTitle.samenTitle {
 }
 
 .polaroids {
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
   width: 100%;
-  height: 420px;
-  margin: 0 auto;
+  margin: 0;
 }
 
 .polaroid {
-  position: absolute;
-  width: 48%;
-  max-width: 220px;
+  position: relative;
+  width: min(78%, 300px);
   margin: 0;
   padding: 10px 10px 40px;
   background: #f7f5f2;
@@ -236,23 +255,12 @@ h1.samenTitle.samenTitle {
   transform: rotate(var(--turn));
 }
 
-.polaroid:nth-child(1) {
-  left: 0;
-  top: 86px;
-  z-index: 1;
-}
-
 .polaroid:nth-child(2) {
-  left: 27%;
-  top: 0;
-  z-index: 3;
+  align-self: flex-end;
 }
 
 .polaroid:nth-child(3) {
-  left: 55%;
-  top: 108px;
-  z-index: 2;
-  width: 42%;
+  margin-left: 10%;
 }
 
 .tape {
@@ -274,20 +282,6 @@ h1.samenTitle.samenTitle {
   overflow: hidden;
 }
 
-.caption {
-  position: absolute;
-  right: 8px;
-  bottom: 12px;
-  left: 8px;
-  margin: 0;
-  font-family: var(--font-bronz), var(--font-display), sans-serif;
-  font-weight: 400;
-  font-size: 18px;
-  line-height: 1;
-  text-align: center;
-  color: var(--navy);
-}
-
 .price {
   margin: 0;
   font-family: var(--font-bronz), var(--font-display), sans-serif;
@@ -305,12 +299,6 @@ h1.samenTitle.samenTitle {
   font-style: italic;
   line-height: 1.45;
   color: var(--muted, rgba(33, 36, 49, 0.72));
-}
-
-.slot h2 {
-  max-width: 11em;
-  font-size: clamp(36px, 8vw, 76px);
-  line-height: 0.92;
 }
 
 @media (min-width: 800px) {
@@ -333,38 +321,46 @@ h1.samenTitle.samenTitle {
     grid-template-columns: 1fr 1fr;
   }
 
-  .tile {
-    padding: 32px;
-  }
-
   .duo {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(260px, 0.92fr);
-    gap: 48px;
-    align-items: center;
+    grid-template-columns: minmax(220px, 0.72fr) minmax(360px, 1.45fr);
+    gap: 56px;
+    align-items: start;
+    margin-top: 28px;
   }
 
   .polaroids {
-    height: 460px;
+    position: relative;
+    display: block;
+    height: 360px;
   }
 
   .polaroid {
-    width: 52%;
-    max-width: 240px;
+    position: absolute;
+    width: 33%;
+    max-width: none;
   }
 
   .polaroid:nth-child(1) {
-    top: 72px;
+    left: 0;
+    top: 22px;
+    z-index: 1;
+    margin-left: 0;
+    align-self: auto;
   }
 
   .polaroid:nth-child(2) {
-    left: 24%;
+    left: 34%;
     top: 0;
+    z-index: 2;
+    align-self: auto;
   }
 
   .polaroid:nth-child(3) {
-    left: 44%;
-    top: 96px;
-    width: 52%;
+    left: 68%;
+    top: 16px;
+    z-index: 1;
+    width: 33%;
+    margin-left: 0;
   }
 }

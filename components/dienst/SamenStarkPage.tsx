@@ -35,7 +35,7 @@ const STEPS = [
   {
     label: 'Stap 3',
     title: 'De derde helft',
-    text: 'Na de les is er wat warms of kouds te drinken en iets lekkers. Trots als we zijn op onze mensen, maken we na afloop graag een foto van elk duo, met bezwete koppies en al.',
+    text: 'Na de les schuif je aan bij de derde helft: wat warms of kouds te drinken, iets gezonds en lekkers, en een foto van jullie duo.',
   },
   {
     label: 'Stap 4',
@@ -88,12 +88,10 @@ function HeroWhen({ edition }: { edition: SamenStarkEdition | null }) {
 
 function Polaroid({
   src,
-  caption,
   turn,
   position,
 }: {
   src: string
-  caption: string
   turn: number
   position: string
 }) {
@@ -109,12 +107,11 @@ function Polaroid({
             fill
             unaltered
             quality={85}
-            sizes="(min-width: 800px) 240px, 52vw"
+            sizes="(min-width: 800px) 280px, 78vw"
             style={{ objectPosition: position }}
           />
         ) : null}
       </span>
-      <figcaption className={local.caption}>{caption}</figcaption>
     </figure>
   )
 }
@@ -127,10 +124,10 @@ export default async function SamenStarkPage() {
   const num = () => String(++section).padStart(2, '0')
   const { tone, footerTone } = createPageRhythm()
   const introTone = tone()
+  const thirdTone = tone()
   const worksTone = tone()
-  const praktischTone = tone()
   const faqTone = tone()
-  const slotTone = tone()
+  const praktischTone = tone()
   const heroReady = hasPublicImage(SAMEN_STARK_HERO)
 
   return (
@@ -176,10 +173,10 @@ export default async function SamenStarkPage() {
         </div>
       </header>
 
-      <Section number={num()} title="Kom een keer meetrainen." tone={introTone}>
+      <Section number={num()} title="Kom een keer meetrainen!" tone={introTone}>
         <div className={styles.prose}>
           <p>
-            Twee keer per jaar zet STARK! de deur wijd open. Je traint gratis een gewone les mee, in een kleine groep met een trainer naast je. Na de les schuif je aan bij de derde helft: wat warms of kouds te drinken en iets lekkers.
+            Twee keer per jaar zet STARK! de deur wijd open. Je traint gratis een gewone les mee, in een kleine groep met een trainer naast je. Na de les schuif je aan bij de derde helft: wat warms of kouds te drinken en iets gezonds en lekkers.
           </p>
           <p>Kom alleen, of neem iemand mee. Kom je alleen, dan train je samen met een van onze leden.</p>
         </div>
@@ -198,10 +195,35 @@ export default async function SamenStarkPage() {
         <CloseStamp lines={['Kom zelf.', 'Of neem iemand mee.']} />
       </Section>
 
+      <section className={`${thirdTone === 'dark' ? styles.dark : styles.light} ${local.third}`}>
+        <div className={styles.wrap}>
+          <div className={styles.sec}>
+            <h2 className={`${styles.h2} ${local.thirdHead}`}>
+              Eerst zweten,
+              <br />
+              dan eten.
+            </h2>
+            <div className={`${styles.secBody} ${local.duo}`}>
+              <div className={local.duoLead}>
+                <p className={local.kicker}>De derde helft</p>
+                <p className={local.duoText}>
+                  Na de les schuif je aan bij de derde helft: wat warms of kouds te drinken en iets gezonds en lekkers. En omdat we trots op jullie zijn, gaan jullie na afloop samen op de foto. Bezwete koppies en al.
+                </p>
+              </div>
+              <div className={local.polaroids}>
+                {SAMEN_STARK_POLAROIDS.map((photo) => (
+                  <Polaroid key={photo.src} src={photo.src} turn={photo.turn} position={photo.position} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <Section number={num()} title="Hoe het werkt" tone={worksTone}>
         <div className={local.tiles}>
           {STEPS.map((step) => (
-            <article key={step.label} className={local.tile}>
+            <article key={step.label} className={`${styles.group} ${local.step}`}>
               <p className={local.stepLabel}>{step.label}</p>
               <h3 className={styles.h3}>{step.title}</h3>
               <p className={local.tileText}>
@@ -221,27 +243,10 @@ export default async function SamenStarkPage() {
             </article>
           ))}
         </div>
+      </Section>
 
-        <div className={local.duo}>
-          <div className={local.duoLead}>
-            <CloseStamp lines={['Eerst zweten,', 'dan eten.']} />
-            <p className={local.kicker}>De derde helft</p>
-            <p className={local.duoText}>
-              Wat warms of kouds te drinken en iets lekkers. En een foto van jullie duo, met bezwete koppies en al.
-            </p>
-          </div>
-          <div className={local.polaroids}>
-            {SAMEN_STARK_POLAROIDS.map((photo) => (
-              <Polaroid
-                key={photo.src}
-                src={photo.src}
-                caption={photo.caption}
-                turn={photo.turn}
-                position={photo.position}
-              />
-            ))}
-          </div>
-        </div>
+      <Section number={num()} title="Goede vragen" tone={faqTone}>
+        <FaqList tone={faqTone} items={questions} />
       </Section>
 
       <Section number={num()} title="Praktisch" tone={praktischTone}>
@@ -251,17 +256,13 @@ export default async function SamenStarkPage() {
             <ul className={styles.list}>
               {edition ? (
                 <>
-                  <li>
-                    <b>{edition.when1}</b>
-                  </li>
-                  <li>
-                    <b>{edition.when2}</b>
-                  </li>
+                  <li>{edition.when1}</li>
+                  <li>{edition.when2}</li>
                 </>
               ) : (
                 <li>{SAMEN_STARK_FALLBACK}</li>
               )}
-              <li>De les kies je bij het aanmelden</li>
+              <li>Lestijd kies je zelf</li>
             </ul>
           </div>
           <div className={styles.group}>
@@ -279,32 +280,6 @@ export default async function SamenStarkPage() {
           </div>
         </div>
         {edition ? <Signup className={`${styles.buttonTiles} ${styles.buttonWide}`} /> : null}
-      </Section>
-
-      <Section number={num()} title="Goede vragen" tone={faqTone}>
-        <FaqList tone={faqTone} items={questions} />
-      </Section>
-
-      <Section
-        className={local.slot}
-        number={num()}
-        title={
-          <>
-            Kom zelf.
-            <br />
-            Of neem iemand mee.
-          </>
-        }
-        tone={slotTone}
-      >
-        <div className={styles.prose}>
-          <p>
-            {edition
-              ? `Twee dagen gratis meetrainen: ${edition.closeDates}. Aanmelden duurt een minuut.`
-              : `${SAMEN_STARK_FALLBACK}.`}
-          </p>
-        </div>
-        {edition ? <Signup className={styles.buttonSlot} /> : null}
       </Section>
 
       <Footer variant={footerTone()} />
