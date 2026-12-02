@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { isProductionDeploy, SITE_URL } from '@/lib/site-seo'
+import { siteEnvBlocksIndexing, SITE_URL } from '@/lib/site-seo'
 
 const ALLOWED_BOTS = [
   'GPTBot',
@@ -25,7 +25,7 @@ const BLOCKED_BOTS = [
 ] as const
 
 export default function robots(): MetadataRoute.Robots {
-  if (!isProductionDeploy()) {
+  if (siteEnvBlocksIndexing()) {
     return {
       rules: {
         userAgent: '*',
