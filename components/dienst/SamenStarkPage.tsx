@@ -125,7 +125,7 @@ function Polaroid({
 
 export default async function SamenStarkPage() {
   const edition = nextSamenStarkEdition()
-  const reviews = await getGoogleReviewStats({ rating: '5', count: 78 })
+  const reviews = await getGoogleReviewStats({ rating: '5', count: 78 }, { revalidate: false })
   const questions = faqItems()
   let section = 0
   const num = () => String(++section).padStart(2, '0')

@@ -13,9 +13,12 @@ export async function getGoogleReviewStats(
     rating: GOOGLE_REVIEWS.rating,
     count: GOOGLE_REVIEWS.count,
   },
+  options?: { revalidate?: number | false },
 ): Promise<{ rating: string; count: number }> {
   const key = process.env.GOOGLE_PLACES_API_KEY
   if (!key) return fallback
+
+  const revalidate = options?.revalidate ?? ONE_DAY_SECONDS
 
   try {
     const response = await fetch(`https://places.googleapis.com/v1/places/${STARK_PLACE_ID}`, {
@@ -23,7 +26,7 @@ export async function getGoogleReviewStats(
         'X-Goog-Api-Key': key,
         'X-Goog-FieldMask': 'rating,userRatingCount',
       },
-      next: { revalidate: ONE_DAY_SECONDS },
+      ...(revalidate === false ? { cache: 'force-cache' as const } : { next: { revalidate } }),
     })
     if (!response.ok) return fallback
     const data = (await response.json()) as { rating?: unknown; userRatingCount?: unknown }
