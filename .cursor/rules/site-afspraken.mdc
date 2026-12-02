@@ -1,0 +1,65 @@
+---
+description: Ontwerp- en copy-afspraken voor de STARK!-site
+alwaysApply: true
+---
+
+# Site-afspraken STARK!
+
+Vaste afspraken. Besluiten van Yvonne gelden ook waar de code nog een oude rest heeft.
+
+## Lettertypes
+
+- Bronz, gewicht 400, voor alle grote woorden en display-koppen. Variabele `--font-bronz`.
+- Barlow voor al het andere.
+- Barlow Condensed is nergens meer zichtbaar, ook niet in het mobiele menu, stapcijfers of stempels. Gebruik hem niet in nieuw werk. Afspraak van 27 november 2026.
+- Hoeken zijn recht: `--stark-radius: 0`. (`app/globals.css`)
+
+## Kleur
+
+- Zwart `#181A18`, off-white `#F7F5F2`, accent `#EA5C1F`, grijs `#8A8A8A`. Hover van de primaire knop is `#C44715`. (`app/globals.css`)
+- De primaire knop (`.starkCtaPrimary`) is gevuld oranje, tekst zwart, Barlow bold, uppercase, geen schaduw. (`app/globals.css`, `lib/stark-cta.ts`)
+- Gevuld oranje is voorbehouden aan de CTA-knop. Bewuste uitzondering: de Samen STARK-balk (`components/SamenStarkBanner.module.css`) is gevuld oranje en blijft zo. Oranje als lijn, rand, pijltje of tekstkleur mag wel.
+
+## Licht en donker
+
+- Op dienstenpagina's is de hero donker. De eerste sectie daarna is licht, daarna om en om. De footer krijgt de andere kleur dan de laatste sectie. (`components/dienst/DienstParts.tsx`, `createPageRhythm`)
+- Landingssecties wisselen donker en off-white: in de code staat dat als navy, off-white, navy. (`app/landing.module.css`, `.sectionLight`)
+
+## Footer
+
+De footerregel onderaan is: `© 2026 STARK! Hardenberg · Opgericht 2013`, plus de credits "Alle beelden: echte STARK!-mensen", "Foto's Marianne Donker" en "Video Ivy Media". (`components/Footer.tsx`, `lib/photo-credit.ts`)
+
+Daarboven staat de tagline "Krachttraining en coaching in Hardenberg, sinds 2013. Voor je lijf, je kop en je bedrijf." en de regel "Wi'j bint STARK! · Sinds 2013".
+
+## Schrijfwijzen
+
+- Het merk is `STARK!`, met uitroepteken.
+- Het bedrijfsprogramma heet `Momentum @ Werk`, met spaties om de @.
+- Het handschrift op de homepage heet `Mooi da'j d'r bint`.
+- De footer gebruikt `Wi'j bint STARK!`.
+
+## Beeld
+
+- Geen gradients of kleurverlopen. Enige uitzondering: de donkere verduisteringslagen over hero-video en foto's voor leesbaarheid.
+- Nooit dezelfde foto twee keer op de site. Nooit twee keer dezelfde quote met dezelfde foto. Verhuist een quote, dan komt er op de oude plek iets anders.
+
+## FAQ
+
+Maximaal 8 vragen per FAQ ("Goede vragen"). Een nieuwe vraag erbij betekent een bestaande samenvoegen of laten vervallen.
+
+## Opbouw
+
+- Geen foto in intro-secties. Enige uitzondering: de foto van Yvonne en Engbert-Jan in de hero van `/contact`.
+- Een sectie met donkere achtergrond begint altijd met een eigen kop.
+- Tegels in een donkere sectie krijgen een lichte achtergrond.
+- Sectienummers (01, 02 …) alleen op dienstenpagina's, niet op landingspagina's.
+- Elke pagina heeft een zwevende "naar boven"-knop rechtsonder.
+
+## Copy
+
+- Geen contrastconstructies zoals "niet X, maar Y" of "geen X, wel Y". Schrijf bevestigende zinnen.
+- "team", nooit "ploeg". "coach", nooit "begeleider". Vermijd "rol". "meer" alleen als het concreet is.
+- "Engbert-Jan" voluit, niet "EJ".
+- Geen prijzen op de site.
+- Geen "halters". Liever zandzakken, sleetjes en stangen.
+- "STARK! Wark" en "starke" zijn bewust zo gespeld. Het zakelijke traject heet "Draagkracht".
