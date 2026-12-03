@@ -15,11 +15,11 @@ export default function StarkBadge({
     <div
       className={`${styles.badge} ${variant === 'block' ? styles.badgeBlock : ''} ${className ?? ''}`.trim()}
       role="img"
-      aria-label="STARK! Hardenberg"
+      aria-label="STARK! Hardenberg, sinds 2013"
       {...(variant === 'hero' ? { 'data-hero-badge': '' } : {})}
     >
       <img
-        src="/images/favicon/badge-stempel-wit.png"
+        src="/images/favicon/badge-stempel-wit-v2.png"
         alt=""
         className={styles.glyph}
       />
