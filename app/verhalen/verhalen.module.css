@@ -5,7 +5,7 @@
 }
 
 .overview {
-  width: min(100%, 680px);
+  width: 100%;
 }
 
 .article {
@@ -138,8 +138,13 @@
 
 .prose > p:first-child {
   margin-top: 0;
-  font-size: 22px;
+  font-weight: 600;
+  font-size: 21px;
   line-height: 1.45;
+}
+
+.prose > p:first-child + p {
+  margin-top: 1.5em;
 }
 
 .prose h2,
@@ -254,7 +259,7 @@
 
 @media (min-width: 720px) {
   .overview {
-    width: min(100%, 1040px);
+    width: 100%;
   }
 
   .tile {
@@ -313,7 +318,6 @@
     width: 100%;
     min-width: 100%;
     aspect-ratio: 4 / 5;
-    max-height: 55vh;
   }
 
   .quote {
@@ -321,8 +325,8 @@
   }
 
   .prose > p:first-child {
-    margin-top: 1em;
-    font-size: 26px;
+    margin-top: 0;
+    font-size: 24px;
   }
 
   .prose h2,
@@ -444,5 +448,297 @@
     height: 168px;
     margin-top: 0;
     justify-self: end;
+  }
+}
+
+.overviewHead {
+  position: relative;
+}
+
+.overviewHeadMarked h1 {
+  padding-right: 148px;
+}
+
+.overviewMarks {
+  position: absolute;
+  right: 0;
+  bottom: 0.12em;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.cup {
+  display: block;
+  height: 44px;
+  width: auto;
+  pointer-events: none;
+}
+
+.readIcon {
+  height: 20px;
+  width: auto;
+  margin-right: 6px;
+  vertical-align: -4px;
+}
+
+.brew {
+  max-width: 16em;
+  margin: clamp(28px, 4vw, 40px) 0 0;
+  font-family: var(--font-body), sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.feature {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-top: 40px;
+  color: inherit;
+}
+
+.feature:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+}
+
+.featurePhoto {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--stark-black);
+}
+
+.featurePhoto img {
+  object-position: 50% 30%;
+}
+
+.featureCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.feature .featureLabel {
+  margin-top: 0;
+}
+
+.featureQuote {
+  margin: 14px 0 0;
+  font-family: var(--font-quote), var(--font-body), sans-serif;
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.featureQuote::before {
+  content: '\201C';
+  color: var(--orange);
+}
+
+.featureQuote::after {
+  content: '\201D';
+  color: var(--orange);
+}
+
+.feature .featureWho {
+  align-self: stretch;
+  width: 100%;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1.5px solid var(--orange);
+  color: var(--stark-black);
+}
+
+.feature .featureProgram {
+  margin-top: 4px;
+}
+
+.featureCta {
+  margin: 18px 0 0;
+  font-family: var(--font-body), sans-serif;
+  font-weight: 600;
+  font-size: var(--stark-body);
+  text-decoration: underline;
+  text-decoration-color: rgba(24, 26, 24, 0.35);
+  text-underline-offset: 3px;
+}
+
+.feature:hover .featureCta {
+  text-decoration-color: var(--orange);
+}
+
+.tegelGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+
+.rest {
+  margin-top: 56px;
+}
+
+.tegel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: inherit;
+}
+
+.tegel:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+}
+
+.tegelPhoto {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--stark-black);
+}
+
+.tegelImg {
+  object-position: 50% 30%;
+}
+
+.tegelQuote {
+  margin: 18px 0 0;
+  font-family: var(--font-quote), var(--font-body), sans-serif;
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 1.3;
+}
+
+.tegelQuote::before {
+  content: '\201C';
+  color: var(--orange);
+}
+
+.tegelQuote::after {
+  content: '\201D';
+  color: var(--orange);
+}
+
+.tegel .tegelName {
+  width: 100%;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1.5px solid var(--orange);
+  color: var(--stark-black);
+}
+
+.tegel .tegelProgram {
+  margin-top: 4px;
+}
+
+.moreBand {
+  background: var(--stark-white);
+  color: var(--stark-black);
+  padding: 56px 22px 64px;
+}
+
+.moreHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 32px;
+}
+
+.moreTitle {
+  margin: 0;
+  max-width: 760px;
+}
+
+.moreAll {
+  margin-left: auto;
+  font-family: var(--font-body), sans-serif;
+  font-weight: 600;
+  font-size: var(--stark-body);
+  color: var(--stark-black);
+  text-decoration: underline;
+  text-decoration-color: rgba(24, 26, 24, 0.35);
+  text-underline-offset: 3px;
+}
+
+.moreAll:hover {
+  text-decoration-color: var(--orange);
+}
+
+.moreAll:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+}
+
+.moreGrid {
+  margin-top: 40px;
+}
+
+@media (min-width: 720px) {
+  .cup {
+    height: 92px;
+  }
+
+  .overviewHeadMarked h1 {
+    padding-right: 340px;
+  }
+
+  .tegelQuote {
+    font-size: 22px;
+  }
+
+  .tegelGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 900px) {
+  .moreBand {
+    padding: 88px 48px 96px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .brew {
+    font-size: 32px;
+  }
+
+  .feature {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 56px;
+    align-items: center;
+    margin-top: 64px;
+  }
+
+  .featurePhoto {
+    aspect-ratio: 5 / 4;
+  }
+
+  .featureQuote {
+    font-size: 44px;
+  }
+
+  .rest {
+    margin-top: 96px;
+  }
+
+  .tegelGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px;
+  }
+
+  .moreGrid {
+    margin-top: 48px;
   }
 }

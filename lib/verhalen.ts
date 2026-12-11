@@ -1,6 +1,6 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { parseLegalMarkdown, type LegalBlock } from '@/lib/legal-markdown'
+import { parseLegalMarkdown, type Inline, type LegalBlock } from '@/lib/legal-markdown'
 import { isProductionDeploy } from '@/lib/site-seo'
 
 const DIR = join(process.cwd(), 'content', 'verhalen')
@@ -150,4 +150,51 @@ export function afsluiterKnop(soort: VerhaalSoort): { href: string; label: strin
     href: 'https://kennismaken.starkhardenberg.nl',
     label: 'Plan een kennismaking',
   }
+}
+
+export function voornaamVan(verteller: string) {
+  const comma = verteller.indexOf(',')
+  return (comma === -1 ? verteller : verteller.slice(0, comma)).trim()
+}
+
+function inlineTekst(parts: Inline[]) {
+  return parts.map((part) => part.text).join('')
+}
+
+function telWoorden(verhaal: Verhaal) {
+  const tekst = verhaal.blocks
+    .map((block) => {
+      if (block.type === 'ul' || block.type === 'ol') {
+        return block.items.map((item) => inlineTekst(item)).join(' ')
+      }
+      return inlineTekst(block.inlines)
+    })
+    .join(' ')
+  const woorden = tekst.trim().split(/\s+/).filter(Boolean)
+  return woorden.length
+}
+
+/** Minder dan 400 woorden, tot en met 700, of meer. */
+export function leestijd(verhaal: Verhaal) {
+  const woorden = telWoorden(verhaal)
+  if (woorden < 400) return 'één espresso'
+  if (woorden <= 700) return 'één bak koffie'
+  return 'twee bakken koffie'
+}
+
+/** Eerst dezelfde soort, daarna de nieuwste. Maximaal twee. */
+export function andereVerhalen(verhaal: Verhaal) {
+  const rest = getZichtbareVerhalen().filter((item) => item.slug !== verhaal.slug)
+  const zelfde = rest.filter((item) => item.soort === verhaal.soort)
+  const anders = rest.filter((item) => item.soort !== verhaal.soort)
+  return [...zelfde, ...anders].slice(0, 2)
+}
+
+/** Eerste pad dat in public/ staat, anders null. Zo blijft een ontbrekend bestand weg. */
+export function bestaandBeeld(paden: string[]) {
+  for (const pad of paden) {
+    const url = pad.startsWith('/') ? pad : `/${pad}`
+    if (existsSync(join(process.cwd(), 'public', url.slice(1)))) return url
+  }
+  return null
 }

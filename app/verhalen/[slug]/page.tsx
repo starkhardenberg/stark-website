@@ -4,12 +4,21 @@ import { notFound } from 'next/navigation'
 import Footer from '@/components/Footer'
 import StarkImage from '@/components/StarkImage'
 import StructuredData from '@/components/StructuredData'
+import VerhaalTegel from '@/components/verhalen/VerhaalTegel'
 import { buildArticleJsonLd } from '@/lib/json-ld'
 import type { Inline } from '@/lib/legal-markdown'
 import { storyMetadata } from '@/lib/open-graph'
 import { STARK_GRAIN } from '@/lib/stark-grain'
 import { STARK_CTA, STARK_CTA_PRIMARY } from '@/lib/stark-cta'
-import { afsluiterKnop, getZichtbaarVerhaal, getZichtbareVerhalen } from '@/lib/verhalen'
+import {
+  afsluiterKnop,
+  andereVerhalen,
+  bestaandBeeld,
+  getZichtbaarVerhaal,
+  getZichtbareVerhalen,
+  leestijd,
+  voornaamVan,
+} from '@/lib/verhalen'
 import styles from '../verhalen.module.css'
 
 type Props = { params: { slug: string } }
@@ -33,11 +42,6 @@ export function generateMetadata({ params }: Props): Metadata {
   })
 }
 
-function voornaamVan(verteller: string) {
-  const comma = verteller.indexOf(',')
-  return (comma === -1 ? verteller : verteller.slice(0, comma)).trim()
-}
-
 function keepOneOnOne(text: string): ReactNode {
   if (!text.includes('1-op-1')) return text
   const parts = text.split('1-op-1')
@@ -49,7 +53,15 @@ function keepOneOnOne(text: string): ReactNode {
   ))
 }
 
-function MetaLine({ parts, className }: { parts: string[]; className: string }) {
+function MetaLine({
+  parts,
+  className,
+  tail,
+}: {
+  parts: string[]
+  className: string
+  tail?: ReactNode
+}) {
   const filled = parts.filter((part) => part.length > 0)
   return (
     <p className={className}>
@@ -59,6 +71,12 @@ function MetaLine({ parts, className }: { parts: string[]; className: string }) 
           <span className={styles.metaPart}>{keepOneOnOne(part)}</span>
         </span>
       ))}
+      {tail ? (
+        <>
+          {filled.length > 0 ? <span className={styles.metaDot}> · </span> : null}
+          <span className={styles.metaPart}>{tail}</span>
+        </>
+      ) : null}
     </p>
   )
 }
@@ -89,6 +107,9 @@ export default function VerhaalPage({ params }: Props) {
   const knop = afsluiterKnop(verhaal.soort)
   const voornaam = voornaamVan(verhaal.verteller)
   const twijfelt = verhaal.twijfel.length > 0
+  const meer = andereVerhalen(verhaal)
+  const koffie = bestaandBeeld(['/images/tekening-koffie-klein.svg', '/images/tekening-koffie-klein.png'])
+  const bandEronder = twijfelt || meer.length > 0
 
   const knopLink = (
     <a
@@ -115,7 +136,7 @@ export default function VerhaalPage({ params }: Props) {
       />
       <main>
         <article
-          className={[styles.page, styles.article, twijfelt ? styles.pageBeforeDark : '']
+          className={[styles.page, styles.article, bandEronder ? styles.pageBeforeDark : '']
             .filter(Boolean)
             .join(' ')}
         >
@@ -128,6 +149,12 @@ export default function VerhaalPage({ params }: Props) {
             <MetaLine
               className={`starkSectionMeta ${styles.metaProgram}`}
               parts={verhaal.bedrijf ? [verhaal.programma] : [verhaal.programma, verhaal.plaats]}
+              tail={
+                <>
+                  {koffie ? <img src={koffie} alt="" className={styles.readIcon} /> : null}
+                  Leestijd: {leestijd(verhaal)}
+                </>
+              }
             />
           </header>
 
@@ -225,8 +252,26 @@ export default function VerhaalPage({ params }: Props) {
             </div>
           </section>
         ) : null}
+
+        {meer.length > 0 ? (
+          <section className={styles.moreBand} aria-label="Meer starke verhalen">
+            <div className={styles.moreHead}>
+              <h2 className={`stark-h2 ${styles.moreTitle}`}>Meer starke verhalen</h2>
+              <a className={styles.moreAll} href="/verhalen">
+                Alle starke verhalen
+              </a>
+            </div>
+            <ul className={`${styles.tegelGrid} ${styles.moreGrid}`}>
+              {meer.map((item) => (
+                <li key={item.slug}>
+                  <VerhaalTegel verhaal={item} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
       </main>
-      <Footer variant={twijfelt ? 'light' : 'dark'} />
+      <Footer variant={twijfelt && meer.length === 0 ? 'light' : 'dark'} />
     </>
   )
 }

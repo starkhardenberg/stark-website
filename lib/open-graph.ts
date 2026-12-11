@@ -117,7 +117,7 @@ export const openGraphByPage = {
   verhalen: {
     title: 'Starke verhalen — STARK! Hardenberg',
     description:
-      'Leden, coaches en bedrijven vertellen hoe het ging. Waar ze stonden, wat ze deden en wat er nu anders is.',
+      'Leden en bedrijven vertellen wat trainen en coachen bij STARK! in Hardenberg oplevert. Onze coaches leggen uit hoe het werkt.',
   },
   samenStark: {
     title: 'Samen STARK! · Gratis proefles krachttraining in Hardenberg · STARK!',
