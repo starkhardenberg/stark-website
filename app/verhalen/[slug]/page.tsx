@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Footer from '@/components/Footer'
@@ -6,6 +7,7 @@ import StructuredData from '@/components/StructuredData'
 import { buildArticleJsonLd } from '@/lib/json-ld'
 import type { Inline } from '@/lib/legal-markdown'
 import { storyMetadata } from '@/lib/open-graph'
+import { STARK_GRAIN } from '@/lib/stark-grain'
 import { STARK_CTA, STARK_CTA_PRIMARY } from '@/lib/stark-cta'
 import { afsluiterKnop, getZichtbaarVerhaal, getZichtbareVerhalen } from '@/lib/verhalen'
 import styles from '../verhalen.module.css'
@@ -29,6 +31,36 @@ export function generateMetadata({ params }: Props): Metadata {
     imagePath: verhaal.foto,
     imageAlt: `Foto bij het verhaal van ${verhaal.verteller}`,
   })
+}
+
+function voornaamVan(verteller: string) {
+  const comma = verteller.indexOf(',')
+  return (comma === -1 ? verteller : verteller.slice(0, comma)).trim()
+}
+
+function keepOneOnOne(text: string): ReactNode {
+  if (!text.includes('1-op-1')) return text
+  const parts = text.split('1-op-1')
+  return parts.map((part, index) => (
+    <span key={index}>
+      {index > 0 ? <span className={styles.keep}>1&#8209;op&#8209;1</span> : null}
+      {part}
+    </span>
+  ))
+}
+
+function MetaLine({ parts, className }: { parts: string[]; className: string }) {
+  const filled = parts.filter((part) => part.length > 0)
+  return (
+    <p className={className}>
+      {filled.map((part, index) => (
+        <span key={`${index}-${part}`}>
+          {index > 0 ? <span className={styles.metaDot}> · </span> : null}
+          <span className={styles.metaPart}>{keepOneOnOne(part)}</span>
+        </span>
+      ))}
+    </p>
+  )
 }
 
 function InlineText({ parts }: { parts: Inline[] }) {
@@ -55,6 +87,19 @@ export default function VerhaalPage({ params }: Props) {
   if (!verhaal) notFound()
 
   const knop = afsluiterKnop(verhaal.soort)
+  const voornaam = voornaamVan(verhaal.verteller)
+  const twijfelt = verhaal.twijfel.length > 0
+
+  const knopLink = (
+    <a
+      className={`${styles.cta} ${STARK_CTA} ${STARK_CTA_PRIMARY}`}
+      href={knop.href}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {knop.label}
+    </a>
+  )
 
   return (
     <>
@@ -68,13 +113,22 @@ export default function VerhaalPage({ params }: Props) {
           path: `/verhalen/${verhaal.slug}`,
         })}
       />
-      <main className={styles.page}>
-        <article className={styles.article}>
+      <main>
+        <article
+          className={[styles.page, styles.article, twijfelt ? styles.pageBeforeDark : '']
+            .filter(Boolean)
+            .join(' ')}
+        >
           <header className={styles.intro}>
             <h1 className="stark-h1">{verhaal.titel}</h1>
-            <p className="starkSectionMeta">
-              {verhaal.verteller} · {verhaal.programma} · {verhaal.plaats}
-            </p>
+            <MetaLine
+              className={`starkSectionMeta ${styles.metaName}`}
+              parts={[verhaal.verteller, verhaal.bedrijf]}
+            />
+            <MetaLine
+              className={`starkSectionMeta ${styles.metaProgram}`}
+              parts={verhaal.bedrijf ? [verhaal.programma] : [verhaal.programma, verhaal.plaats]}
+            />
           </header>
 
           <div className={styles.columns}>
@@ -115,19 +169,14 @@ export default function VerhaalPage({ params }: Props) {
                 })}
               </div>
 
-              <div className={styles.close}>
-                <a className={styles.more} href={verhaal.pagina}>
-                  Meer over {verhaal.programma}
-                </a>
-                <a
-                  className={`${styles.cta} ${STARK_CTA} ${STARK_CTA_PRIMARY}`}
-                  href={knop.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {knop.label}
-                </a>
-              </div>
+              {twijfelt ? null : (
+                <div className={styles.close}>
+                  <a className={styles.more} href={verhaal.pagina}>
+                    Meer over {verhaal.programma}
+                  </a>
+                  {knopLink}
+                </div>
+              )}
             </div>
 
             <div className={styles.side}>
@@ -145,13 +194,39 @@ export default function VerhaalPage({ params }: Props) {
                 <blockquote>
                   <p>{verhaal.uitspraak}</p>
                 </blockquote>
-                <figcaption>{verhaal.verteller}</figcaption>
+                <figcaption>{voornaam}</figcaption>
               </figure>
             </div>
           </div>
         </article>
+
+        {twijfelt ? (
+          <section className={`${styles.doubt} ${STARK_GRAIN}`} aria-label="Tegen wie twijfelt">
+            <div className={styles.doubtInner}>
+              <div className={styles.doubtCopy}>
+                <h2 className={`stark-h2 ${styles.doubtTitle}`}>Tegen wie twijfelt</h2>
+                <blockquote className={styles.doubtQuote}>
+                  <p>{verhaal.twijfel}</p>
+                </blockquote>
+                <p className="starkSectionMeta starkSectionMetaOnDark">{voornaam}</p>
+                <div className={styles.doubtActions}>
+                  {knopLink}
+                  <a className={styles.doubtMore} href={verhaal.pagina}>
+                    Meer over {verhaal.programma}
+                  </a>
+                </div>
+              </div>
+              <img
+                src="/images/favicon/badge-stempel-wit-v2.png"
+                alt=""
+                aria-hidden="true"
+                className={styles.stamp}
+              />
+            </div>
+          </section>
+        ) : null}
       </main>
-      <Footer variant="dark" />
+      <Footer variant={twijfelt ? 'light' : 'dark'} />
     </>
   )
 }

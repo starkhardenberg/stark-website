@@ -10,6 +10,7 @@ datum: 2026-11-16
 foto: /images/foto-momentum-zaal.jpg
 uitspraak: Dit is een voorbeeldzin, geen uitspraak van een lid.
 pagina: /momentum
+twijfel: Dit is een voorbeeldzin voor wie twijfelt, geen echte uitspraak.
 concept: true
 ---
 

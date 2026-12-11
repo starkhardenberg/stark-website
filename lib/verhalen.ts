@@ -19,6 +19,7 @@ const FIELDS = [
   'foto',
   'uitspraak',
   'pagina',
+  'twijfel',
   'concept',
 ] as const
 
@@ -37,6 +38,7 @@ export type Verhaal = {
   foto: string
   uitspraak: string
   pagina: string
+  twijfel: string
   concept: boolean
   blocks: LegalBlock[]
 }
@@ -102,6 +104,7 @@ function parseFile(file: string, source: string): Verhaal {
     foto: data.foto,
     uitspraak: data.uitspraak,
     pagina: data.pagina,
+    twijfel: data.twijfel,
     concept: data.concept === 'true',
     blocks: parseLegalMarkdown(text.slice(end + 5).trim()),
   }

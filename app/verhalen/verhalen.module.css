@@ -60,6 +60,28 @@
   object-fit: cover;
 }
 
+.article .photo {
+  aspect-ratio: 4 / 5;
+}
+
+.article .photoImg {
+  object-position: 50% 30%;
+}
+
+.metaPart,
+.metaDot,
+.keep {
+  white-space: nowrap;
+}
+
+.intro .metaName {
+  color: var(--stark-black);
+}
+
+.intro .metaProgram {
+  margin-top: 4px;
+}
+
 .tileCopy {
   display: flex;
   flex-direction: column;
@@ -95,11 +117,11 @@
   margin: 0;
 }
 
-.prose {
+.quote {
   order: 2;
 }
 
-.quote {
+.prose {
   order: 3;
 }
 
@@ -108,15 +130,24 @@
 }
 
 .prose {
-  margin-top: 32px;
+  margin-top: 40px;
   font-family: var(--font-body), sans-serif;
   font-size: var(--stark-body);
   line-height: 1.65;
 }
 
+.prose > p:first-child {
+  margin-top: 0;
+  font-size: 22px;
+  line-height: 1.45;
+}
+
 .prose h2,
 .prose h3 {
-  margin-top: 1.5em;
+  margin-top: 1.8em;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -0.01em;
 }
 
 .prose p,
@@ -154,7 +185,7 @@
 }
 
 .quote {
-  margin: 48px 0 0;
+  margin: 28px 0 0;
 }
 
 .quote blockquote {
@@ -233,9 +264,17 @@
   }
 }
 
+.pageBeforeDark {
+  padding-bottom: 0;
+}
+
 @media (min-width: 900px) {
   .page {
     padding: calc(var(--nav-bar) + var(--announce-gap) + 72px) 48px 96px;
+  }
+
+  .pageBeforeDark {
+    padding-bottom: 0;
   }
 }
 
@@ -281,7 +320,129 @@
     margin-top: 32px;
   }
 
+  .prose > p:first-child {
+    margin-top: 1em;
+    font-size: 26px;
+  }
+
+  .prose h2,
+  .prose h3 {
+    font-size: 36px;
+  }
+
   .quote p {
     font-size: clamp(28px, 2vw, 32px);
+  }
+}
+
+.doubt {
+  background: var(--stark-black);
+  color: var(--stark-white);
+  padding: 56px 22px 64px;
+}
+
+.doubtInner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.doubtCopy {
+  width: min(100%, 760px);
+}
+
+.doubtTitle {
+  margin: 0;
+  color: var(--stark-white);
+}
+
+.doubtQuote {
+  margin: 24px 0 0;
+}
+
+.doubtQuote p {
+  margin: 0;
+  font-family: var(--font-quote), var(--font-body), sans-serif;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+.doubtQuote p::before {
+  content: '\201C';
+  color: var(--orange);
+}
+
+.doubtQuote p::after {
+  content: '\201D';
+  color: var(--orange);
+}
+
+.doubtActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 36px;
+}
+
+.doubtMore {
+  font-family: var(--font-body), sans-serif;
+  font-weight: 600;
+  font-size: var(--stark-body);
+  color: var(--stark-white);
+  text-decoration: underline;
+  text-decoration-color: rgba(247, 245, 242, 0.45);
+  text-underline-offset: 3px;
+}
+
+.doubtMore:hover {
+  text-decoration-color: var(--orange);
+}
+
+.doubtActions .cta:focus-visible,
+.doubtMore:focus-visible {
+  outline: 2px solid var(--stark-white);
+  outline-offset: 4px;
+}
+
+.stamp {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin-top: 36px;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+
+@media (min-width: 900px) {
+  .doubt {
+    padding: 88px 48px 96px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .doubtQuote p {
+    font-size: 30px;
+  }
+
+  .doubtActions {
+    margin-top: 48px;
+  }
+
+  .doubtInner {
+    display: grid;
+    grid-template-columns: minmax(0, 760px) 168px;
+    justify-content: space-between;
+    align-items: start;
+    column-gap: 48px;
+    width: 100%;
+  }
+
+  .stamp {
+    width: 168px;
+    height: 168px;
+    margin-top: 0;
+    justify-self: end;
   }
 }
