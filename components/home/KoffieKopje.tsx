@@ -17,6 +17,7 @@ export default function KoffieKopje({ className = '' }: { className?: string }) 
     <div className={`${styles.wrap} ${className}`.trim()} aria-hidden>
       <img src={kop} alt="" className={styles.kop} />
       <img src={damp} alt="" className={styles.damp} />
+      <img src={damp} alt="" className={`${styles.damp} ${styles.dampDelay}`} />
     </div>
   )
 }

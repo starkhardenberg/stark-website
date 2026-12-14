@@ -4,6 +4,7 @@
   flex: 0 0 auto;
   aspect-ratio: 658 / 720;
   width: auto;
+  overflow: visible;
   pointer-events: none;
 }
 
@@ -18,25 +19,43 @@
 }
 
 .damp {
-  transform-origin: 50% 100%;
-  animation: koffieDamp 5s ease-in-out infinite;
+  transform-origin: 50% 62%;
+  animation: koffieDampRise 4.6s linear infinite;
 }
 
-@keyframes koffieDamp {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-1.5deg) scaleX(1);
+.dampDelay {
+  animation-delay: -2.3s;
+}
+
+@keyframes koffieDampRise {
+  0% {
+    transform: translateY(9%) scale(0.86) skewX(-5deg);
+    opacity: 0;
+  }
+
+  22% {
     opacity: 1;
   }
 
-  50% {
-    transform: translateY(-2%) rotate(1.5deg) scaleX(1.03);
-    opacity: 0.88;
+  55% {
+    transform: translateY(-3%) scale(1) skewX(4deg);
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: translateY(-17%) scale(1.1) skewX(-4deg);
+    opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .damp {
     animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .dampDelay {
+    display: none;
   }
 }
