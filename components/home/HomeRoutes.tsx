@@ -10,10 +10,10 @@ const FRAMES = [
 const ROUTES = [
   {
     id: 'trainen',
-    script: '/images/handschrift-van-een.png',
+    script: '/images/handschrift-van-een-v2.png',
     scriptLabel: 'van een',
-    scriptWidth: 168,
-    scriptHeight: 38,
+    scriptWidth: 164,
+    scriptHeight: 36,
     scriptRotate: -4,
     lines: ['Stark', 'lijf'],
     photo: '/images/foto-home-route-trainen.jpg',
@@ -26,9 +26,9 @@ const ROUTES = [
   },
   {
     id: 'coaching',
-    script: '/images/handschrift-tot-een.png',
+    script: '/images/handschrift-tot-een-v2.png',
     scriptLabel: 'tot een',
-    scriptWidth: 150,
+    scriptWidth: 146,
     scriptHeight: 42,
     scriptRotate: 3.2,
     lines: ['Starke', 'kop'],
@@ -42,10 +42,10 @@ const ROUTES = [
   },
   {
     id: 'zakelijk',
-    script: '/images/handschrift-tot-een.png',
+    script: '/images/handschrift-tot-een-b-v2.png',
     scriptLabel: 'tot een',
     scriptWidth: 150,
-    scriptHeight: 42,
+    scriptHeight: 41,
     scriptRotate: -2.4,
     lines: ['Stark', 'bedrijf'],
     photo: '/images/foto-home-route-zakelijk.jpg',
