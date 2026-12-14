@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import Footer from '@/components/Footer'
 import HandScript from '@/components/home/HandScript'
+import KoffieKopje, { koffieKopjeReady } from '@/components/home/KoffieKopje'
 import StarkImage from '@/components/StarkImage'
 import VerhaalTegel, { MetaDelen } from '@/components/verhalen/VerhaalTegel'
 import { pageMetadata } from '@/lib/open-graph'
@@ -24,7 +25,7 @@ export default function VerhalenPage() {
 
   const [nieuwste, ...rest] = verhalen
   const handschrift = bestaandBeeld(['/images/handschrift-voor-bij-de-koffie-v2.png'])
-  const koffie = bestaandBeeld(['/images/tekening-koffie-groot.svg', '/images/tekening-koffie-groot.png'])
+  const koffie = koffieKopjeReady()
 
   return (
     <>
@@ -48,7 +49,7 @@ export default function VerhalenPage() {
                       />
                     </span>
                   ) : null}
-                  {koffie ? <img src={koffie} alt="" className={styles.cup} /> : null}
+                  {koffie ? <KoffieKopje className={styles.cup} /> : null}
                 </div>
               ) : null}
             </header>

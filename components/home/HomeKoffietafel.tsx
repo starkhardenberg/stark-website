@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import Link from 'next/link'
 import HandScript from '@/components/home/HandScript'
+import KoffieKopje, { koffieKopjeReady } from '@/components/home/KoffieKopje'
 import StarkImage from '@/components/StarkImage'
 import { bestaandBeeld, getZichtbareVerhalen, voornaamVan, type Verhaal } from '@/lib/verhalen'
 import styles from './HomeKoffietafel.module.css'
@@ -104,12 +105,7 @@ export default function HomeKoffietafel() {
   while (achter.length < 2) achter.push({ soort: 'leeg' })
 
   const handschrift = bestaandBeeld(['/images/handschrift-voor-bij-de-koffie-v2.png'])
-  const koffie = bestaandBeeld([
-    '/images/tekening-koffie-klein.svg',
-    '/images/tekening-koffie-klein.png',
-    '/images/tekening-koffie-groot.svg',
-    '/images/tekening-koffie-groot.png',
-  ])
+  const koffie = koffieKopjeReady()
 
   return (
     <section className={styles.section} aria-labelledby="koffietafel-titel">
@@ -133,7 +129,7 @@ export default function HomeKoffietafel() {
                   />
                 </span>
               ) : null}
-              {koffie ? <img src={koffie} alt="" className={styles.cup} /> : null}
+              {koffie ? <KoffieKopje className={styles.cup} /> : null}
             </div>
           ) : null}
 

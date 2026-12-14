@@ -1,0 +1,42 @@
+.wrap {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  aspect-ratio: 658 / 720;
+  width: auto;
+  pointer-events: none;
+}
+
+.kop,
+.damp {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.damp {
+  transform-origin: 50% 100%;
+  animation: koffieDamp 5s ease-in-out infinite;
+}
+
+@keyframes koffieDamp {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg) scaleX(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateY(-2%) rotate(1.5deg) scaleX(1.03);
+    opacity: 0.88;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .damp {
+    animation: none;
+  }
+}
