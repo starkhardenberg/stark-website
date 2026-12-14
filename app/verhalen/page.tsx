@@ -38,13 +38,15 @@ export default function VerhalenPage() {
               {handschrift || koffie ? (
                 <div className={styles.overviewMarks}>
                   {handschrift ? (
-                    <HandScript
-                      src={handschrift}
-                      label="voor bij de koffie"
-                      width={220}
-                      height={46}
-                      rotate={-4}
-                    />
+                    <span className={styles.scriptMark}>
+                      <HandScript
+                        src={handschrift}
+                        label="voor bij de koffie"
+                        width={260}
+                        height={46}
+                        rotate={-4}
+                      />
+                    </span>
                   ) : null}
                   {koffie ? <img src={koffie} alt="" className={styles.cup} /> : null}
                 </div>

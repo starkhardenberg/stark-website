@@ -5,11 +5,12 @@ import StarkImage from '@/components/StarkImage'
 import { bestaandBeeld, getZichtbareVerhalen, voornaamVan, type Verhaal } from '@/lib/verhalen'
 import styles from './HomeKoffietafel.module.css'
 
-const PLEKKEN = [
-  { id: 'links', turn: -9, className: styles.backLeft },
-  { id: 'rechts', turn: 6, className: styles.backRight },
-  { id: 'voor', turn: -2, className: styles.front },
-] as const
+type Item =
+  | { soort: 'verhaal'; verhaal: Verhaal }
+  | { soort: 'vulling'; src: string }
+  | { soort: 'leeg' }
+
+const VULLINGEN = ['/images/koffietafel-vulling-1.jpg', '/images/koffietafel-vulling-2.jpg']
 
 function keepOneOnOne(text: string): ReactNode {
   if (!text.includes('1-op-1')) return text
@@ -39,26 +40,40 @@ function stapelVan(verhalen: Verhaal[]) {
   return gekozen
 }
 
-function Polaroid({ verhaal, turn, className }: { verhaal: Verhaal | undefined; turn: number; className: string }) {
+function Polaroid({ item, turn, className }: { item: Item; turn: number; className: string }) {
   const style = { '--turn': `${turn}deg` } as CSSProperties
+  const verhaal = item.soort === 'verhaal' ? item.verhaal : null
   const frame = (
     <span className={styles.card}>
       <span className={styles.photo}>
         {verhaal ? (
-          <StarkImage src={verhaal.foto} alt="" fill hoverColor sizes="(min-width: 1024px) 370px, 256px" />
+          <StarkImage
+            src={verhaal.foto}
+            alt=""
+            fill
+            hoverColor
+            sizes="(min-width: 1024px) 370px, 50vw"
+          />
+        ) : item.soort === 'vulling' ? (
+          <StarkImage src={item.src} alt="" fill unaltered sizes="(min-width: 1024px) 370px, 50vw" />
         ) : null}
       </span>
       {verhaal ? (
         <span className={styles.caption}>
           {voornaamVan(verhaal.verteller)} · {keepOneOnOne(verhaal.programma)}
         </span>
-      ) : null}
+      ) : (
+        <span className={styles.captionSpace} />
+      )}
     </span>
   )
 
+  const peek = item.soort === 'leeg' ? styles.peekSmall : ''
+  const laag = verhaal ? styles.backStory : ''
+
   if (!verhaal) {
     return (
-      <div className={`${styles.polaroid} ${className}`} style={style} aria-hidden="true">
+      <div className={`${styles.polaroid} ${peek} ${laag} ${className}`} style={style} aria-hidden="true">
         {frame}
       </div>
     )
@@ -67,7 +82,7 @@ function Polaroid({ verhaal, turn, className }: { verhaal: Verhaal | undefined; 
   return (
     <Link
       href={`/verhalen/${verhaal.slug}`}
-      className={`${styles.polaroid} ${styles.polaroidLink} ${className}`}
+      className={`${styles.polaroid} ${styles.polaroidLink} ${peek} ${laag} ${className}`}
       style={style}
       data-stark-hover=""
     >
@@ -81,11 +96,12 @@ export default function HomeKoffietafel() {
   const nieuwste = gekozen[0]
   if (!nieuwste) return null
 
-  const perPlek = {
-    links: gekozen[1],
-    rechts: gekozen[2],
-    voor: nieuwste,
+  const vullingen = VULLINGEN.map((pad) => bestaandBeeld([pad])).filter((src): src is string => src !== null)
+  const achter: Item[] = gekozen.slice(1).map((verhaal) => ({ soort: 'verhaal', verhaal }))
+  for (const src of vullingen.slice(0, Math.max(0, 3 - gekozen.length))) {
+    achter.push({ soort: 'vulling', src })
   }
+  while (achter.length < 2) achter.push({ soort: 'leeg' })
 
   const handschrift = bestaandBeeld(['/images/handschrift-voor-bij-de-koffie.png'])
   const koffie = bestaandBeeld([
@@ -111,8 +127,8 @@ export default function HomeKoffietafel() {
                   <HandScript
                     src={handschrift}
                     label="voor bij de koffie"
-                    width={240}
-                    height={52}
+                    width={300}
+                    height={53}
                     rotate={-4}
                   />
                 </span>
@@ -132,21 +148,18 @@ export default function HomeKoffietafel() {
         </div>
 
         <div className={styles.stage}>
-          {PLEKKEN.map((plek) => (
-            <Polaroid
-              key={plek.id}
-              verhaal={perPlek[plek.id]}
-              turn={plek.turn}
-              className={plek.className}
-            />
-          ))}
-          <Link href={`/verhalen/${nieuwste.slug}`} className={styles.note}>
-            <span className={styles.tape} aria-hidden="true" />
-            <span className={styles.noteQuote}>{nieuwste.uitspraak}</span>
-            <span className={styles.noteMore}>
-              Lees het verhaal <span aria-hidden="true">→</span>
-            </span>
-          </Link>
+          <Polaroid item={achter[0]} turn={-9} className={styles.backLeft} />
+          <Polaroid item={achter[1]} turn={6} className={styles.backRight} />
+          <div className={styles.frontWrap}>
+            <Polaroid item={{ soort: 'verhaal', verhaal: nieuwste }} turn={-2} className={styles.front} />
+            <Link href={`/verhalen/${nieuwste.slug}`} className={styles.note}>
+              <span className={styles.tape} aria-hidden="true" />
+              <span className={styles.noteQuote}>{nieuwste.uitspraak}</span>
+              <span className={styles.noteMore}>
+                Lees het verhaal <span aria-hidden="true">→</span>
+              </span>
+            </Link>
+          </div>
         </div>
       </div>
     </section>
