@@ -285,11 +285,11 @@ export default function HomeNotes() {
               href={whatsappUrl(CLOSER_MESSAGE)}
               onClick={(event) => openWhatsApp(event, CLOSER_MESSAGE)}
             >
-              Stuur via WhatsApp <span aria-hidden>→</span>
+              Stuur een appje <span aria-hidden>→</span>
             </a>
-            <p className={styles.closeCall}>
-              Liever bellen? <a href={PHONE_CALL.tel}>{PHONE_CALL.display}</a>
-            </p>
+            <a className={styles.closeCall} href={PHONE_CALL.tel}>
+              Bel {PHONE_CALL.display}
+            </a>
           </div>
         </div>
       </div>

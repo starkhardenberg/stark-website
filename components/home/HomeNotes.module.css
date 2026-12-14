@@ -299,46 +299,44 @@
 .closeActions {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 12px;
   margin-top: 28px;
 }
 
-.closeWhatsapp {
-  display: inline-flex;
+.closeWhatsapp,
+.closeCall {
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
   min-height: 48px;
   padding: 12px 18px;
-  background: var(--stark-accent);
-  color: var(--stark-black);
   font-family: var(--font-body), sans-serif;
   font-weight: 700;
   font-size: 13px;
   letter-spacing: 0.1em;
+  line-height: 1.2;
   text-transform: uppercase;
   text-decoration: none;
+  text-align: center;
+}
+
+.closeWhatsapp {
+  gap: 8px;
+  background: var(--stark-accent);
+  color: var(--stark-black);
 }
 
 .closeCall {
-  margin: 0;
-  font-family: var(--font-body), sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.4;
-  color: #3a3a3a;
-}
-
-.closeCall a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--stark-accent);
-  text-underline-offset: 3px;
+  background: transparent;
+  color: var(--stark-black);
+  border: 2px solid var(--stark-black);
 }
 
 .closeWhatsapp:focus-visible,
-.closeCall a:focus-visible {
+.closeCall:focus-visible {
   outline: 2px solid var(--stark-accent);
   outline-offset: 3px;
 }
@@ -361,8 +359,13 @@
 
   .closeActions {
     flex-direction: row;
-    align-items: center;
-    gap: 20px;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .closeWhatsapp,
+  .closeCall {
+    width: auto;
   }
 }
 
@@ -370,8 +373,9 @@
   .row {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 48px 40px;
-    max-width: 1180px;
-    margin-left: auto;
+    width: 100%;
+    max-width: 1480px;
+    margin-left: 0;
     margin-right: auto;
   }
 
@@ -382,6 +386,14 @@
     max-width: var(--note-w);
     justify-self: var(--note-align);
     --note-rest: var(--note-shift);
+  }
+
+  .card:nth-child(3n + 1) {
+    justify-self: start;
+  }
+
+  .card:nth-child(3n) {
+    justify-self: end;
   }
 }
 
