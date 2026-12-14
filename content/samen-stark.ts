@@ -149,19 +149,20 @@ export type SamenStarkBannerDates = {
 }
 
 /**
- * Alleen lokaal en op preview-deploys. Op production genegeerd,
- * zodat een testdatum nooit live staat. Zet hem niet in een env-bestand
- * dat meegaat; gebruik hem alleen in je eigen shell.
+ * Testdatum voor de balk, alleen lokaal en op preview-deploys.
+ * Op production altijd undefined, zodat een testdatum nooit live staat.
+ * De browser kent deze variabele niet. De server geeft hem als prop mee.
+ * Zet hem niet in een env-bestand dat meegaat; gebruik hem alleen in je eigen shell.
  */
-function bannerToday(): string {
-  if (process.env.CONTEXT === 'production') return amsterdamTodayIso()
+export function samenStarkPreviewToday(): string | undefined {
+  if (process.env.CONTEXT === 'production') return undefined
   const preview = process.env.SAMEN_STARK_BAR_PREVIEW?.trim()
   if (preview && /^\d{4}-\d{2}-\d{2}$/.test(preview)) return preview
-  return amsterdamTodayIso()
+  return undefined
 }
 
 /** Zichtbaar vanaf 31 dagen vóór dag 1 tot en met dag 2. Anders null. */
-export function samenStarkBanner(today = bannerToday()): SamenStarkBannerDates | null {
+export function samenStarkBanner(today = amsterdamTodayIso()): SamenStarkBannerDates | null {
   const edition = [...SAMEN_STARK_EDITIONS]
     .sort((a, b) => a.day1.localeCompare(b.day1))
     .find((item) => item.day2 >= today)

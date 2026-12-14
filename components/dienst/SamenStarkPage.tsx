@@ -8,16 +8,22 @@ import FaqJsonLd from '@/components/FaqJsonLd'
 import HeroTitle from '@/components/dienst/HeroTitle'
 import { CloseStamp, Section, createPageRhythm } from '@/components/dienst/DienstParts'
 import { getGoogleReviewStats } from '@/lib/google-reviews'
-import { STARK_CTA, STARK_CTA_PRIMARY } from '@/lib/stark-cta'
 import {
   BOOKINGS_URL,
   SAMEN_STARK_FAQ,
-  SAMEN_STARK_FALLBACK,
   SAMEN_STARK_HERO,
   SAMEN_STARK_POLAROIDS,
   nextSamenStarkEdition,
-  type SamenStarkEdition,
+  samenStarkPreviewToday,
 } from '@/content/samen-stark'
+import {
+  SamenStarkCloseSignup,
+  SamenStarkEditionProvider,
+  SamenStarkHeroSignup,
+  SamenStarkHeroWhen,
+  SamenStarkStepChoice,
+  SamenStarkWhenList,
+} from '@/components/dienst/SamenStarkEdition'
 import styles from './DienstPage.module.css'
 import local from './SamenStarkPage.module.css'
 
@@ -70,22 +76,6 @@ function hasPublicImage(src: string) {
   return fs.existsSync(path.join(process.cwd(), 'public', src.replace(/^\//, '')))
 }
 
-function Signup({ className = '' }: { className?: string }) {
-  return (
-    <a href={BOOKINGS_URL} className={`${styles.button} ${STARK_CTA} ${STARK_CTA_PRIMARY} ${className}`}>
-      Kies je les
-    </a>
-  )
-}
-
-function HeroWhen({ edition }: { edition: SamenStarkEdition | null }) {
-  return (
-    <div className={local.meta}>
-      {edition ? `${edition.heroWhen} · Hardenberg` : SAMEN_STARK_FALLBACK}
-    </div>
-  )
-}
-
 function Polaroid({
   src,
   turn,
@@ -124,7 +114,8 @@ function Polaroid({
 }
 
 export default async function SamenStarkPage() {
-  const edition = nextSamenStarkEdition()
+  const previewToday = samenStarkPreviewToday()
+  const edition = previewToday ? nextSamenStarkEdition(previewToday) : nextSamenStarkEdition()
   const reviews = await getGoogleReviewStats({ rating: '5', count: 78 }, { revalidate: false })
   const questions = faqItems()
   let section = 0
@@ -138,6 +129,7 @@ export default async function SamenStarkPage() {
   const heroReady = hasPublicImage(SAMEN_STARK_HERO)
 
   return (
+    <SamenStarkEditionProvider initial={edition} previewToday={previewToday}>
     <main className={styles.page}>
       <FaqJsonLd items={questions} />
 
@@ -168,12 +160,8 @@ export default async function SamenStarkPage() {
                 keepCentered
               />
               <div className={local.offer}>Gratis proefles</div>
-              <HeroWhen edition={edition} />
-              {edition ? (
-                <div className={local.heroAction}>
-                  <Signup />
-                </div>
-              ) : null}
+              <SamenStarkHeroWhen />
+              <SamenStarkHeroSignup />
             </div>
           </div>
         </div>
@@ -233,13 +221,7 @@ export default async function SamenStarkPage() {
               <p className={local.stepLabel}>{step.label}</p>
               <h3 className={styles.h3}>{step.title}</h3>
               <p className={local.tileText}>
-                {step.label === 'Stap 1' ? (
-                  <>
-                    {edition ? edition.stepChoice : `${SAMEN_STARK_FALLBACK}.`} {step.text}
-                  </>
-                ) : (
-                  step.text
-                )}
+                {step.label === 'Stap 1' ? <SamenStarkStepChoice text={step.text} /> : step.text}
               </p>
               {step.label === 'Stap 1' ? (
                 <a href={BOOKINGS_URL} className={local.stepLink}>
@@ -260,14 +242,7 @@ export default async function SamenStarkPage() {
           <div className={styles.group}>
             <h3 className={styles.h3}>Wanneer</h3>
             <ul className={styles.list}>
-              {edition ? (
-                <>
-                  <li>{edition.when1}</li>
-                  <li>{edition.when2}</li>
-                </>
-              ) : (
-                <li>{SAMEN_STARK_FALLBACK}</li>
-              )}
+              <SamenStarkWhenList />
               <li>Lestijd kies je zelf</li>
             </ul>
           </div>
@@ -285,10 +260,11 @@ export default async function SamenStarkPage() {
             </ul>
           </div>
         </div>
-        {edition ? <Signup className={`${styles.buttonTiles} ${styles.buttonWide}`} /> : null}
+        <SamenStarkCloseSignup />
       </Section>
 
       <Footer variant={footerTone()} />
     </main>
+    </SamenStarkEditionProvider>
   )
 }

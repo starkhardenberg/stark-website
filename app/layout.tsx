@@ -7,7 +7,8 @@ import Nav from '@/components/Nav'
 import SamenStarkBanner from '@/components/SamenStarkBanner'
 import HealthClubJsonLd from '@/components/HealthClubJsonLd'
 import PlausibleClickListener from '@/components/PlausibleClickListener'
-import { samenStarkBanner } from '@/content/samen-stark'
+import { amsterdamTodayIso } from '@/content/momentum-startdata'
+import { samenStarkBanner, samenStarkPreviewToday } from '@/content/samen-stark'
 import { getSiteRobots, SITE_URL } from '@/lib/site-seo'
 import './globals.css'
 
@@ -66,7 +67,8 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
-  const banner = samenStarkBanner()
+  const previewToday = samenStarkPreviewToday()
+  const banner = samenStarkBanner(previewToday ?? amsterdamTodayIso())
 
   return (
     <html lang="nl" className={`${barlowCondensed.variable} ${barlow.variable} ${barlowBold.variable} ${bronz.variable}`}>
@@ -86,7 +88,7 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <SamenStarkBanner dates={banner} />
+        <SamenStarkBanner initial={banner} previewToday={previewToday} />
         <Nav />
         <PlausibleClickListener />
         <HealthClubJsonLd />
