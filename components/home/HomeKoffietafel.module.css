@@ -1,7 +1,7 @@
 .section {
   background: var(--stark-white);
   color: var(--stark-black);
-  padding: 72px clamp(20px, 4vw, 48px) 64px;
+  padding: 88px clamp(20px, 4vw, 48px) 64px;
 }
 
 .inner {
@@ -16,6 +16,7 @@
 .title {
   order: 1;
   margin: 0;
+  max-width: 100%;
   font-family: var(--font-bronz), var(--font-display), sans-serif;
   font-weight: 400;
   font-size: 52px;
@@ -30,19 +31,18 @@
 }
 
 .marks {
-  order: 2;
+  order: 0;
   display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin-top: 14px;
-  margin-left: 14px;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 0 0 10px;
   max-width: 100%;
 }
 
 .scriptWrap {
   display: block;
   flex: 0 0 auto;
-  width: 173px;
+  width: min(173px, calc(100vw - 120px));
   aspect-ratio: 1681 / 363;
 }
 
@@ -54,15 +54,17 @@
 .cup {
   display: block;
   flex: 0 0 auto;
-  height: 58px;
+  height: 51px;
   width: auto;
-  margin-top: 18px;
+  margin: 0;
+  transform: rotate(7deg);
+  transform-origin: 50% 100%;
   pointer-events: none;
 }
 
 .brew {
-  order: 3;
-  margin: 40px 0 0;
+  order: 2;
+  margin: 20px 0 0;
   font-family: var(--font-body), sans-serif;
   font-weight: 600;
   font-size: 20px;
@@ -71,7 +73,7 @@
 }
 
 .body {
-  order: 4;
+  order: 3;
   margin: 14px 0 0;
   max-width: 36em;
   font-family: var(--font-body), sans-serif;
@@ -81,7 +83,7 @@
 }
 
 .cta {
-  order: 6;
+  order: 5;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -115,7 +117,7 @@
 }
 
 .stage {
-  order: 5;
+  order: 4;
   position: relative;
   width: min(100%, 640px);
   margin: 36px auto 0;
@@ -327,7 +329,7 @@
 
 @media (min-width: 1024px) {
   .section {
-    padding-top: 104px;
+    padding-top: 120px;
     padding-bottom: 104px;
   }
 
@@ -354,13 +356,17 @@
     width: 247px;
   }
 
+  .marks {
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
   .cup {
-    height: 96px;
-    margin-top: 26px;
+    height: 84px;
   }
 
   .brew {
-    margin-top: 56px;
+    margin-top: 28px;
     font-size: 26px;
   }
 
