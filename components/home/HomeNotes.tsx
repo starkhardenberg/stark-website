@@ -133,7 +133,13 @@ function noteStyle(note: Note): CSSProperties {
   } as CSSProperties
 }
 
-type Turn = 'open' | 'close'
+type Turn = 'open' | 'close' | 'drop'
+
+const TURN_MS: Record<Turn, number> = {
+  open: 1.3,
+  close: 1,
+  drop: 0.45,
+}
 
 function motionOff() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -161,7 +167,7 @@ export default function HomeNotes() {
     if (motionOff()) return
     setTurning((current) => {
       const next = { ...current, [id]: 'open' as const }
-      if (previous && previous !== id) next[previous] = 'close'
+      if (previous && previous !== id) next[previous] = 'drop'
       return next
     })
   }
@@ -173,10 +179,11 @@ export default function HomeNotes() {
     setTurning((current) => ({ ...current, [id]: 'close' }))
   }
 
-  function settle(id: string, event: { target: EventTarget; currentTarget: EventTarget }) {
+  function settle(id: string, event: { target: EventTarget; currentTarget: EventTarget; elapsedTime: number }) {
     if (event.target !== event.currentTarget) return
     setTurning((current) => {
-      if (!current[id]) return current
+      const kind = current[id]
+      if (!kind || Math.abs(event.elapsedTime - TURN_MS[kind]) > 0.25) return current
       const next = { ...current }
       delete next[id]
       return next
@@ -203,13 +210,13 @@ export default function HomeNotes() {
                   openNote ? styles.flipped : '',
                   turning[note.id] === 'open' ? styles.turnOpen : '',
                   turning[note.id] === 'close' ? styles.turnClose : '',
+                  turning[note.id] === 'drop' ? styles.turnDrop : '',
                 ]
                   .filter(Boolean)
                   .join(' ')}
                 style={noteStyle(note)}
-                onAnimationEnd={(event) => settle(note.id, event)}
               >
-                <div className={styles.innerCard}>
+                <div className={styles.innerCard} onAnimationEnd={(event) => settle(note.id, event)}>
                   <button
                     type="button"
                     className={styles.front}
@@ -221,6 +228,7 @@ export default function HomeNotes() {
                     onClick={() => open(note.id)}
                   >
                     <span className={styles.tape} aria-hidden />
+                    <span className={styles.dogEar} aria-hidden />
                     <span className={styles.frontText}>{note.front}</span>
                     <span className={styles.flipHint}>Draai om ↻</span>
                   </button>
