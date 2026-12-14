@@ -137,8 +137,8 @@ type Turn = 'open' | 'close' | 'drop'
 
 const TURN_MS: Record<Turn, number> = {
   open: 1.3,
-  close: 1,
-  drop: 0.45,
+  close: 1.04,
+  drop: 0.5,
 }
 
 function motionOff() {

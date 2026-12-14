@@ -67,15 +67,15 @@
 }
 
 .turnOpen .innerCard {
-  animation: noteOpen 1.3s cubic-bezier(0.45, 0.05, 0.3, 1) both;
+  animation: noteOpen 1.3s linear both;
 }
 
 .turnClose .innerCard {
-  animation: noteClose 1s cubic-bezier(0.45, 0.05, 0.3, 1) both;
+  animation: noteClose 1.04s linear both;
 }
 
 .turnDrop .innerCard {
-  animation: noteDrop 0.45s cubic-bezier(0.5, 0, 0.4, 1) both;
+  animation: noteDrop 0.5s linear both;
 }
 
 .turnOpen .front,
@@ -85,7 +85,7 @@
 
 .turnClose .front,
 .turnClose .back {
-  animation: noteShadow 1s cubic-bezier(0.45, 0.05, 0.3, 1) both;
+  animation: noteShadow 1.04s cubic-bezier(0.45, 0.05, 0.3, 1) both;
 }
 
 .front,
@@ -388,22 +388,32 @@
 @keyframes noteOpen {
   0% {
     transform: none;
+    animation-timing-function: ease-in;
   }
 
-  22% {
+  18% {
     transform: translateX(-3%) translateZ(26px) rotateX(11deg) rotateY(15deg) rotateZ(-3deg);
+    animation-timing-function: linear;
   }
 
-  50% {
+  48% {
     transform: translateX(-22%) translateZ(70px) rotateX(15deg) rotateY(92deg) rotateZ(-10deg);
+    animation-timing-function: linear;
   }
 
-  80% {
-    transform: translateX(-41%) translateZ(34px) rotateX(6deg) rotateY(168deg) rotateZ(-4deg);
+  74% {
+    transform: translateX(-40%) translateZ(30px) rotateX(6deg) rotateY(165deg) rotateZ(-4deg);
+    animation-timing-function: ease-out;
+  }
+
+  86% {
+    transform: translateX(-44%) rotateY(180deg);
+    animation-timing-function: ease-out;
   }
 
   93% {
-    transform: translateX(-45%) rotateY(184deg) rotateZ(1deg);
+    transform: translateX(-43.4%) translateZ(8px) rotateX(2deg) rotateY(176deg);
+    animation-timing-function: ease-in;
   }
 
   100% {
@@ -414,22 +424,32 @@
 @keyframes noteClose {
   0% {
     transform: translateX(-44%) rotateY(180deg);
+    animation-timing-function: ease-in;
   }
 
-  21% {
+  18% {
     transform: translateX(-41%) translateZ(26px) rotateX(9deg) rotateY(166deg) rotateZ(3deg);
+    animation-timing-function: linear;
   }
 
-  53% {
+  48% {
     transform: translateX(-21%) translateZ(60px) rotateX(13deg) rotateY(88deg) rotateZ(8deg);
+    animation-timing-function: linear;
   }
 
-  84% {
-    transform: translateX(-2%) translateZ(20px) rotateX(4deg) rotateY(10deg) rotateZ(2deg);
+  74% {
+    transform: translateX(-3%) translateZ(24px) rotateX(5deg) rotateY(14deg) rotateZ(2deg);
+    animation-timing-function: ease-out;
+  }
+
+  86% {
+    transform: none;
+    animation-timing-function: ease-out;
   }
 
   93% {
-    transform: translateX(1%) rotateY(-3deg);
+    transform: translateX(-0.6%) translateZ(8px) rotateX(2deg) rotateY(4deg);
+    animation-timing-function: ease-in;
   }
 
   100% {
@@ -440,14 +460,22 @@
 @keyframes noteDrop {
   0% {
     transform: translateX(-44%) rotateY(180deg);
+    animation-timing-function: ease-in;
   }
 
-  66% {
-    transform: translateX(-10%) rotateY(40deg);
+  40% {
+    transform: translateX(-22%) rotateY(90deg);
+    animation-timing-function: linear;
   }
 
-  87% {
-    transform: translateX(1%) rotateY(-5deg);
+  70% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+
+  84% {
+    transform: translateX(-0.7%) translateZ(6px) rotateY(5deg);
+    animation-timing-function: ease-in;
   }
 
   100% {
