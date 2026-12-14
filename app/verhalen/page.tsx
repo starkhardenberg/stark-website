@@ -44,7 +44,7 @@ export default function VerhalenPage() {
                         label="voor bij de koffie"
                         width={213}
                         height={46}
-                        rotate={-4}
+                        rotate={-2}
                       />
                     </span>
                   ) : null}

@@ -21,7 +21,7 @@ export default function IntroSection() {
           label="Mooi da'j d'r bint"
           width={250}
           height={42}
-          rotate={-3}
+          rotate={-2}
         />
         <IntroHeading />
         <p className={`starkSectionMeta ${styles.homeMeta}`}>

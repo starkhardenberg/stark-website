@@ -129,7 +129,7 @@ export default function HomeKoffietafel() {
                     label="voor bij de koffie"
                     width={245}
                     height={53}
-                    rotate={-4}
+                    rotate={-2}
                   />
                 </span>
               ) : null}
