@@ -1,6 +1,12 @@
-.script {
+.frame {
   display: block;
   flex-shrink: 0;
+}
+
+.script {
+  display: block;
+  width: 100%;
+  height: 100%;
   background: var(--stark-accent);
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
@@ -10,4 +16,34 @@
   mask-size: contain;
   -webkit-mask-mode: alpha;
   mask-mode: alpha;
+}
+
+.script[data-ink='wait'] {
+  -webkit-clip-path: inset(0 100% 0 0);
+  clip-path: inset(0 100% 0 0);
+}
+
+.script[data-ink='write'] {
+  animation: handWrite 1.1s cubic-bezier(0.42, 0, 0.58, 1) forwards;
+}
+
+@keyframes handWrite {
+  from {
+    -webkit-clip-path: inset(0 100% 0 0);
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    -webkit-clip-path: inset(0 0 0 0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .script[data-ink='wait'],
+  .script[data-ink='write'] {
+    animation: none;
+    -webkit-clip-path: none;
+    clip-path: none;
+  }
 }

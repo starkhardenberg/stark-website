@@ -133,8 +133,15 @@ function noteStyle(note: Note): CSSProperties {
   } as CSSProperties
 }
 
+type Turn = 'open' | 'close'
+
+function motionOff() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
 export default function HomeNotes() {
   const [openId, setOpenId] = useState<string | null>(null)
+  const [turning, setTurning] = useState<Record<string, Turn>>({})
   const fronts = useRef<Record<string, HTMLButtonElement | null>>({})
   const backs = useRef<Record<string, HTMLButtonElement | null>>({})
   const focusTarget = useRef<{ kind: 'back' | 'front'; id: string } | null>(null)
@@ -149,12 +156,31 @@ export default function HomeNotes() {
 
   function open(id: string) {
     focusTarget.current = { kind: 'back', id }
+    const previous = openId
     setOpenId(id)
+    if (motionOff()) return
+    setTurning((current) => {
+      const next = { ...current, [id]: 'open' as const }
+      if (previous && previous !== id) next[previous] = 'close'
+      return next
+    })
   }
 
   function close(id: string) {
     focusTarget.current = { kind: 'front', id }
     setOpenId(null)
+    if (motionOff()) return
+    setTurning((current) => ({ ...current, [id]: 'close' }))
+  }
+
+  function settle(id: string, event: { target: EventTarget; currentTarget: EventTarget }) {
+    if (event.target !== event.currentTarget) return
+    setTurning((current) => {
+      if (!current[id]) return current
+      const next = { ...current }
+      delete next[id]
+      return next
+    })
   }
 
   return (
@@ -172,8 +198,16 @@ export default function HomeNotes() {
             return (
               <article
                 key={note.id}
-                className={`${styles.card} ${openNote ? styles.flipped : ''}`}
+                className={[
+                  styles.card,
+                  openNote ? styles.flipped : '',
+                  turning[note.id] === 'open' ? styles.turnOpen : '',
+                  turning[note.id] === 'close' ? styles.turnClose : '',
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
                 style={noteStyle(note)}
+                onAnimationEnd={(event) => settle(note.id, event)}
               >
                 <div className={styles.innerCard}>
                   <button

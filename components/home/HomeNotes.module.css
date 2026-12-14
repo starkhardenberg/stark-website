@@ -35,10 +35,11 @@
 }
 
 .card {
+  --note-rest: 0px;
   width: 91%;
   min-width: 0;
   perspective: 1200px;
-  transform: rotate(var(--note-turn));
+  transform: translateY(var(--note-rest)) rotate(var(--note-turn));
 }
 
 .card:nth-child(odd) {
@@ -52,11 +53,31 @@
 .innerCard {
   display: grid;
   transform-style: preserve-3d;
-  transition: transform 0.6s ease;
 }
 
 .flipped .innerCard {
   transform: rotateY(180deg);
+}
+
+.turnOpen,
+.turnClose {
+  z-index: 2;
+  animation: noteLift 0.8s linear both;
+}
+
+.turnOpen .innerCard {
+  animation: noteSpin 0.8s linear both;
+}
+
+.turnClose .innerCard {
+  animation: noteSpinBack 0.8s linear both;
+}
+
+.turnOpen .front,
+.turnOpen .back,
+.turnClose .front,
+.turnClose .back {
+  animation: noteShadow 0.8s linear both;
 }
 
 .front,
@@ -322,12 +343,116 @@
     width: 100%;
     max-width: var(--note-w);
     justify-self: var(--note-align);
-    transform: translateY(var(--note-shift)) rotate(var(--note-turn));
+    --note-rest: var(--note-shift);
+  }
+}
+
+@keyframes noteLift {
+  0% {
+    transform: translateY(var(--note-rest)) scale(1) rotate(var(--note-turn));
+  }
+
+  15% {
+    transform: translateY(calc(var(--note-rest) - 6px)) scale(1.028) rotate(var(--note-turn));
+  }
+
+  25%,
+  75% {
+    transform: translateY(calc(var(--note-rest) - 8px)) scale(1.035) rotate(var(--note-turn));
+  }
+
+  100% {
+    transform: translateY(var(--note-rest)) scale(1) rotate(var(--note-turn));
+  }
+}
+
+@keyframes noteSpin {
+  0%,
+  25% {
+    transform: rotate(0deg) rotateY(0deg);
+  }
+
+  38% {
+    transform: rotate(1.5deg) rotateY(22deg);
+  }
+
+  50% {
+    transform: rotate(4deg) rotateY(90deg);
+  }
+
+  62% {
+    transform: rotate(1.5deg) rotateY(158deg);
+  }
+
+  75% {
+    transform: rotate(0deg) rotateY(180deg);
+  }
+
+  88% {
+    transform: rotate(3deg) rotateY(180deg);
+  }
+
+  100% {
+    transform: rotate(0deg) rotateY(180deg);
+  }
+}
+
+@keyframes noteSpinBack {
+  0%,
+  25% {
+    transform: rotate(0deg) rotateY(180deg);
+  }
+
+  38% {
+    transform: rotate(-1.5deg) rotateY(158deg);
+  }
+
+  50% {
+    transform: rotate(-4deg) rotateY(90deg);
+  }
+
+  62% {
+    transform: rotate(-1.5deg) rotateY(22deg);
+  }
+
+  75% {
+    transform: rotate(0deg) rotateY(0deg);
+  }
+
+  88% {
+    transform: rotate(-3deg) rotateY(0deg);
+  }
+
+  100% {
+    transform: rotate(0deg) rotateY(0deg);
+  }
+}
+
+@keyframes noteShadow {
+  0%,
+  100% {
+    box-shadow:
+      0 1px 0 rgba(24, 26, 24, 0.06),
+      0 12px 26px rgba(24, 26, 24, 0.12);
+  }
+
+  25%,
+  75% {
+    box-shadow:
+      0 1px 0 rgba(24, 26, 24, 0.04),
+      0 28px 50px rgba(24, 26, 24, 0.07);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .innerCard {
-    transition: none;
+  .turnOpen,
+  .turnClose,
+  .turnOpen .innerCard,
+  .turnClose .innerCard,
+  .turnOpen .front,
+  .turnOpen .back,
+  .turnClose .front,
+  .turnClose .back {
+    animation: none;
   }
 }
