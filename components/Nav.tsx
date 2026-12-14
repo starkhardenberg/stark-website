@@ -30,7 +30,8 @@ const TAB_ACTIVE_PREFIXES: Record<string, string[]> = {
 const SOLID_PATHS = new Set(['/privacy', '/voorwaarden', '/drop-in'])
 
 function needsSolid(pathname: string) {
-  return SOLID_PATHS.has(pathname)
+  if (SOLID_PATHS.has(pathname)) return true
+  return pathname === '/verhalen' || pathname.startsWith('/verhalen/')
 }
 
 export default function Nav({
