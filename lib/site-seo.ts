@@ -52,15 +52,39 @@ export function siteEnvBlocksIndexing(): boolean {
 
 /**
  * Netlify CONTEXT is alleen tijdens de build gezet. Bij een herberekening
- * op de server ontbreekt hij. Concept-verhalen blijven daarop leunen.
+ * op de server ontbreekt hij. Daarom leggen we CONTEXT in next.config.mjs
+ * vast als STARK_NETLIFY_CONTEXT.
  * Indexeren niet: dat loopt via siteEnvBlocksIndexing().
  */
+function netlifyContext(): string | undefined {
+  const baked = process.env.STARK_NETLIFY_CONTEXT?.trim()
+  if (baked) return baked
+  const live = process.env.CONTEXT?.trim()
+  if (live) return live
+  return undefined
+}
+
+/** Productie-deploy op Netlify (CONTEXT production). */
 export function isProductionDeploy(): boolean {
-  return process.env.CONTEXT === 'production'
+  const ctx = netlifyContext()
+  if (ctx === 'production') return true
+  if (ctx === 'deploy-preview' || ctx === 'branch-deploy') return false
+  if (process.env.NODE_ENV === 'development') return false
+  return true
 }
 
 export function isSiteProduction(): boolean {
   return isProductionDeploy()
+}
+
+/**
+ * Concept-verhalen alleen lokaal (dev) of op Netlify preview/branch-deploy.
+ * Bij twijfel verborgen, ook na een herberekening op de server.
+ */
+export function magConceptVerhalenTonen(): boolean {
+  if (process.env.NODE_ENV === 'development') return true
+  const ctx = netlifyContext()
+  return ctx === 'deploy-preview' || ctx === 'branch-deploy'
 }
 
 export function getSiteUrl(): string {

@@ -1,5 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  /** Netlify CONTEXT alleen tijdens de build; vastleggen voor herberekening op de server. */
+  env: {
+    STARK_NETLIFY_CONTEXT: process.env.CONTEXT ?? '',
+  },
   images: {
     remotePatterns: [],
   },

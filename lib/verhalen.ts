@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseLegalMarkdown, type Inline, type LegalBlock } from '@/lib/legal-markdown'
-import { isProductionDeploy } from '@/lib/site-seo'
+import { magConceptVerhalenTonen } from '@/lib/site-seo'
 
 const DIR = join(process.cwd(), 'content', 'verhalen')
 const SLUG_FILE = /^[a-z0-9]+(?:-[a-z0-9]+)*\.md$/
@@ -127,11 +127,11 @@ export function getGepubliceerdeVerhalen(): Verhaal[] {
   return getVerhalen().filter((verhaal) => !verhaal.concept)
 }
 
-/** Concepten alleen buiten de productieversie. */
+/** Concepten alleen waar magConceptVerhalenTonen() dat toestaat. */
 export function getZichtbareVerhalen(): Verhaal[] {
   const verhalen = getVerhalen()
-  if (isProductionDeploy()) return verhalen.filter((verhaal) => !verhaal.concept)
-  return verhalen
+  if (magConceptVerhalenTonen()) return verhalen
+  return verhalen.filter((verhaal) => !verhaal.concept)
 }
 
 export function getZichtbaarVerhaal(slug: string): Verhaal | undefined {
