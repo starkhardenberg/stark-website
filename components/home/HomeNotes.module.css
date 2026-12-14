@@ -99,8 +99,8 @@
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   box-shadow:
-    0 1px 0 rgba(24, 26, 24, 0.06),
-    0 12px 26px rgba(24, 26, 24, 0.12);
+    0 calc(1px * var(--note-scale, 1)) 0 rgba(24, 26, 24, 0.06),
+    0 calc(12px * var(--note-scale, 1)) calc(26px * var(--note-scale, 1)) rgba(24, 26, 24, 0.12);
 }
 
 .front {
@@ -374,9 +374,8 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 48px 40px;
     width: 100%;
-    max-width: 1480px;
     margin-left: 0;
-    margin-right: auto;
+    margin-right: 0;
   }
 
   .card,
@@ -394,6 +393,90 @@
 
   .card:nth-child(3n) {
     justify-self: end;
+  }
+}
+
+/* Vanaf 1440 groeien de briefjes mee. Op 1440 is de factor 1, dus de maat blijft. */
+@media (min-width: 1440px) {
+  .row {
+    --note-scale: calc(1 + (100vw - 1440px) / 520px);
+    row-gap: calc(48px * var(--note-scale));
+  }
+
+  .card,
+  .card:nth-child(odd),
+  .card:nth-child(even) {
+    max-width: calc(var(--note-w) * var(--note-scale));
+  }
+
+  .front {
+    padding:
+      calc(38px * var(--note-scale))
+      calc(28px * var(--note-scale))
+      calc(20px * var(--note-scale));
+  }
+
+  .back {
+    padding:
+      calc(34px * var(--note-scale))
+      calc(28px * var(--note-scale))
+      calc(18px * var(--note-scale));
+    gap: calc(16px * var(--note-scale));
+  }
+
+  .tape {
+    top: calc(-13px * var(--note-scale));
+    width: calc(104px * var(--note-scale));
+    height: calc(28px * var(--note-scale));
+  }
+
+  .frontText {
+    font-size: calc(23px * var(--note-scale));
+  }
+
+  .dogEar {
+    width: calc(30px * var(--note-scale));
+    height: calc(30px * var(--note-scale));
+  }
+
+  .front:hover .dogEar,
+  .front:focus .dogEar,
+  .front:focus-visible .dogEar {
+    width: calc(44px * var(--note-scale));
+    height: calc(44px * var(--note-scale));
+  }
+
+  .flipHint {
+    font-size: calc(15px * var(--note-scale));
+  }
+
+  .answer {
+    font-size: calc(17px * var(--note-scale));
+  }
+
+  .app {
+    min-height: calc(44px * var(--note-scale));
+    font-size: calc(17px * var(--note-scale));
+    text-decoration-thickness: calc(3px * var(--note-scale));
+    text-underline-offset: calc(6px * var(--note-scale));
+  }
+}
+
+/* Breder dan 1440 vullen de kolommen de rij. De tussenruimte blijft 48–72 px. */
+@media (min-width: 1600px) {
+  .row {
+    --note-gap: clamp(48px, 3.2vw, 72px);
+    --note-scale: min(1.65, calc((100vw - 96px - 2 * var(--note-gap)) / 1038px));
+    grid-template-columns: minmax(0, 360fr) minmax(0, 352fr) minmax(0, 326fr);
+    column-gap: var(--note-gap);
+    row-gap: calc(48px * var(--note-scale));
+  }
+
+  .card,
+  .card:nth-child(odd),
+  .card:nth-child(even) {
+    width: calc(var(--note-w) * var(--note-scale));
+    max-width: calc(var(--note-w) * var(--note-scale));
   }
 }
 
@@ -499,14 +582,14 @@
   0%,
   100% {
     box-shadow:
-      0 1px 0 rgba(24, 26, 24, 0.06),
-      0 12px 26px rgba(24, 26, 24, 0.12);
+      0 calc(1px * var(--note-scale, 1)) 0 rgba(24, 26, 24, 0.06),
+      0 calc(12px * var(--note-scale, 1)) calc(26px * var(--note-scale, 1)) rgba(24, 26, 24, 0.12);
   }
 
   50% {
     box-shadow:
-      0 1px 0 rgba(24, 26, 24, 0.04),
-      0 18px 34px rgba(24, 26, 24, 0.08);
+      0 calc(1px * var(--note-scale, 1)) 0 rgba(24, 26, 24, 0.04),
+      0 calc(18px * var(--note-scale, 1)) calc(34px * var(--note-scale, 1)) rgba(24, 26, 24, 0.08);
   }
 }
 
