@@ -53,8 +53,8 @@ export default function VerhalenPage() {
 
             <p className={styles.brew}>Wij bouwen starke mensen. En wij brouwen starke koffie.</p>
             <p className={styles.lead}>
-              Schenk een bak in. Thee mag ook. Leden en bedrijven vertellen wat trainen en coachen bij STARK! in
-              Hardenberg oplevert. Onze coaches leggen uit hoe het werkt.
+              Schenk een bakkie in. Thee mag ook. Leden en bedrijven vertellen wat trainen en coachen bij STARK! in
+              Hardenberg oplevert. Onze coaches leggen uit hoe het werkt. Elke maand komt er een verhaal bij.
             </p>
 
             <a className={styles.feature} href={`/verhalen/${nieuwste.slug}`}>

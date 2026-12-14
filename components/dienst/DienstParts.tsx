@@ -166,6 +166,7 @@ export function QuoteBlock({
   photoPosition,
   label = 'Ervaring van een deelnemer',
   id,
+  storyLink,
 }: {
   tone: 'light' | 'dark'
   image: string
@@ -184,6 +185,8 @@ export function QuoteBlock({
   photoPosition?: string
   label?: string
   id?: string
+  /** Link onder de naam, alleen als er een zichtbaar verhaal bij hoort. */
+  storyLink?: { href: string; label: string }
 }) {
   const cite = role ? `${name} · ${role}` : name
 
@@ -211,6 +214,11 @@ export function QuoteBlock({
         <figure className={styles.proofText}>
           <blockquote className={styles.quote}>{text}</blockquote>
           {name ? <figcaption className={styles.cite}>{cite}</figcaption> : null}
+          {storyLink ? (
+            <a className={styles.storyLink} href={storyLink.href}>
+              {storyLink.label} <span aria-hidden="true">→</span>
+            </a>
+          ) : null}
         </figure>
       </div>
     </section>

@@ -111,6 +111,7 @@ export const L1O1_QUOTE = {
   role: 'deelnemer Leiderschap 1-op-1',
   image: '/images/foto-leiderschap-quote-julia.jpg',
   alt: 'Julia, deelnemer van Leiderschap 1-op-1, zwart-witportret',
+  verhaalSlug: 'julia-leiderschap-1-op-1',
 }
 
 /* ---------- 04 ---------- */

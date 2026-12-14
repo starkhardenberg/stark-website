@@ -30,6 +30,7 @@ import {
   L1O1_WERKGEVER,
 } from './leiderschap-1-op-1'
 import styles from './DienstPage.module.css'
+import { getZichtbaarVerhaal } from '@/lib/verhalen'
 
 function LeiderschapHero() {
   const imageProps = {
@@ -74,6 +75,7 @@ export default function LeiderschapPage() {
   const werkgeverTone = tone()
   const faqTone = tone()
   const slotTone = tone()
+  const juliaVerhaal = getZichtbaarVerhaal(L1O1_QUOTE.verhaalSlug)
 
   return (
     <main className={`${styles.page} ${styles.zakelijk}`}>
@@ -182,6 +184,14 @@ export default function LeiderschapPage() {
         portrait
         tight
         matchText
+        storyLink={
+          juliaVerhaal
+            ? {
+                href: `/verhalen/${juliaVerhaal.slug}`,
+                label: `Lees het verhaal van ${L1O1_QUOTE.name}`,
+              }
+            : undefined
+        }
       />
 
       {L1O1_VOORBEELD.show ? (

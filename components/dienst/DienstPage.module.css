@@ -834,6 +834,28 @@ a.button.buttonWide:global(.starkCtaPrimary) {
   color: var(--orange);
 }
 
+.storyLink {
+  align-self: flex-start;
+  margin-top: 14px;
+  font-family: var(--font-body), sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.3;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--stark-accent);
+  text-underline-offset: 3px;
+}
+
+.storyLink:focus-visible {
+  outline: 2px solid var(--stark-accent);
+  outline-offset: 3px;
+}
+
+.proof:not(.proofLight) .storyLink:focus-visible {
+  outline-color: var(--stark-white);
+}
+
 /* ---------- praktisch ---------- */
 
 .groups {
