@@ -42,8 +42,8 @@
 .scriptWrap {
   display: block;
   flex: 0 0 auto;
-  width: 210px;
-  aspect-ratio: 2044 / 363;
+  width: 173px;
+  aspect-ratio: 1681 / 363;
 }
 
 .scriptWrap > span {
@@ -306,7 +306,8 @@
   }
 
   .note {
-    width: min(240px, 92%);
+    width: min(156px, 56%);
+    margin-top: -18px;
   }
 }
 
@@ -350,7 +351,7 @@
   }
 
   .scriptWrap {
-    width: 300px;
+    width: 247px;
   }
 
   .cup {

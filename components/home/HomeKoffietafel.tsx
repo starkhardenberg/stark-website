@@ -103,7 +103,7 @@ export default function HomeKoffietafel() {
   }
   while (achter.length < 2) achter.push({ soort: 'leeg' })
 
-  const handschrift = bestaandBeeld(['/images/handschrift-voor-bij-de-koffie.png'])
+  const handschrift = bestaandBeeld(['/images/handschrift-voor-bij-de-koffie-v2.png'])
   const koffie = bestaandBeeld([
     '/images/tekening-koffie-klein.svg',
     '/images/tekening-koffie-klein.png',
@@ -127,7 +127,7 @@ export default function HomeKoffietafel() {
                   <HandScript
                     src={handschrift}
                     label="voor bij de koffie"
-                    width={300}
+                    width={245}
                     height={53}
                     rotate={-4}
                   />

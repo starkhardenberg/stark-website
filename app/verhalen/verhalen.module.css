@@ -468,8 +468,8 @@
 .scriptMark {
   display: block;
   flex: 0 0 auto;
-  width: 190px;
-  aspect-ratio: 2044 / 363;
+  width: 156px;
+  aspect-ratio: 1681 / 363;
 }
 
 .scriptMark > span {
@@ -698,7 +698,7 @@
   }
 
   .scriptMark {
-    width: 260px;
+    width: 214px;
   }
 
   .tegelQuote {
