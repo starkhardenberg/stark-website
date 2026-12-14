@@ -160,13 +160,13 @@ function bannerToday(): string {
   return amsterdamTodayIso()
 }
 
-/** Zichtbaar vanaf 28 dagen vóór dag 1 tot en met dag 2. Anders null. */
+/** Zichtbaar vanaf 31 dagen vóór dag 1 tot en met dag 2. Anders null. */
 export function samenStarkBanner(today = bannerToday()): SamenStarkBannerDates | null {
   const edition = [...SAMEN_STARK_EDITIONS]
     .sort((a, b) => a.day1.localeCompare(b.day1))
     .find((item) => item.day2 >= today)
   if (!edition) return null
-  if (today < addDays(edition.day1, -28)) return null
+  if (today < addDays(edition.day1, -31)) return null
 
   const first = parts(edition.day1)
   const second = parts(edition.day2)
