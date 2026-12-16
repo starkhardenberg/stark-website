@@ -785,6 +785,14 @@
   margin-top: 40px;
 }
 
+.storyText {
+  min-width: 0;
+}
+
+.railPull {
+  display: none;
+}
+
 .part + .part {
   margin-top: 64px;
 }
@@ -827,16 +835,17 @@
 }
 
 .shotCap {
+  --cup-reserve: clamp(52px, 11%, 88px);
   container-type: inline-size;
   display: flex;
   align-items: center;
-  min-height: 58px;
-  padding: 14px 72px 16px 6px;
+  padding: 16px var(--cup-reserve) 18px 0;
 }
 
 .readMark {
-  --read-h: min(28px, calc(100cqi / (2576 / 300)));
+  --read-h: calc(100cqi * 300 / 2576);
   display: block;
+  flex: 0 0 auto;
   height: var(--read-h);
   width: calc(var(--read-h) * var(--ratio));
   max-width: 100%;
@@ -927,19 +936,27 @@
 
 @media (min-width: 1024px) {
   .story {
+    --side-w: min(380px, 34vw);
+    --col-gap: clamp(64px, 7vw, 120px);
+    display: grid;
+    grid-template-columns: minmax(0, 680px) var(--side-w);
+    column-gap: var(--col-gap);
+    align-items: start;
+    justify-content: start;
+    width: min(100%, calc(680px + var(--col-gap) + var(--side-w)));
     margin-top: 60px;
   }
 
-  .part {
-    --side-w: min(380px, 34vw);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) var(--side-w);
-    column-gap: 72px;
-    align-items: start;
+  .storyText {
+    grid-column: 1;
+    max-width: 680px;
   }
 
-  .partQuote {
-    position: relative;
+  .rail {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    min-width: 0;
   }
 
   .part + .part {
@@ -949,31 +966,49 @@
   .partCopy,
   .partOpen .partCopy,
   .partCopy.prose {
-    grid-column: 1;
-    grid-row: 1;
     max-width: 680px;
     margin-top: 0;
   }
 
-  .partSide {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .partQuote .partHead,
-  .partQuote .partLead,
-  .partQuote .partTail {
-    grid-column: 1;
+  .partHead,
+  .partLead,
+  .partTail {
+    max-width: 680px;
     min-width: 0;
   }
 
-  .partQuote .pull {
+  .partQuote {
+    position: relative;
+  }
+
+  .partQuote > .pull {
     position: absolute;
     top: 50%;
-    right: 0;
+    left: calc(100% + var(--col-gap));
     width: var(--side-w);
     margin: 0;
     transform: translateY(-50%);
+  }
+
+  .story[data-quote-stack] .partQuote > .pull {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .story[data-quote-stack] .railPull {
+    display: block;
+    position: static;
+    width: auto;
+    margin: 48px 0 0;
+    transform: none;
+  }
+
+  .shotStage {
+    margin: 0;
+  }
+
+  .shotCap {
+    --cup-reserve: 64px;
   }
 
   .shotCup {

@@ -6,6 +6,7 @@ import HandScript from '@/components/home/HandScript'
 import KoffieKopje, { koffieKopjeReady } from '@/components/home/KoffieKopje'
 import StarkImage from '@/components/StarkImage'
 import StructuredData from '@/components/StructuredData'
+import VerhaalMaat from '@/components/verhalen/VerhaalMaat'
 import VerhaalTegel from '@/components/verhalen/VerhaalTegel'
 import { buildArticleJsonLd } from '@/lib/json-ld'
 import type { Inline, LegalBlock } from '@/lib/legal-markdown'
@@ -193,7 +194,7 @@ function LeestijdMark({ tijd }: { tijd: string }) {
 
 function PullQuote({ text }: { text: string }) {
   return (
-    <blockquote className={styles.pull}>
+    <blockquote className={styles.pull} data-pull="">
       <p>{text}</p>
     </blockquote>
   )
@@ -247,95 +248,101 @@ export default function VerhaalPage({ params }: Props) {
             {verhaal.ondertitel ? <p className={styles.dek}>{verhaal.ondertitel}</p> : null}
           </header>
 
-          <div className={styles.story}>
-            {parts.map((part, index) => {
-              const isOpening = index === 0
-              const placeQuote = index === quoteAt
-              const paraCount = part.blocks.filter((block) => block.type === 'p').length
-              const quoteBeforeBody = placeQuote && (part.quoteAtStart || paraCount <= 1)
-              const firstParagraph = part.blocks.findIndex((block) => block.type === 'p')
-              const head = placeQuote && !quoteBeforeBody ? part.blocks.slice(0, firstParagraph) : quoteBeforeBody ? part.blocks.slice(0, firstParagraph === -1 ? part.blocks.length : firstParagraph) : []
-              const lead = placeQuote && !quoteBeforeBody && firstParagraph >= 0 ? part.blocks.slice(firstParagraph, firstParagraph + 1) : []
-              const tail = placeQuote
-                ? quoteBeforeBody
-                  ? part.blocks.slice(firstParagraph === -1 ? part.blocks.length : firstParagraph)
-                  : part.blocks.slice(firstParagraph + 1)
-                : part.blocks
-
-              return (
-                <section
-                  key={index}
-                  className={[
-                    styles.part,
-                    isOpening ? styles.partOpen : '',
-                    placeQuote ? styles.partQuote : '',
-                    quoteBeforeBody ? styles.quoteBefore : styles.quoteAfter,
-                  ]
-                    .filter(Boolean)
-                    .join(' ')}
-                >
-                  {isOpening ? (
-                    <aside className={styles.partSide}>
-                      <div className={styles.shotStage}>
-                        <figure className={styles.shot}>
-                          <div className={styles.shotPhoto}>
-                            <StarkImage
-                              src={verhaal.foto}
-                              alt={`Foto bij het verhaal van ${verhaal.verteller}`}
-                              fill
-                              sizes="(min-width: 1024px) 380px, 100vw"
-                              className={styles.photoImg}
-                            />
-                          </div>
-                          <figcaption className={styles.shotCap}>
-                            <LeestijdMark tijd={tijd} />
-                          </figcaption>
-                        </figure>
-                        {koffie ? <KoffieKopje className={styles.shotCup} /> : null}
-                      </div>
-                      {verhaal.wie ? (
-                        <WieZin wie={verhaal.wie} programma={verhaal.programma} pagina={verhaal.pagina} />
-                      ) : null}
-                    </aside>
-                  ) : null}
-
-                  {placeQuote ? (
-                    <>
-                      {head.length > 0 ? (
-                        <div className={`${styles.partHead} ${styles.prose}`}>
-                          <Blocks blocks={head} lead={isOpening} />
-                        </div>
-                      ) : null}
-                      {lead.length > 0 ? (
-                        <div className={`${styles.partLead} ${styles.prose}`}>
-                          <Blocks blocks={lead} lead={isOpening} />
-                        </div>
-                      ) : null}
-                      <PullQuote text={verhaal.uitspraak} />
-                      {tail.length > 0 ? (
-                        <div className={`${styles.partTail} ${styles.prose}`}>
-                          <Blocks blocks={tail} lead={isOpening && head.length === 0 && lead.length === 0} />
-                        </div>
-                      ) : null}
-                    </>
-                  ) : (
-                    <div className={`${styles.partCopy} ${styles.prose}`}>
-                      <Blocks blocks={part.blocks} lead={isOpening} />
+          <VerhaalMaat className={styles.story} stack={quoteAt >= 0 && quoteAt <= 1}>
+            <aside className={styles.rail}>
+              <div data-polaroid="">
+                <div className={styles.shotStage}>
+                  <figure className={styles.shot}>
+                    <div className={styles.shotPhoto}>
+                      <StarkImage
+                        src={verhaal.foto}
+                        alt={`Foto bij het verhaal van ${verhaal.verteller}`}
+                        fill
+                        sizes="(min-width: 1024px) 380px, 100vw"
+                        className={styles.photoImg}
+                      />
                     </div>
-                  )}
-                </section>
-              )
-            })}
-
-            {twijfelt ? null : (
-              <div className={styles.close}>
-                <a className={styles.more} href={verhaal.pagina}>
-                  Meer over {verhaal.programma}
-                </a>
-                {knopLink}
+                    <figcaption className={styles.shotCap}>
+                      <LeestijdMark tijd={tijd} />
+                    </figcaption>
+                  </figure>
+                  {koffie ? <KoffieKopje className={styles.shotCup} /> : null}
+                </div>
+                {verhaal.wie ? (
+                  <WieZin wie={verhaal.wie} programma={verhaal.programma} pagina={verhaal.pagina} />
+                ) : null}
               </div>
-            )}
-          </div>
+              <blockquote className={`${styles.pull} ${styles.railPull}`} data-rail-pull="">
+                <p>{verhaal.uitspraak}</p>
+              </blockquote>
+            </aside>
+
+            <div className={styles.storyText}>
+              {parts.map((part, index) => {
+                const isOpening = index === 0
+                const placeQuote = index === quoteAt
+                const paraCount = part.blocks.filter((block) => block.type === 'p').length
+                const quoteBeforeBody = placeQuote && (part.quoteAtStart || paraCount <= 1)
+                const firstParagraph = part.blocks.findIndex((block) => block.type === 'p')
+                const head = placeQuote && !quoteBeforeBody ? part.blocks.slice(0, firstParagraph) : quoteBeforeBody ? part.blocks.slice(0, firstParagraph === -1 ? part.blocks.length : firstParagraph) : []
+                const lead = placeQuote && !quoteBeforeBody && firstParagraph >= 0 ? part.blocks.slice(firstParagraph, firstParagraph + 1) : []
+                const tail = placeQuote
+                  ? quoteBeforeBody
+                    ? part.blocks.slice(firstParagraph === -1 ? part.blocks.length : firstParagraph)
+                    : part.blocks.slice(firstParagraph + 1)
+                  : part.blocks
+
+                return (
+                  <section
+                    key={index}
+                    className={[
+                      styles.part,
+                      isOpening ? styles.partOpen : '',
+                      placeQuote ? styles.partQuote : '',
+                      quoteBeforeBody ? styles.quoteBefore : styles.quoteAfter,
+                    ]
+                      .filter(Boolean)
+                      .join(' ')}
+                    {...(placeQuote ? { 'data-quote-part': '' } : {})}
+                  >
+                    {placeQuote ? (
+                      <>
+                        {head.length > 0 ? (
+                          <div className={`${styles.partHead} ${styles.prose}`}>
+                            <Blocks blocks={head} lead={isOpening} />
+                          </div>
+                        ) : null}
+                        {lead.length > 0 ? (
+                          <div className={`${styles.partLead} ${styles.prose}`}>
+                            <Blocks blocks={lead} lead={isOpening} />
+                          </div>
+                        ) : null}
+                        <PullQuote text={verhaal.uitspraak} />
+                        {tail.length > 0 ? (
+                          <div className={`${styles.partTail} ${styles.prose}`}>
+                            <Blocks blocks={tail} lead={isOpening && head.length === 0 && lead.length === 0} />
+                          </div>
+                        ) : null}
+                      </>
+                    ) : (
+                      <div className={`${styles.partCopy} ${styles.prose}`}>
+                        <Blocks blocks={part.blocks} lead={isOpening} />
+                      </div>
+                    )}
+                  </section>
+                )
+              })}
+
+              {twijfelt ? null : (
+                <div className={styles.close}>
+                  <a className={styles.more} href={verhaal.pagina}>
+                    Meer over {verhaal.programma}
+                  </a>
+                  {knopLink}
+                </div>
+              )}
+            </div>
+          </VerhaalMaat>
         </article>
 
         {twijfelt ? (
