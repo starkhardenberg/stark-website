@@ -814,6 +814,7 @@
 
 .shotStage {
   position: relative;
+  width: min(420px, calc(100% - 16px));
   margin: 6px 14px 0 2px;
 }
 
@@ -877,7 +878,8 @@
 }
 
 .wie {
-  margin: 38px 0 0;
+  width: min(420px, calc(100% - 16px));
+  margin: 38px 0 0 2px;
   font-family: var(--font-body), sans-serif;
   font-weight: 400;
   font-size: 14px;
@@ -1004,7 +1006,14 @@
   }
 
   .shotStage {
+    width: auto;
+    max-width: none;
     margin: 0;
+  }
+
+  .wie {
+    width: auto;
+    margin-left: 0;
   }
 
   .shotCap {
