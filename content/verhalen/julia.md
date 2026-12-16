@@ -7,13 +7,13 @@ bedrijf: Gemeente Eindhoven
 plaats: Eindhoven
 programma: Leiderschap 1-op-1
 soort: leider
-datum: 2026-12-28
+datum: 2026-12-16
 foto: /images/foto-leiderschap-quote-julia.jpg
 uitspraak: Alles wat op mijn dit-ga-ik-niet-doen-lijstje stond, heb ik ook gedaan.
 pagina: /zakelijk/leiderschap-1-op-1
 twijfel: Wacht niet tot je ergens tegenaan loopt of tot iemand anders vindt dat je aan je leiderschap moet werken. Investeer in jezelf. Je neemt wat je leert mee in alles wat je doet, zowel op je werk als daarbuiten.
 wie: Julia is strategisch adviseur bij de gemeente Eindhoven. Ze volgt Leiderschap 1-op-1.
-concept: true
+concept: false
 ---
 
 Ik moest iets voor mezelf vragen aan mijn leidinggevende. Dat vond ik heel erg spannend, want voor mezelf gaan staan is precies wat ik het moeilijkst vind. Voor anderen kan ik dat heel goed. Voor mezelf iets vragen veel minder.
