@@ -24,7 +24,7 @@ export default function VerhalenPage() {
   if (verhalen.length === 0) notFound()
 
   const [nieuwste, ...rest] = verhalen
-  const handschrift = bestaandBeeld(['/images/handschrift-voor-bij-de-koffie-v2.png'])
+  const handschrift = bestaandBeeld(['/images/handschrift-voor-bij-de-koffie-v3.png'])
   const koffie = koffieKopjeReady()
 
   return (
@@ -43,7 +43,7 @@ export default function VerhalenPage() {
                       <HandScript
                         src={handschrift}
                         label="voor bij de koffie"
-                        width={213}
+                        width={231}
                         height={46}
                         rotate={-2}
                       />

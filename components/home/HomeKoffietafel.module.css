@@ -42,8 +42,8 @@
 .scriptWrap {
   display: block;
   flex: 0 0 auto;
-  width: min(173px, calc(100vw - 120px));
-  aspect-ratio: 1681 / 363;
+  width: min(188px, calc(100vw - 120px));
+  aspect-ratio: 1823 / 363;
 }
 
 .scriptWrap > span {
@@ -353,7 +353,7 @@
   }
 
   .scriptWrap {
-    width: 247px;
+    width: 266px;
   }
 
   .marks {
