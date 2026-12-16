@@ -1,5 +1,6 @@
 ---
 titel: Een voorbeeld, geen echt verhaal
+ondertitel: Zo ziet een zoekthema eronder
 beschrijving: Opvultekst voor de pagina Starke verhalen. Dit concept blijft offline.
 verteller: Voorbeeld
 bedrijf:
@@ -11,6 +12,7 @@ foto: /images/foto-momentum-zaal.jpg
 uitspraak: Dit is een voorbeeldzin, geen uitspraak van een lid.
 pagina: /momentum
 twijfel: Dit is een voorbeeldzin voor wie twijfelt, geen echte uitspraak.
+wie: Voorbeeld traint bij Momentum in Hardenberg. Dit is een voorbeeldzin.
 concept: true
 ---
 

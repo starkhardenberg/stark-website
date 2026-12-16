@@ -28,6 +28,8 @@ export type VerhaalSoort = (typeof SOORTEN)[number]
 export type Verhaal = {
   slug: string
   titel: string
+  /** Korte regel onder de kop. Zoekthema. */
+  ondertitel?: string
   beschrijving: string
   verteller: string
   bedrijf: string
@@ -39,6 +41,8 @@ export type Verhaal = {
   uitspraak: string
   pagina: string
   twijfel: string
+  /** Eén of twee zinnen over de verteller. */
+  wie?: string
   concept: boolean
   blocks: LegalBlock[]
 }
@@ -105,9 +109,19 @@ function parseFile(file: string, source: string): Verhaal {
     uitspraak: data.uitspraak,
     pagina: data.pagina,
     twijfel: data.twijfel,
+    ondertitel: data.ondertitel?.trim() || undefined,
+    wie: data.wie?.trim() || undefined,
     concept: data.concept === 'true',
     blocks: parseLegalMarkdown(text.slice(end + 5).trim()),
   }
+}
+
+/** Titel voor Google, Open Graph en de artikel-JSON-LD. */
+export function verhaalKop(verhaal: Pick<Verhaal, 'titel' | 'ondertitel'>) {
+  const ondertitel = verhaal.ondertitel?.trim()
+  if (!ondertitel) return `${verhaal.titel} — STARK! Hardenberg`
+  const klein = ondertitel.charAt(0).toLowerCase() + ondertitel.slice(1)
+  return `${verhaal.titel}: ${klein} — STARK! Hardenberg`
 }
 
 export function getVerhalen(): Verhaal[] {
@@ -179,7 +193,7 @@ export function leestijd(verhaal: Verhaal) {
   const woorden = telWoorden(verhaal)
   if (woorden < 400) return 'één espresso'
   if (woorden <= 700) return 'één bak koffie'
-  return 'twee bakken koffie'
+  return 'twee bakjes koffie'
 }
 
 /** Eerst dezelfde soort, daarna de nieuwste. Maximaal twee. */
