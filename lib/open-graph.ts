@@ -60,7 +60,7 @@ export const openGraphByPage = {
   coaching: {
     title: 'Coaching bij STARK! — trajecten lijf en hoofd',
     description:
-      'Momentum en Impact: lijf en hoofd in één lijn. Eerst een gesprek, geen verrassingen achteraf. Hardenberg.',
+      'Coaching in Hardenberg: in de groep met Momentum of 1-op-1 met Impact. Je zegt wat je wilt, wij leren je het te doen en te blijven doen.',
   },
   zakelijk: {
     title: 'STARK! Wark · Leiderschap en duurzame inzetbaarheid',

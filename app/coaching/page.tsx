@@ -17,8 +17,8 @@ import styles from '../landing.module.css'
 
 export const metadata = pageMetadata(
   'coaching',
-  'Coaching in Hardenberg: in een groep of 1-op-1 | STARK!',
-  'Coachingstrajecten van eerste online stap tot intensief persoonlijk programma. Lijf en hoofd versterken elkaar.',
+  'Persoonlijke coach in Hardenberg: groep of 1-op-1 | STARK!',
+  'Coaching in Hardenberg: in de groep met Momentum of 1-op-1 met Impact. Je zegt wat je wilt, wij leren je het te doen en te blijven doen.',
 )
 
 export default function CoachingPage() {

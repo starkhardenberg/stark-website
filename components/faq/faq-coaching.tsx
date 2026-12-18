@@ -3,9 +3,24 @@ import type { FaqItem } from './FaqList'
 
 export const coachingFaq: FaqItem[] = [
   {
-    question: 'Wanneer heb je wat aan coaching?',
-    answer:
-      'Als er iets niet werkt, en je weet wat je zou moeten doen maar het lukt niet op de momenten die tellen. En juist als het wél werkt: coaching helpt je daar meer van te doen, zodat het sneller gaat en het resultaat groter wordt. Twijfel je of het bij je past? Dat bespreken we in het kennismakingsgesprek.',
+    question: 'Wanneer heb je wat aan coaching, en wanneer aan een psycholoog?',
+    answer: (
+      <>
+        <p>
+          Coaching past als je wilt dat er iets verandert en je zelf stappen wilt zetten. We kijken naar wat je nu
+          wilt, wat je daarin in de weg zit en welke stap je deze week zet. Dat kan als je vastloopt. Het kan ook als
+          het goed gaat en je een concreet doel hebt: die promotie, je bedrijf laten groeien of eindelijk die eerste
+          wedstrijd.
+        </p>
+        <p>
+          Heb je klachten die je dagelijks leven zwaar maken, zoals somberheid of angst die blijft? Ga dan eerst naar
+          je huisarts of een psycholoog. Ben je al in behandeling, dan kan Impact daarnaast. Twijfel je? Dat bespreken
+          we in het kennismakingsgesprek.
+        </p>
+      </>
+    ),
+    schemaAnswer:
+      'Coaching past als je wilt dat er iets verandert en je zelf stappen wilt zetten. We kijken naar wat je nu wilt, wat je daarin in de weg zit en welke stap je deze week zet. Dat kan als je vastloopt. Het kan ook als het goed gaat en je een concreet doel hebt: die promotie, je bedrijf laten groeien of eindelijk die eerste wedstrijd. Heb je klachten die je dagelijks leven zwaar maken, zoals somberheid of angst die blijft? Ga dan eerst naar je huisarts of een psycholoog. Ben je al in behandeling, dan kan Impact daarnaast. Twijfel je? Dat bespreken we in het kennismakingsgesprek.',
   },
   {
     question: 'Wat is het verschil tussen Momentum en Impact?',

@@ -94,6 +94,14 @@
   color: rgba(245, 245, 245, 0.7);
 }
 
+.answer p {
+  margin: 0;
+}
+
+.answer p + p {
+  margin-top: 1em;
+}
+
 .answer a,
 .answer button {
   color: var(--stark-grey);
