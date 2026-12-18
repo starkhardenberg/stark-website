@@ -23,9 +23,7 @@
 
 .nav:global(.scrolled),
 .solid {
-  background: rgba(26, 26, 26, 0.94);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: #1a1a1a;
   border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
@@ -253,12 +251,12 @@
 
 .tabList {
   display: flex;
-  align-items: flex-end;
-  gap: 3px;
+  align-items: center;
+  gap: 30px;
   margin: 0;
-  padding: 8px 0 0;
+  padding: 0;
   list-style: none;
-  border-bottom: 2px solid rgba(245, 245, 245, 0.14);
+  border-bottom: none;
 }
 
 .tabItem,
@@ -272,26 +270,21 @@
   display: block;
   box-sizing: border-box;
   min-height: 24px;
-  padding: 10px 16px 12px;
+  padding: 0;
   font-family: var(--font-body), sans-serif;
   font-weight: 600;
   font-size: 14px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
-  color: rgba(245, 245, 245, 0.88);
-  background: rgba(33, 36, 49, 0.55);
-  border: 1px solid rgba(245, 245, 245, 0.1);
-  border-bottom: none;
+  color: #fff;
+  opacity: 0.75;
+  background: transparent;
+  border: none;
   border-radius: 0;
-  transform: translateY(0);
-  transition:
-    color 0.2s ease,
-    background 0.2s ease,
-    transform 0.22s ease,
-    box-shadow 0.22s ease,
-    border-color 0.2s ease,
-    padding 0.22s ease;
+  box-shadow: none;
+  transform: none;
+  transition: opacity 0.2s ease, color 0.2s ease;
 }
 
 button.tabLink {
@@ -305,40 +298,29 @@ button.tabLink {
   text-transform: uppercase;
 }
 
-.tabItem:not(.tabItemActive) .tabLink:hover {
-  color: var(--off);
-  background: rgba(33, 36, 49, 0.78);
-  border-color: rgba(245, 245, 245, 0.2);
-  transform: translateY(-4px);
-  padding-bottom: 14px;
-  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.14);
-}
-
-.tabItemActive .tabLink {
-  color: var(--navy);
-  background: var(--off);
-  border-color: rgba(245, 245, 245, 0.35);
-  transform: translateY(-6px);
-  padding-bottom: 16px;
-  box-shadow:
-    0 -8px 20px rgba(0, 0, 0, 0.2),
-    0 0 0 1px rgba(245, 245, 245, 0.1);
+.tabItem:not(.tabItemActive) .tabLink:hover,
+.tabItemActive .tabLink,
+.tabItemActive .tabLink:hover {
+  color: #fff;
+  opacity: 1;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  transform: none;
 }
 
 .tabItemActive .tabLink::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: var(--orange);
-  border-radius: 0;
+  content: none;
 }
 
-.tabItemActive .tabLink:hover {
-  color: var(--navy);
-  background: var(--off);
+.navLight .tabLink {
+  color: var(--stark-black);
+}
+
+.navLight .tabItem:not(.tabItemActive) .tabLink:hover,
+.navLight .tabItemActive .tabLink,
+.navLight .tabItemActive .tabLink:hover {
+  color: var(--stark-black);
 }
 
 .tabItemHasMenu {
@@ -940,10 +922,9 @@ button.tabLink {
   .tabItemActive .tabLink,
   .tabItem:not(.tabItemActive) .tabLink:hover {
     transform: none;
-    padding-bottom: 12px;
   }
 
   .tabLink {
-    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    transition: opacity 0.2s ease, color 0.2s ease;
   }
 }

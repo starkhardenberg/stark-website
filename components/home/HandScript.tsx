@@ -9,6 +9,8 @@ type Props = {
   width: number
   height: number
   rotate?: number
+  /** Staat meteen voluit, zonder wachten en zonder schrijfanimatie. */
+  direct?: boolean
 }
 
 /** Verbergt de inkt pas als dit script draait. Zonder JavaScript blijft het handschrift staan. */
@@ -16,10 +18,11 @@ const ARM =
   "(function(s){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var n=s.parentElement&&s.parentElement.querySelector('[data-hand]');if(n&&n.getAttribute('data-ink')!=='write')n.setAttribute('data-ink','wait')}catch(e){}})(document.currentScript)"
 
 /** Zwarte inkt op doorzichtig, getoond als oranje masker. */
-export default function HandScript({ src, label, width, height, rotate = 0 }: Props) {
+export default function HandScript({ src, label, width, height, rotate = 0, direct = false }: Props) {
   const frameRef = useRef<HTMLSpanElement>(null)
 
   useLayoutEffect(() => {
+    if (direct) return
     const frame = frameRef.current
     const ink = frame?.querySelector<HTMLElement>('[data-hand]')
     if (!frame || !ink) return
@@ -41,7 +44,7 @@ export default function HandScript({ src, label, width, height, rotate = 0 }: Pr
     )
     observer.observe(frame)
     return () => observer.disconnect()
-  }, [])
+  }, [direct])
 
   return (
     <span
@@ -55,7 +58,7 @@ export default function HandScript({ src, label, width, height, rotate = 0 }: Pr
         transform: rotate ? `rotate(${rotate}deg)` : undefined,
       }}
     >
-      <script dangerouslySetInnerHTML={{ __html: ARM }} />
+      {direct ? null : <script dangerouslySetInnerHTML={{ __html: ARM }} />}
       <span
         data-hand=""
         aria-hidden
