@@ -17,8 +17,6 @@ export type AanbodTrack = {
   photoScaleOrigin?: string
   /** Zwart-wit filter op de foto (zakelijk-tegels) */
   photoGrayscale?: boolean
-  /** Foto kleurt bij hover. Standaard aan als er een landing-link is. */
-  photoHoverColor?: boolean
   /** Label op de foto; overschrijft cat.toUpperCase() */
   mediaLabel?: string
   /** Tweede regel onder mediaLabel op de foto, bv. 'VOOR TEAMS' */

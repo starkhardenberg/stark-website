@@ -2,8 +2,6 @@ import Image, { type ImageProps } from 'next/image'
 import styles from './StarkImage.module.css'
 
 export type StarkImageProps = ImageProps & {
-  /** Desktop hover: kleur terug (klikbare kaarten). */
-  hoverColor?: boolean
   /** Geen STARK-filter (bijv. al ZW of logo-achtig). */
   unaltered?: boolean
   /** Extra class op de wrapper. */
@@ -11,7 +9,6 @@ export type StarkImageProps = ImageProps & {
 }
 
 export default function StarkImage({
-  hoverColor = false,
   unaltered = false,
   wrapperClassName,
   className,
@@ -21,7 +18,6 @@ export default function StarkImage({
 }: StarkImageProps) {
   const wrapClass = [
     fill ? styles.fillWrap : styles.inlineWrap,
-    hoverColor ? styles.hoverColor : '',
     wrapperClassName,
   ]
     .filter(Boolean)

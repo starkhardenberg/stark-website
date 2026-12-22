@@ -33,7 +33,6 @@ function OverzichtTegel({ verhaal, index }: { verhaal: Verhaal; index: number })
               src={verhaal.foto}
               alt=""
               fill
-              hoverColor
               sizes="300px"
               className={styles.photoImg}
             />
@@ -108,7 +107,6 @@ export default function VerhalenPage() {
                       alt=""
                       fill
                       priority
-                      hoverColor
                       sizes="(min-width: 900px) 560px, 100vw"
                       className={styles.photoImg}
                     />

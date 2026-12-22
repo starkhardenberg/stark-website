@@ -87,7 +87,6 @@ export default function AanbodFeatureCard({ track, fitTitle = false, onLight = f
           src={`/images/${track.photo}`}
           alt={track.photoAlt}
           fill
-          hoverColor={track.photoHoverColor ?? Boolean(landingHref)}
           className={styles.image}
           sizes="(min-width: 900px) 33vw, 100vw"
           style={Object.keys(imageStyle).length ? imageStyle : undefined}

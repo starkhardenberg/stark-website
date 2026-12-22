@@ -217,7 +217,6 @@ function LiggendeTegel({ verhaal }: { verhaal: Verhaal }) {
           src={verhaal.foto}
           alt=""
           fill
-          hoverColor
           sizes="(min-width: 900px) 620px, 100vw"
           className={`${styles.photoImg} ${styles.tegelImg}`}
         />

@@ -70,7 +70,6 @@ export default function LandingServiceCard({
           src={`/images/${image}`}
           alt={imageAlt}
           fill
-          hoverColor={clickable}
           className={`${styles.resultMediaImg}${kidsImage ? ` ${styles.resultMediaImgKids}` : ''}`}
           sizes="(min-width: 900px) 33vw, 100vw"
           style={objectPosition ? { objectPosition } : undefined}

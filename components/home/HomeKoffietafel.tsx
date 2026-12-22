@@ -52,7 +52,6 @@ function Polaroid({ item, turn, className }: { item: Item; turn: number; classNa
             src={verhaal.foto}
             alt=""
             fill
-            hoverColor
             sizes="(min-width: 1024px) 370px, 50vw"
           />
         ) : item.soort === 'vulling' ? (
@@ -85,7 +84,6 @@ function Polaroid({ item, turn, className }: { item: Item; turn: number; classNa
       href={`/verhalen/${verhaal.slug}`}
       className={`${styles.polaroid} ${styles.polaroidLink} ${peek} ${laag} ${className}`}
       style={style}
-      data-stark-hover=""
     >
       {frame}
     </Link>

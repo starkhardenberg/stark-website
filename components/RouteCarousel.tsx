@@ -39,7 +39,6 @@ export default function RouteCarousel({ options, light }: { options: RouteOption
                 key={opt.title}
                 href={opt.href}
                 className={styles.card}
-                data-stark-hover=""
                 aria-label={`Meer info over ${opt.title}`}
               >
                 <div className={styles.imgWrap}>
@@ -47,7 +46,6 @@ export default function RouteCarousel({ options, light }: { options: RouteOption
                     src={`/images/${opt.photo}`}
                     alt={opt.photoAlt}
                     fill
-                    hoverColor
                     className={styles.img}
                     sizes="(min-width: 900px) 180px, 52vw"
                     style={{ objectPosition: opt.objectPosition ?? 'center' }}
@@ -62,7 +60,6 @@ export default function RouteCarousel({ options, light }: { options: RouteOption
               <button
                 key={opt.title}
                 className={styles.card}
-                data-stark-hover=""
                 onClick={() => setSelected(opt)}
                 aria-label={`Meer info over ${opt.title}`}
               >
@@ -71,7 +68,6 @@ export default function RouteCarousel({ options, light }: { options: RouteOption
                     src={`/images/${opt.photo}`}
                     alt={opt.photoAlt}
                     fill
-                    hoverColor
                     className={styles.img}
                     sizes="(min-width: 900px) 180px, 52vw"
                     style={{ objectPosition: opt.objectPosition ?? 'center' }}

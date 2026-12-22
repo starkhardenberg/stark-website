@@ -44,7 +44,6 @@ export default function AanbodRouteBand({ track, index }: AanbodRouteBandProps) 
               src={`/images/${track.photo}`}
               alt={track.photoAlt}
               fill
-              hoverColor={Boolean(track.readMoreHref)}
               className={styles.image}
               sizes="(min-width: 900px) 50vw, 100vw"
               style={Object.keys(imageStyle).length ? imageStyle : undefined}

@@ -31,7 +31,6 @@ export default function VerhaalTegel({ verhaal }: { verhaal: Verhaal }) {
           src={verhaal.foto}
           alt=""
           fill
-          hoverColor
           sizes="(min-width: 1024px) 30vw, (min-width: 720px) 46vw, 100vw"
           className={`${styles.photoImg} ${styles.tegelImg}`}
         />

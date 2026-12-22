@@ -96,7 +96,6 @@ export default function AanbodRouteSelector({ tracks }: Props) {
                       src={`/images/${track.photo}`}
                       alt={track.photoAlt}
                       fill
-                      hoverColor={Boolean(track.readMoreHref)}
                       className={styles.image}
                       sizes="(min-width: 900px) 58vw, 100vw"
                       style={Object.keys(imageStyle).length ? imageStyle : undefined}

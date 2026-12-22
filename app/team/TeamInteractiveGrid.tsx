@@ -55,7 +55,6 @@ export default function TeamInteractiveGrid() {
                 <div
                   key={member.id}
                   className={`${styles.photoItem} ${itemClass(member.id)}`}
-                  data-stark-hover=""
                   onMouseEnter={() => enter(member.id)}
                   onMouseLeave={leave}
                   onClick={() => pick(member.id)}
@@ -65,7 +64,6 @@ export default function TeamInteractiveGrid() {
                       src={member.photo}
                       alt={member.name}
                       fill
-                      hoverColor
                       unaltered={member.photoUnfiltered}
                       unoptimized={member.photoUnfiltered}
                       className={`${styles.photoImg}${member.photoUnfiltered ? ` ${styles.photoImgRaw}` : ''}`}
