@@ -115,8 +115,9 @@
   white-space: nowrap;
 }
 
+/* Bronz: L en V staan optisch iets te ver uit elkaar. Verder dan dit overlappen ze. */
 .kernV {
-  margin-left: -0.36em;
+  margin-left: -0.1em;
 }
 
 .mediaSubLabel {
