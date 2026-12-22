@@ -1215,6 +1215,59 @@
   transform: rotate(-7deg);
 }
 
+.pijl {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  padding-bottom: 0.42em;
+}
+
+.pijl::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0.22em;
+  top: calc(1em + 0.3em);
+  height: 3.5px;
+  background: var(--orange);
+}
+
+.pijl::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: calc(1em + 0.3em - 0.16em);
+  width: 0.32em;
+  height: 0.32em;
+  border-top: 3.5px solid var(--orange);
+  border-right: 3.5px solid var(--orange);
+  background: transparent;
+  transform: rotate(45deg);
+}
+
+.zweeft {
+  display: inline-block;
+  position: relative;
+  white-space: nowrap;
+}
+
+.zweeftWoord {
+  display: inline-block;
+  transform: translateY(-0.08em) rotate(-4deg);
+  transform-origin: 0 100%;
+}
+
+.zweeft::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  width: 76%;
+  bottom: -0.1em;
+  height: 0.12em;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
 .article .doubt {
   margin-top: clamp(72px, 9vw, 128px);
   padding: clamp(36px, 7vw, 96px) clamp(28px, 6vw, 88px);
@@ -1908,13 +1961,22 @@
     max-width: 560px;
   }
 
-  .overview .restOne,
+  .overview .restOne {
+    grid-template-columns: 1fr;
+  }
+
   .overview .restTwo {
     grid-template-columns: 1fr 1fr;
     gap: 56px 72px;
   }
 
-  .overview .restOne .kaart,
+  .overview .restOne .kaart {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    column-gap: 56px;
+    align-items: center;
+  }
+
   .overview .restTwo .kaart {
     display: grid;
     grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
@@ -1922,7 +1984,12 @@
     align-items: center;
   }
 
-  .overview .restOne .kaart .kaartQuote,
+  .overview .restOne .kaart .kaartQuote {
+    margin-top: 0;
+    font-size: 34px;
+    max-width: 20em;
+  }
+
   .overview .restTwo .kaart .kaartQuote {
     margin-top: 0;
   }
