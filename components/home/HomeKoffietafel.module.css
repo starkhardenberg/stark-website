@@ -126,7 +126,7 @@
 
 .polaroid {
   display: block;
-  width: 50%;
+  width: 44%;
   color: inherit;
   text-decoration: none;
   transform: rotate(var(--turn));
@@ -168,7 +168,7 @@
 .frontWrap {
   position: relative;
   z-index: 3;
-  width: 50%;
+  width: 44%;
   margin: 32px auto 0;
 }
 
@@ -303,7 +303,7 @@
   }
 
   .front {
-    width: 50%;
+    width: 44%;
     margin-inline: auto;
   }
 
@@ -407,6 +407,35 @@
 
   .noteQuote {
     font-size: 18px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .brew,
+  .body {
+    max-width: 420px;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1365px) {
+  .inner {
+    grid-template-columns: 454px minmax(0, 1fr);
+  }
+
+  .stage {
+    max-width: none;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1032px) {
+  .note {
+    left: calc(58% - 16px);
+  }
+}
+
+@media (min-width: 1366px) {
+  .inner {
+    grid-template-columns: minmax(420px, 496px) 720px;
   }
 }
 
