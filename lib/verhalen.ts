@@ -25,7 +25,7 @@ const FIELDS = [
 
 export type VerhaalSoort = (typeof SOORTEN)[number]
 
-const ACCENTEN = ['mat', 'doorgestreept'] as const
+const ACCENTEN = ['mat', 'doorgestreept', 'pijl', 'zweeft'] as const
 
 export type ZijquoteType = (typeof ACCENTEN)[number]
 
@@ -92,7 +92,7 @@ function parseZijquote(file: string, raw: string): Zijquote {
   const type = typeRaw.length === 0 ? undefined : typeRaw
   const accent = accentRaw.length === 0 ? undefined : accentRaw
   if (type && !(ACCENTEN as readonly string[]).includes(type)) {
-    fail(file, 'zijquote type moet mat, doorgestreept of leeg zijn')
+    fail(file, 'zijquote type moet mat, doorgestreept, pijl, zweeft of leeg zijn')
   }
   if (Boolean(type) !== Boolean(accent)) fail(file, 'zijquote accent en type horen bij elkaar')
   if (accent && !tekst.includes(accent)) fail(file, `zijquote accent "${accent}" staat niet in de tekst`)

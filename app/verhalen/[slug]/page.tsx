@@ -155,6 +155,13 @@ function WieTekst({ wie, programma, pagina }: { wie: string; programma: string; 
   )
 }
 
+const ACCENT_CLASS = {
+  mat: styles.mat,
+  doorgestreept: styles.strike,
+  pijl: styles.pijl,
+  zweeft: styles.zweeft,
+} as const
+
 function QuoteBody({ tekst, accent, type }: Pick<Zijquote, 'tekst' | 'accent' | 'type'>) {
   if (!accent || !type) return tekst
   const at = tekst.indexOf(accent)
@@ -162,7 +169,13 @@ function QuoteBody({ tekst, accent, type }: Pick<Zijquote, 'tekst' | 'accent' | 
   return (
     <>
       {tekst.slice(0, at)}
-      <span className={type === 'mat' ? styles.mat : styles.strike}>{accent}</span>
+      {type === 'zweeft' ? (
+        <span className={styles.zweeft}>
+          <span className={styles.zweeftWoord}>{accent}</span>
+        </span>
+      ) : (
+        <span className={ACCENT_CLASS[type]}>{accent}</span>
+      )}
       {tekst.slice(at + accent.length)}
     </>
   )
