@@ -1,7 +1,6 @@
 import { CTA_KENNISMAKING_LABEL, hrefKennismaking } from '@/lib/contact'
 import { STARK_CTA, STARK_CTA_ROW, STARK_CTA_PRIMARY } from '@/lib/stark-cta'
 import IntroClose from '@/components/IntroClose'
-import HandScript from '@/components/home/HandScript'
 import IntroHeading from '@/components/home/IntroHeading'
 import styles from './IntroSection.module.css'
 
@@ -16,13 +15,6 @@ export default function IntroSection() {
   return (
     <section className={`${styles.intro} ${styles.home}`} aria-label="Introductie STARK!">
       <div className={`${styles.inner} ${styles.homeIntro}`}>
-        <HandScript
-          src="/images/handschrift-mooi-daj-dr-bint.png"
-          label="Mooi da'j d'r bint"
-          width={250}
-          height={42}
-          rotate={-2}
-        />
         <IntroHeading />
         <p className={`starkSectionMeta ${styles.homeMeta}`}>
           Trainen en coachen · Sinds 2013 in Hardenberg

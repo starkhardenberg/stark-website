@@ -54,22 +54,15 @@
 
 .playStack {
   position: absolute;
-  left: 50%;
-  top: 50%;
+  inset: 0;
   z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(16px, 2.4vw, 22px);
-  width: max-content;
-  max-width: calc(100% - 48px);
-  transform: translate(-50%, -50%);
   pointer-events: none;
 }
 
 .play {
-  position: relative;
-  flex-shrink: 0;
+  position: absolute;
+  left: 50%;
+  top: 50%;
   width: 72px;
   height: 72px;
   display: flex;
@@ -77,6 +70,7 @@
   justify-content: center;
   border: 2px solid var(--stark-white);
   background: rgba(17, 17, 17, 0.45);
+  transform: translate(-50%, -50%);
   transition:
     background 0.18s ease,
     transform 0.18s ease;
@@ -85,7 +79,7 @@
 .posterBtn:hover .play {
   background: var(--stark-accent);
   border-color: var(--stark-accent);
-  transform: scale(1.04);
+  transform: translate(-50%, -50%) scale(1.04);
 }
 
 .playIcon {
@@ -99,7 +93,11 @@
 }
 
 .posterLabel {
-  max-width: 100%;
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 78px);
+  width: max-content;
+  max-width: calc(100% - 48px);
   text-align: center;
   text-wrap: balance;
   white-space: nowrap;
@@ -109,13 +107,10 @@
   letter-spacing: var(--display-tracking);
   line-height: 1.05;
   color: rgba(247, 245, 242, 0.92);
+  transform: translateX(-50%);
 }
 
 @media (max-width: 470px) {
-  .playStack {
-    width: calc(100% - 48px);
-  }
-
   .posterLabel {
     white-space: normal;
   }
@@ -130,10 +125,14 @@
   .playIcon {
     border-width: 10px 0 10px 16px;
   }
+
+  .posterLabel {
+    top: calc(50% + 46px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .posterBtn:hover .play {
-    transform: none;
+    transform: translate(-50%, -50%);
   }
 }

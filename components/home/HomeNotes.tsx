@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { whatsappDeepLink, whatsappUrl, PHONE_CALL } from '@/lib/contact'
 import styles from './HomeNotes.module.css'
@@ -10,103 +10,72 @@ type NotePart = {
   href?: string
 }
 
-type NoteAlign = 'start' | 'center' | 'end'
-
 type Note = {
   id: string
   front: string
+  lead: string
   parts: NotePart[]
-  width: number
-  align: NoteAlign
-  turn: number
-  tape: number
-  shift: number
 }
 
 const NOTES: Note[] = [
   {
     id: 'school',
     front: 'Ik wil sterker worden, maar een sportschool is niks voor mij.',
+    lead: 'Dan zit je hier goed.',
     parts: [
-      { text: 'Dan zit je hier goed. Je traint in een ' },
+      { text: 'Je traint in een ' },
       { text: 'kleine groep', href: '/trainen' },
       { text: ', met een coach naast je en mensen die je naam kennen.' },
     ],
-    width: 360,
-    align: 'start',
-    turn: -2.6,
-    tape: -4,
-    shift: 0,
   },
   {
     id: 'afhaken',
     front: 'Ik begin steeds en haak dan weer af.',
+    lead: 'Dat kennen we.',
     parts: [
-      { text: 'Dat kennen we. Daarom staat er ' },
+      { text: 'Daarom staat er ' },
       { text: 'elke training een coach naast je', href: '/trainen' },
       { text: ', en checken we regelmatig bij je in.' },
     ],
-    width: 318,
-    align: 'center',
-    turn: 1.9,
-    tape: 3,
-    shift: 30,
   },
   {
     id: 'zilver',
-    front: 'Ik was vroeger jong.',
+    front: 'Ik was vroeger jong. Nu wil ik sterk oud worden.',
+    lead: 'Wij ook.',
     parts: [
-      { text: 'Wij ook. Bij ' },
+      { text: 'Bij ' },
       { text: 'ZilverFitness', href: '/trainen#zilverfitness' },
       { text: ' werk je met leeftijdsgenoten aan kracht, balans en mobiliteit, op jouw niveau.' },
     ],
-    width: 292,
-    align: 'end',
-    turn: -1.3,
-    tape: -2,
-    shift: 6,
   },
   {
     id: 'kind',
-    front: 'Mijn kind wil graag bewegen.',
+    front: 'Mijn kind wil graag bewegen. Het liefst op een plek waar elk kind gezien wordt.',
+    lead: 'Die plek is hier.',
     parts: [
-      { text: 'Mooi. ' },
       { text: 'Kids vanaf vijf jaar en teens', href: '/trainen#kids-teens' },
-      { text: ' trainen hier in hun eigen groep. Sterk worden met plezier.' },
+      { text: ' trainen in hun eigen kleine groep, met een coach die elk kind ziet.' },
     ],
-    width: 300,
-    align: 'end',
-    turn: 2.9,
-    tape: 5,
-    shift: -4,
   },
   {
     id: 'kop',
     front: 'Ik weet wat ik wil, maar het komt er niet van.',
+    lead: 'Dan gaat het om je kop.',
     parts: [
-      { text: 'Dan gaat het om je kop. In ' },
+      { text: 'In ' },
       { text: 'coaching', href: '/coaching' },
       { text: ' zie je waar je jezelf in de weg zit. Zo leer je het te doen. En te blijven doen.' },
     ],
-    width: 352,
-    align: 'start',
-    turn: -3.2,
-    tape: -3,
-    shift: 22,
   },
   {
     id: 'bedrijf',
     front: 'Mijn bedrijf draait, maar het kan beter.',
+    lead: 'Dat begint bij hoe het geleid wordt.',
     parts: [
-      { text: 'Dat begint bij hoe het geleid wordt. We werken met ' },
+      { text: 'We werken met ' },
       { text: 'leiders, hun teams en de mensen op de vloer', href: '/zakelijk' },
       { text: '.' },
     ],
-    width: 326,
-    align: 'center',
-    turn: 1.5,
-    tape: 2,
-    shift: 0,
   },
 ]
 
@@ -121,16 +90,6 @@ function openWhatsApp(event: { preventDefault: () => void }, text: string) {
   if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return
   event.preventDefault()
   window.location.href = whatsappDeepLink(text)
-}
-
-function noteStyle(note: Note): CSSProperties {
-  return {
-    '--note-w': `${note.width}px`,
-    '--note-align': note.align,
-    '--note-turn': `${note.turn}deg`,
-    '--note-tape': `${note.tape}deg`,
-    '--note-shift': `${note.shift}px`,
-  } as CSSProperties
 }
 
 type Turn = 'open' | 'close' | 'drop'
@@ -196,7 +155,7 @@ export default function HomeNotes() {
         <h2 id="home-notes-title" className={styles.title}>
           Wat speelt er bij jou?
         </h2>
-        <p className={`starkSectionMeta ${styles.label}`}>Welk is herkenbaar voor jou?</p>
+        <p className={`starkSectionMeta ${styles.label}`}>Welke herken jij?</p>
 
         <div className={styles.row}>
           {NOTES.map((note) => {
@@ -214,7 +173,6 @@ export default function HomeNotes() {
                 ]
                   .filter(Boolean)
                   .join(' ')}
-                style={noteStyle(note)}
               >
                 <div className={styles.innerCard} onAnimationEnd={(event) => settle(note.id, event)}>
                   <button
@@ -227,10 +185,14 @@ export default function HomeNotes() {
                     aria-expanded={openNote}
                     onClick={() => open(note.id)}
                   >
-                    <span className={styles.tape} aria-hidden />
-                    <span className={styles.dogEar} aria-hidden />
                     <span className={styles.frontText}>{note.front}</span>
-                    <span className={styles.flipHint}>Draai om ↻</span>
+                    <span className={styles.flipHint}>
+                      Draai om
+                      <svg className={styles.flipArrow} viewBox="0 0 24 24" aria-hidden>
+                        <path d="M19.2 12a7.2 7.2 0 1 1-2.1-5.1" />
+                        <path d="M19.2 4.6v4.6h-4.6" />
+                      </svg>
+                    </span>
                   </button>
                   <div
                     className={styles.back}
@@ -239,7 +201,7 @@ export default function HomeNotes() {
                     }}
                     aria-hidden={openNote ? undefined : true}
                   >
-                    <span className={styles.tape} aria-hidden />
+                    <p className={styles.lead}>{note.lead}</p>
                     <p className={styles.answer}>
                       {note.parts.map((part) =>
                         part.href ? (
@@ -258,6 +220,13 @@ export default function HomeNotes() {
                     >
                       Stuur een appje →
                     </a>
+                    <span className={styles.flipBack}>
+                      Draai terug
+                      <svg className={`${styles.flipArrow} ${styles.flipArrowBack}`} viewBox="0 0 24 24" aria-hidden>
+                        <path d="M19.2 12a7.2 7.2 0 1 1-2.1-5.1" />
+                        <path d="M19.2 4.6v4.6h-4.6" />
+                      </svg>
+                    </span>
                     <button
                       type="button"
                       className={styles.backClose}

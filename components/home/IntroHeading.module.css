@@ -1,10 +1,9 @@
 .title {
-  container-type: inline-size;
   width: 100%;
-  margin: 8px 0 calc(64px - clamp(18px, 2.6vw, 28px) - 0.129em);
+  margin: 0;
   font-family: var(--font-bronz), var(--font-display), sans-serif;
   font-weight: 400;
-  font-size: min(var(--stark-section-statement), 6.15cqi);
+  font-size: var(--stark-section-statement);
   line-height: 0.96;
   letter-spacing: var(--display-tracking);
   text-transform: uppercase;
@@ -13,11 +12,10 @@
 
 .line {
   display: block;
-  white-space: nowrap;
 }
 
 .line + .line {
-  margin-top: 0.72em;
+  margin-top: 0.56em;
 }
 
 .valt {
@@ -83,8 +81,12 @@
 }
 
 @media (min-width: 900px) {
-  .title {
-    margin-bottom: calc(96px - clamp(18px, 2.6vw, 28px) - 0.115em);
+  .line {
+    white-space: nowrap;
+  }
+
+  .line + .line {
+    margin-top: 0.64em;
   }
 }
 

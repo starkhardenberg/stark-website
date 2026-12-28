@@ -5,15 +5,15 @@
   background: var(--stark-black);
   border-top: none;
   scroll-margin-top: calc(96px + var(--announce-bar) + var(--announce-gap));
+  padding: 88px clamp(20px, 4vw, 48px) 96px;
 }
 
 .inner {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: none;
-  padding: clamp(60px, 9vw, 88px) 22px clamp(88px, 13vw, 136px);
-  box-sizing: border-box;
+  max-width: 1080px;
+  margin-inline: auto;
 }
 
 .sectionTitle {
@@ -136,9 +136,9 @@
 }
 
 @media (min-width: 900px) {
-  .inner {
-    padding-left: 48px;
-    padding-right: 48px;
+  .aanbod {
+    padding-top: 120px;
+    padding-bottom: 104px;
   }
 
   .cardsAndCta {

@@ -1,6 +1,6 @@
 .over {
   overflow-x: clip;
-  padding: clamp(64px, 9vw, 104px) clamp(20px, 4vw, 48px);
+  padding: 88px clamp(20px, 4vw, 48px) 96px;
   border-top: 1px solid rgba(33, 36, 49, 0.1);
   background: var(--off);
   color: var(--navy);
@@ -8,12 +8,11 @@
 
 .inner {
   width: 100%;
-  max-width: none;
-  margin: 0;
+  max-width: 1080px;
+  margin-inline: auto;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0;
 }
 
 .banner {
@@ -51,63 +50,43 @@
   white-space: nowrap;
 }
 
-.copyCol {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0;
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  max-width: 56ch;
-  margin-top: 48px;
-  text-align: left;
-}
-
 .photoWrap {
   width: 100%;
-  margin-top: 56px;
+  margin-top: 36px;
 }
 
 .photoBox {
   display: block;
   width: 100%;
+  overflow: hidden;
+  aspect-ratio: 2200 / 1380;
 }
 
 .photo {
+  display: block;
   width: 100%;
   height: auto;
+  transform: translateY(-5.802%);
 }
 
-@media (min-width: 640px) {
-  .photoWrap {
-    aspect-ratio: 3 / 1;
-    overflow: hidden;
-  }
-
-  .photoBox {
-    height: 100%;
-  }
-
-  .photo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 12%;
-  }
+.copyCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  min-width: 0;
+  max-width: 36em;
+  margin-top: 28px;
+  text-align: left;
 }
 
 .body {
-  margin: 0 0 20px;
+  margin: 0 0 16px;
   font-family: var(--font-body), sans-serif;
-  font-size: var(--stark-body);
+  font-size: 17px;
   font-weight: 400;
-  line-height: 1.68;
+  line-height: 1.5;
   color: #3a3a3a;
-}
-
-.bodyBreak {
-  display: block;
 }
 
 .body:last-of-type {
@@ -117,39 +96,25 @@
 .teamCta {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 14px 22px;
-  border: 1px solid var(--stark-black);
-  font-family: var(--font-body), sans-serif;
-  font-weight: 700;
-  font-size: clamp(12px, 1.25vw, 13px);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--navy);
-  background: transparent;
-  line-height: 1.35;
-  margin-top: 32px;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 20px;
   max-width: 100%;
-  transition:
-    background 0.18s ease,
-    border-color 0.18s ease,
-    color 0.18s ease,
-    transform 0.18s ease;
+  font-family: var(--font-body), sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  text-decoration: none;
+  color: var(--stark-black);
 }
 
 .teamCtaArrow {
   flex-shrink: 0;
-  font-size: 1.1em;
+  color: var(--stark-accent);
+  font-weight: 500;
   line-height: 1;
   transition: transform 0.18s ease;
-}
-
-.teamCta:hover {
-  background: var(--navy);
-  border-color: var(--navy);
-  color: var(--off);
-  transform: translateY(-2px);
 }
 
 .teamCta:hover .teamCtaArrow {
@@ -162,7 +127,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .teamCta:hover {
+  .teamCta:hover .teamCtaArrow {
     transform: none;
   }
 }
@@ -173,3 +138,45 @@
   }
 }
 
+@media (min-width: 1024px) {
+  .over {
+    padding-top: 120px;
+    padding-bottom: 104px;
+  }
+
+  .inner {
+    display: grid;
+    grid-template-columns: minmax(320px, 1fr) minmax(340px, 520px);
+    align-items: start;
+    column-gap: clamp(28px, 3.5vw, 48px);
+  }
+
+  .banner {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .heading {
+    font-size: clamp(44px, 4.2vw, 58px);
+  }
+
+  .photoWrap {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: center;
+    margin-top: 0;
+  }
+
+  .copyCol {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 28px;
+    max-width: 420px;
+  }
+
+  .teamCta {
+    grid-column: 1;
+    grid-row: 3;
+    margin-top: 18px;
+  }
+}

@@ -23,7 +23,7 @@ export default function OverSection() {
             height={1465}
             className={styles.photo}
             wrapperClassName={styles.photoBox}
-            sizes="100vw"
+            sizes="(min-width: 1024px) 520px, 100vw"
           />
         </div>
 
