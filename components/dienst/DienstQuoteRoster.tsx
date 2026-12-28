@@ -77,14 +77,17 @@ export default function DienstQuoteRoster({
             />
           ) : null}
         </div>
-        <div>
+        <div className={styles.proofCopy}>
           <figure className={tileStyles.dienstCopy}>
             <blockquote className={tileStyles.dienstQuote}>
               {quoted.map((person) => {
                 const isActive = person.id === shown.id
                 const line = person.context ? `${person.name} · ${person.context}` : person.name
                 return (
-                  <div key={person.id} className={tileStyles.dienstPair}>
+                  <div
+                    key={person.id}
+                    className={isActive ? `${tileStyles.dienstPair} ${tileStyles.dienstPairOn}` : tileStyles.dienstPair}
+                  >
                     <p className={isActive ? undefined : tileStyles.hold} aria-hidden={isActive ? undefined : true}>
                       {capitalizeQuoteStart(person.text)}
                     </p>

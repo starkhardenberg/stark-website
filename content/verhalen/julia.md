@@ -15,6 +15,9 @@ twijfel: Wacht niet tot je ergens tegenaan loopt of tot iemand anders vindt dat 
 wie: Strategisch adviseur bij de gemeente Eindhoven. Volgt Leiderschap 1-op-1.
 subregel: Een stark verhaal over opkomen voor jezelf
 overzicht: Julia over opkomen voor jezelf op je werk
+kaartquote: Alles wat op mijn dit-ga-ik-niet-doen-lijstje stond, heb ik ook gedaan.
+kaartfoto: /images/foto-leiderschap-quote-julia.jpg
+kaartalt: Julia
 zijquote: Wat er in de coaching gebeurt | 62 | mat | deurmat | ja | Ik heb een woord voor wie ik word als het moeilijk wordt: de deurmat.
 zijquote: Wat het oplevert | 300 | doorgestreept | niet | nee | Alles wat op mijn dit-ga-ik-niet-doen-lijstje stond, heb ik ook gedaan.
 concept: false

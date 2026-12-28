@@ -1136,6 +1136,15 @@ a.button.buttonWide:global(.starkCtaPrimary) {
     max-width: 68ch;
   }
 
+  .proofCopy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100%;
+    padding: 36px 0;
+    box-sizing: border-box;
+  }
+
   .proofGrid {
     display: grid;
     grid-template-columns: 40% 60%;

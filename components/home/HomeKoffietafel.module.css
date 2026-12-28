@@ -1,12 +1,18 @@
 .section {
+  overflow: hidden;
   background: var(--stark-white);
   color: var(--stark-black);
-  padding: 88px clamp(20px, 4vw, 48px) 64px;
+  padding: 88px clamp(20px, 4vw, 48px) 96px;
 }
 
 .inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+}
+
+.inner > [data-stapel] {
+  order: 4;
+  margin-top: 36px;
 }
 
 .copy {
@@ -200,6 +206,10 @@
   object-fit: cover;
 }
 
+.photo img[src*='foto-verhaal-jesse'] {
+  object-position: 50% 0%;
+}
+
 .caption,
 .captionSpace {
   display: block;
@@ -333,11 +343,17 @@
     padding-bottom: 104px;
   }
 
+  .inner > [data-stapel] {
+    margin-top: 0;
+    justify-self: center;
+    width: 100%;
+  }
+
   .inner {
-    grid-template-columns: minmax(300px, 1fr) minmax(0, 720px);
-    align-items: center;
-    column-gap: clamp(32px, 4vw, 56px);
-    max-width: 1280px;
+    grid-template-columns: minmax(280px, 1fr) minmax(380px, 440px);
+    align-items: start;
+    column-gap: clamp(28px, 3.5vw, 48px);
+    max-width: 1080px;
     margin-inline: auto;
   }
 
@@ -419,7 +435,7 @@
 
 @media (min-width: 1024px) and (max-width: 1365px) {
   .inner {
-    grid-template-columns: 454px minmax(0, 1fr);
+    grid-template-columns: minmax(280px, 1fr) minmax(380px, 440px);
   }
 
   .stage {
@@ -435,7 +451,7 @@
 
 @media (min-width: 1366px) {
   .inner {
-    grid-template-columns: minmax(420px, 496px) 720px;
+    grid-template-columns: minmax(420px, 496px) 440px;
   }
 }
 

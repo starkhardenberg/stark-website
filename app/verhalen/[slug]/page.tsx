@@ -12,6 +12,7 @@ import { storyMetadata } from '@/lib/open-graph'
 import { STARK_GRAIN } from '@/lib/stark-grain'
 import { STARK_CTA, STARK_CTA_PRIMARY } from '@/lib/stark-cta'
 import LeestijdMark from '@/components/verhalen/LeestijdMark'
+import VerhaalTwijfelActies from '@/components/verhalen/VerhaalTwijfelActies'
 import {
   afsluiterKnop,
   andereVerhalen,
@@ -160,7 +161,24 @@ const ACCENT_CLASS = {
   doorgestreept: styles.strike,
   pijl: styles.pijl,
   zweeft: styles.zweeft,
+  knop: styles.knopWoord,
+  oranje: styles.oranje,
 } as const
+
+function QuoteKnop() {
+  return (
+    <span className={styles.knop} aria-hidden="true">
+      <svg viewBox="0 0 32 32" focusable="false">
+        <circle cx="16" cy="16" r="11.4" />
+        <circle cx="16" cy="16" r="6.4" />
+        <path d="M16 16 L22.6 7.6" />
+        <path className={styles.knopStreep} d="M16 2.2 V5.1" />
+        <path className={styles.knopStreep} d="M26.4 6.2 L24.4 8.2" />
+        <path className={styles.knopStreep} d="M29.8 16 H26.9" />
+      </svg>
+    </span>
+  )
+}
 
 function QuoteBody({ tekst, accent, type }: Pick<Zijquote, 'tekst' | 'accent' | 'type'>) {
   if (!accent || !type) return tekst
@@ -173,6 +191,11 @@ function QuoteBody({ tekst, accent, type }: Pick<Zijquote, 'tekst' | 'accent' | 
         <span className={styles.zweeft}>
           <span className={styles.zweeftWoord}>{accent}</span>
         </span>
+      ) : type === 'knop' ? (
+        <>
+          <span className={ACCENT_CLASS.knop}>{accent}</span>
+          <QuoteKnop />
+        </>
       ) : (
         <span className={ACCENT_CLASS[type]}>{accent}</span>
       )}
@@ -352,12 +375,14 @@ export default function VerhaalPage({ params }: Props) {
                       <HangZin>{verhaal.twijfel}</HangZin>
                     </blockquote>
                     <p className="starkSectionMeta starkSectionMetaOnDark">{voornaam}</p>
-                    <div className={styles.doubtActions}>
-                      {knopLink}
-                      <a className={styles.doubtMore} href={verhaal.pagina}>
-                        Meer over {keepOneOnOne(verhaal.programma)}
-                      </a>
-                    </div>
+                    <VerhaalTwijfelActies
+                      workshop={verhaal.workshop}
+                      pagina={verhaal.pagina}
+                      programma={keepOneOnOne(verhaal.programma)}
+                      fallbackHref={knop.href}
+                      fallbackLabel={knop.label}
+                      ctaClassName={styles.cta}
+                    />
                   </div>
                   <img
                     src="/images/favicon/badge-stempel-wit-v2.png"

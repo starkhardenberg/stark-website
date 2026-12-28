@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseLegalMarkdown, type Inline, type LegalBlock } from '@/lib/legal-markdown'
 import { magConceptVerhalenTonen } from '@/lib/site-seo'
+import { WORKSHOP_ADEMHALING } from '@/content/workshop-ademhaling'
 
 const DIR = join(process.cwd(), 'content', 'verhalen')
 const SLUG_FILE = /^[a-z0-9]+(?:-[a-z0-9]+)*\.md$/
@@ -25,7 +26,7 @@ const FIELDS = [
 
 export type VerhaalSoort = (typeof SOORTEN)[number]
 
-const ACCENTEN = ['mat', 'doorgestreept', 'pijl', 'zweeft'] as const
+const ACCENTEN = ['mat', 'doorgestreept', 'pijl', 'zweeft', 'knop', 'oranje'] as const
 
 export type ZijquoteType = (typeof ACCENTEN)[number]
 
@@ -62,6 +63,18 @@ export type Verhaal = {
   /** Korte regel op het overzicht, onder de titel. */
   overzicht?: string
   zijquotes: Zijquote[]
+  /** Optionele workshop. Zonder dit veld blijft het verhaal zoals het was. */
+  workshop?: string
+  /** Optionele leestijd. Zonder dit veld volgt die uit het aantal woorden. */
+  leestijd?: string
+  /** Quote op de polaroidstapel van de homepage. */
+  kaartquote?: string
+  /** Foto op de polaroidstapel. Valt terug op foto. */
+  kaartfoto?: string
+  /** Tweede deel van het kaartlabel. Valt terug op programma. */
+  kaartprogramma?: string
+  /** Alt-tekst van de kaartfoto. */
+  kaartalt?: string
   concept: boolean
   blocks: LegalBlock[]
 }
@@ -92,7 +105,7 @@ function parseZijquote(file: string, raw: string): Zijquote {
   const type = typeRaw.length === 0 ? undefined : typeRaw
   const accent = accentRaw.length === 0 ? undefined : accentRaw
   if (type && !(ACCENTEN as readonly string[]).includes(type)) {
-    fail(file, 'zijquote type moet mat, doorgestreept, pijl, zweeft of leeg zijn')
+    fail(file, 'zijquote type moet mat, doorgestreept, pijl, zweeft, knop, oranje of leeg zijn')
   }
   if (Boolean(type) !== Boolean(accent)) fail(file, 'zijquote accent en type horen bij elkaar')
   if (accent && !tekst.includes(accent)) fail(file, `zijquote accent "${accent}" staat niet in de tekst`)
@@ -140,8 +153,17 @@ function parseFile(file: string, source: string): Verhaal {
   if (!data.foto.startsWith('/images/') || data.foto.includes('..')) {
     fail(file, 'foto moet een pad in /images/ zijn')
   }
+  if (data.kaartfoto && (!data.kaartfoto.startsWith('/images/') || data.kaartfoto.includes('..'))) {
+    fail(file, 'kaartfoto moet een pad in /images/ zijn')
+  }
   if (!data.pagina.startsWith('/')) fail(file, 'pagina moet met / beginnen')
   if (data.concept !== 'true' && data.concept !== 'false') fail(file, 'concept moet true of false zijn')
+  if (data.workshop && data.workshop !== WORKSHOP_ADEMHALING) {
+    fail(file, `workshop moet ${WORKSHOP_ADEMHALING} zijn`)
+  }
+  if (data.leestijd && !(data.leestijd in LEESTIJD_BEELD)) {
+    fail(file, 'leestijd moet één espresso, één bak koffie of twee bakjes koffie zijn')
+  }
 
   for (const key of ['titel', 'verteller', 'plaats', 'programma', 'uitspraak'] as const) {
     if (data[key].length === 0) fail(file, `${key} is leeg`)
@@ -166,6 +188,12 @@ function parseFile(file: string, source: string): Verhaal {
     wie: data.wie?.trim() || undefined,
     overzicht: data.overzicht?.trim() || undefined,
     zijquotes: zijquoteRegels.map((regel) => parseZijquote(file, regel)),
+    workshop: data.workshop?.trim() || undefined,
+    leestijd: data.leestijd?.trim() || undefined,
+    kaartquote: data.kaartquote?.trim() || undefined,
+    kaartfoto: data.kaartfoto?.trim() || undefined,
+    kaartprogramma: data.kaartprogramma?.trim() || undefined,
+    kaartalt: data.kaartalt?.trim() || undefined,
     concept: data.concept === 'true',
     blocks: parseLegalMarkdown(text.slice(end + 5).trim()),
   }
@@ -194,6 +222,11 @@ export function getVerhalen(): Verhaal[] {
 /** Zonder concept. Voor de sitemap, ook lokaal. */
 export function getGepubliceerdeVerhalen(): Verhaal[] {
   return getVerhalen().filter((verhaal) => !verhaal.concept)
+}
+
+/** Nieuwste gepubliceerde verhalen voor de stapel op de homepage. Maximaal vijf. */
+export function stapelVerhalen(): Verhaal[] {
+  return getGepubliceerdeVerhalen().slice(0, 5)
 }
 
 /** Concepten alleen waar magConceptVerhalenTonen() dat toestaat. */
@@ -258,8 +291,9 @@ export const LEESTIJD_BEELD: Record<string, { src: string; width: number; height
   'twee bakjes koffie': { src: '/images/handschrift-leestijd-twee-bakjes.png', width: 2576, height: 300 },
 }
 
-/** Minder dan 400 woorden, tot en met 700, of meer. */
+/** Minder dan 400 woorden, tot en met 700, of meer. Een veld leestijd gaat voor. */
 export function leestijd(verhaal: Verhaal) {
+  if (verhaal.leestijd) return verhaal.leestijd
   const woorden = telWoorden(verhaal)
   if (woorden < 400) return 'één espresso'
   if (woorden <= 700) return 'één bak koffie'

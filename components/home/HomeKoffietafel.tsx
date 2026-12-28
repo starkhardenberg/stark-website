@@ -1,106 +1,26 @@
-import type { CSSProperties, ReactNode } from 'react'
-import Link from 'next/link'
 import HandScript from '@/components/home/HandScript'
+import HomeVerhaalStapel, { type StapelKaart } from '@/components/home/HomeVerhaalStapel'
 import KoffieKopje, { koffieKopjeReady } from '@/components/home/KoffieKopje'
-import StarkImage from '@/components/StarkImage'
-import { bestaandBeeld, getZichtbareVerhalen, voornaamVan, type Verhaal } from '@/lib/verhalen'
+import { bestaandBeeld, stapelVerhalen, voornaamVan, type Verhaal } from '@/lib/verhalen'
 import styles from './HomeKoffietafel.module.css'
 
-type Item =
-  | { soort: 'verhaal'; verhaal: Verhaal }
-  | { soort: 'vulling'; src: string }
-  | { soort: 'leeg' }
-
-const VULLINGEN = ['/images/koffietafel-vulling-1.jpg', '/images/koffietafel-vulling-2.jpg']
-
-function keepOneOnOne(text: string): ReactNode {
-  if (!text.includes('1-op-1')) return text
-  const parts = text.split('1-op-1')
-  return parts.flatMap((part, index) =>
-    index === 0
-      ? [part]
-      : [
-          <span key={index} className={styles.keep}>
-            1&#8209;op&#8209;1
-          </span>,
-          part,
-        ],
-  )
-}
-
-/** Drie nieuwste, zonder dezelfde foto twee keer in de stapel. */
-function stapelVan(verhalen: Verhaal[]) {
-  const gekozen: Verhaal[] = []
-  const fotos = new Set<string>()
-  for (const verhaal of verhalen) {
-    if (fotos.has(verhaal.foto)) continue
-    fotos.add(verhaal.foto)
-    gekozen.push(verhaal)
-    if (gekozen.length === 3) break
+function kaartVan(verhaal: Verhaal): StapelKaart {
+  const naam = voornaamVan(verhaal.verteller)
+  const programma = (verhaal.kaartprogramma || verhaal.programma).replaceAll('1-op-1', '1\u2011op\u20111')
+  return {
+    slug: verhaal.slug,
+    href: `/verhalen/${verhaal.slug}`,
+    naam,
+    quote: verhaal.kaartquote || verhaal.uitspraak,
+    foto: verhaal.kaartfoto || verhaal.foto,
+    label: `${naam} · ${programma}`,
+    alt: verhaal.kaartalt || naam,
   }
-  return gekozen
-}
-
-function Polaroid({ item, turn, className }: { item: Item; turn: number; className: string }) {
-  const style = { '--turn': `${turn}deg` } as CSSProperties
-  const verhaal = item.soort === 'verhaal' ? item.verhaal : null
-  const frame = (
-    <span className={styles.card}>
-      <span className={styles.photo}>
-        {verhaal ? (
-          <StarkImage
-            src={verhaal.foto}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 370px, 50vw"
-          />
-        ) : item.soort === 'vulling' ? (
-          <StarkImage src={item.src} alt="" fill unaltered sizes="(min-width: 1024px) 370px, 50vw" />
-        ) : null}
-      </span>
-      {verhaal ? (
-        <span className={styles.caption}>
-          {voornaamVan(verhaal.verteller)} · {keepOneOnOne(verhaal.programma)}
-        </span>
-      ) : (
-        <span className={styles.captionSpace} />
-      )}
-    </span>
-  )
-
-  const peek = item.soort === 'leeg' ? styles.peekSmall : ''
-  const laag = verhaal ? styles.backStory : ''
-
-  if (!verhaal) {
-    return (
-      <div className={`${styles.polaroid} ${peek} ${laag} ${className}`} style={style} aria-hidden="true">
-        {frame}
-      </div>
-    )
-  }
-
-  return (
-    <Link
-      href={`/verhalen/${verhaal.slug}`}
-      className={`${styles.polaroid} ${styles.polaroidLink} ${peek} ${laag} ${className}`}
-      style={style}
-    >
-      {frame}
-    </Link>
-  )
 }
 
 export default function HomeKoffietafel() {
-  const gekozen = stapelVan(getZichtbareVerhalen())
-  const nieuwste = gekozen[0]
-  if (!nieuwste) return null
-
-  const vullingen = VULLINGEN.map((pad) => bestaandBeeld([pad])).filter((src): src is string => src !== null)
-  const achter: Item[] = gekozen.slice(1).map((verhaal) => ({ soort: 'verhaal', verhaal }))
-  for (const src of vullingen.slice(0, Math.max(0, 3 - gekozen.length))) {
-    achter.push({ soort: 'vulling', src })
-  }
-  while (achter.length < 2) achter.push({ soort: 'leeg' })
+  const kaarten = stapelVerhalen().map(kaartVan)
+  if (kaarten.length === 0) return null
 
   const handschrift = bestaandBeeld(['/images/handschrift-voor-bij-de-koffie-v3.png'])
   const koffie = koffieKopjeReady()
@@ -136,25 +56,9 @@ export default function HomeKoffietafel() {
             Leden en bedrijven vertellen wat trainen en coachen bij STARK! oplevert. Onze coaches leggen uit hoe
             het werkt. Elke maand komt er een verhaal bij.
           </p>
-          <Link href="/verhalen" className={styles.cta}>
-            Lees de starke verhalen <span aria-hidden="true">→</span>
-          </Link>
         </div>
 
-        <div className={styles.stage}>
-          <Polaroid item={achter[0]} turn={-9} className={styles.backLeft} />
-          <Polaroid item={achter[1]} turn={6} className={styles.backRight} />
-          <div className={styles.frontWrap}>
-            <Polaroid item={{ soort: 'verhaal', verhaal: nieuwste }} turn={-2} className={styles.front} />
-            <Link href={`/verhalen/${nieuwste.slug}`} className={styles.note}>
-              <span className={styles.tape} aria-hidden="true" />
-              <span className={styles.noteQuote}>{nieuwste.uitspraak}</span>
-              <span className={styles.noteMore}>
-                Lees het verhaal <span aria-hidden="true">→</span>
-              </span>
-            </Link>
-          </div>
-        </div>
+        <HomeVerhaalStapel kaarten={kaarten} />
       </div>
     </section>
   )

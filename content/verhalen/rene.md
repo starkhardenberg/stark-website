@@ -15,6 +15,10 @@ twijfel: Ga het gewoon doen. Als je er toch al, zoals ik, slecht voor hebt gesta
 wie: Internationaal chauffeur uit De Krim. Deed Impact.
 subregel: Een stark verhaal over een brief en 40 kilo
 overzicht: René over 40 kilo afvallen en rust in zijn kop
+leestijd: één espresso
+kaartquote: Ik ben inmiddels een jaar verder, meer dan 40 kilo lichter.
+kaartfoto: /images/foto-verhaal-rene.jpg
+kaartalt: René
 zijquote: De brief | 205 | pijl | door de shit heen | ja | Ik moet het toelaten, en even door de shit heen.
 zijquote: Veertig kilo lichter | 62 | zweeft | lichter. | nee | Ik ben inmiddels een jaar verder, meer dan 40 kilo lichter.
 concept: false

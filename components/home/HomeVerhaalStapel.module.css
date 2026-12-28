@@ -1,0 +1,344 @@
+.blok {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  min-height: 392px;
+  display: flex;
+  justify-content: center;
+  touch-action: pan-y;
+}
+
+.stapel {
+  position: relative;
+  width: 250px;
+  min-height: 372px;
+}
+
+.kaart {
+  display: block;
+  width: 250px;
+  margin: 0;
+  padding: 10px 10px 0;
+  border: 0;
+  background: #fff;
+  color: var(--stark-black);
+  text-align: left;
+  text-decoration: none;
+  box-shadow:
+    0 1px 0 rgba(24, 26, 24, 0.06),
+    0 16px 28px rgba(24, 26, 24, 0.16);
+  transform-origin: 50% 60%;
+}
+
+.rand {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.randLinks {
+  z-index: 1;
+  transform: translate(-46px, 10px) rotate(-5deg);
+}
+
+.randRechts {
+  z-index: 2;
+  transform: translate(46px, 8px) rotate(5deg);
+}
+
+.boven {
+  position: relative;
+  z-index: 3;
+  cursor: pointer;
+  transform: rotate(-1.5deg);
+}
+
+.boven:focus-visible,
+.pijl:focus-visible,
+.alle:focus-visible,
+.verhaalKnop:focus-visible {
+  outline: 2px solid var(--stark-accent);
+  outline-offset: 3px;
+}
+
+.foto {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #cfc9bf;
+}
+
+.foto img {
+  object-fit: cover;
+}
+
+.tekst {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 108px;
+  padding: 12px 6px 14px;
+  text-align: center;
+}
+
+.quote {
+  display: block;
+  font-family: var(--font-body), sans-serif;
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.quote::before {
+  content: '\201C';
+  color: var(--stark-accent);
+}
+
+.quote::after {
+  content: '\201D';
+  color: var(--stark-accent);
+}
+
+.label {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-body), sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--stark-black);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 2px;
+}
+
+.pijl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--stark-black);
+  font-family: var(--font-body), sans-serif;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.teller {
+  margin: 0;
+  min-width: 3.5em;
+  font-family: var(--font-body), sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: var(--stark-black);
+}
+
+.blok a.verhaalKnop:global(.starkCtaPrimary) {
+  width: 250px;
+  max-width: 100%;
+  margin-top: 14px;
+  min-height: 52px;
+  padding: 16px 12px !important;
+  font-size: 13px;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap !important;
+}
+
+.alle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  min-height: 44px;
+  font-family: var(--font-body), sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  color: var(--stark-black);
+  text-decoration: none;
+}
+
+.allePijl {
+  color: var(--stark-accent);
+  font-weight: 500;
+}
+
+.wacht .kaart {
+  opacity: 0;
+}
+
+.gooi .randLinks,
+.gooi .randRechts,
+.gooi .boven {
+  animation: gooi 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  animation-delay: var(--gooi-delay);
+}
+
+.wegRechts {
+  transform: translateX(120%) rotate(10deg);
+  opacity: 0;
+  transition:
+    transform 0.22s ease,
+    opacity 0.22s ease;
+}
+
+.wegLinks {
+  transform: translateX(-120%) rotate(-10deg);
+  opacity: 0;
+  transition:
+    transform 0.22s ease,
+    opacity 0.22s ease;
+}
+
+@keyframes gooi {
+  from {
+    opacity: 0;
+    transform: translate(var(--van-x), -180px) rotate(25deg) scale(1.3);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.gooi .randLinks {
+  animation-name: gooiLinks;
+}
+
+.gooi .randRechts {
+  animation-name: gooiRechts;
+}
+
+.gooi .boven {
+  animation-name: gooiBoven;
+}
+
+@keyframes gooiLinks {
+  from {
+    opacity: 0;
+    transform: translate(var(--van-x), -180px) rotate(25deg) scale(1.3);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-46px, 10px) rotate(-5deg);
+  }
+}
+
+@keyframes gooiRechts {
+  from {
+    opacity: 0;
+    transform: translate(var(--van-x), -180px) rotate(25deg) scale(1.3);
+  }
+  to {
+    opacity: 1;
+    transform: translate(46px, 8px) rotate(5deg);
+  }
+}
+
+@keyframes gooiBoven {
+  from {
+    opacity: 0;
+    transform: translate(var(--van-x), -180px) rotate(25deg) scale(1.3);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-1.5deg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .stage {
+    min-height: 492px;
+  }
+
+  .stapel,
+  .kaart {
+    width: 320px;
+  }
+
+  .stapel {
+    min-height: 472px;
+  }
+
+  .randLinks {
+    transform: translate(-54px, 12px) rotate(-5deg);
+  }
+
+  .randRechts {
+    transform: translate(54px, 8px) rotate(5deg);
+  }
+
+  .tekst {
+    min-height: 116px;
+  }
+
+  .quote {
+    font-size: 18px;
+  }
+
+  .blok a.verhaalKnop:global(.starkCtaPrimary) {
+    width: 320px;
+  }
+
+  @keyframes gooiLinks {
+    from {
+      opacity: 0;
+      transform: translate(var(--van-x), -180px) rotate(25deg) scale(1.3);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-54px, 12px) rotate(-5deg);
+    }
+  }
+
+  @keyframes gooiRechts {
+    from {
+      opacity: 0;
+      transform: translate(var(--van-x), -180px) rotate(25deg) scale(1.3);
+    }
+    to {
+      opacity: 1;
+      transform: translate(54px, 8px) rotate(5deg);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wacht .kaart,
+  .gooi .kaart {
+    opacity: 1;
+    animation: none;
+  }
+
+  .wegRechts,
+  .wegLinks {
+    transition: none;
+  }
+}
